@@ -85,7 +85,7 @@ function pantallaAcceso(error){
  A.innerHTML="<div class=top style='padding-bottom:14px'><div class=marca><b>MILL</b><span>KPIs 2027</span></div></div><div class=wrap>"+
   (error?"<p class=err>"+error+"</p>":"")+
   "<div class=card><h3>Entrar con tu código</h3><div class=cuerpo><p class=que>Tu código viene en la liga del correo de bienvenida y de los recordatorios de los viernes.</p>"+
-  "<input class=cod id=cod placeholder='Ej. 052e3164' autocomplete=off><button class=guardar id=entrar>Entrar</button></div></div>"+
+  "<input class=cod id=cod placeholder='Ej. a1b2c3d4' autocomplete=off><button class=guardar id=entrar>Entrar</button></div></div>"+
   "<div class=card><h3>¿No tienes tu liga?</h3><div class=cuerpo><p class=que>Escribe tu correo y, si está registrado como evaluador, te mandamos tu liga en este momento.</p>"+
   "<input class=cod id=correo type=email placeholder='tu correo'><button class='guardar sec' id=mandar>Mandarme mi liga</button><div id=msgA></div></div></div></div>";
  $("entrar").onclick=function(){var c=$("cod").value.trim();if(c)location.href=location.pathname+"?codigo="+encodeURIComponent(c);};

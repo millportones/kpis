@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>KPIs Mill Portones</title>
+<meta name="theme-color" content="#0B3D1C"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:Montserrat,Arial,sans-serif;margin:0;background:#F3F6F3;color:#16261b;font-size:14px}
+.top{background:linear-gradient(180deg,#0F4A24,#072E14);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.marca{display:flex;align-items:center;gap:10px}
+.marca b{font-weight:800;font-size:22px;letter-spacing:3px;color:#EEEFE2}
+.marca span{font-size:12px;color:#F4C04A;font-weight:700;letter-spacing:1px}
+.marca .der{margin-left:auto;display:flex;gap:8px;align-items:center}
+.marca select{background:#0B3D1C;color:#F4C04A;border:1px solid #2A6E4F;border-radius:6px;font:700 12px Montserrat;padding:4px}
+.salir{background:transparent;border:1px solid #2A6E4F;color:#bcd6c3;border-radius:6px;font:600 11px Montserrat;padding:5px 8px;cursor:pointer}
+.quien{font-size:13px;color:#E3F3E5;margin:6px 0 8px}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:0;padding:11px 12px;font:600 13.5px Montserrat,Arial,sans-serif;background:transparent;color:#bcd6c3;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:#fff;border-bottom-color:#F4C04A}
+.tabs .badge{background:#c62828;color:#fff;border-radius:9px;padding:1px 6px;font-size:11px;margin-left:4px}
+.wrap{padding:12px;max-width:760px;margin:0 auto}
+.ancho{max-width:1100px}
+select,textarea,input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=file]{width:100%;font:500 15px Montserrat,Arial,sans-serif;padding:10px;border:1px solid #c9d6cc;border-radius:8px;background:#fff;color:#16261b}
+label.l{display:block;font-size:12.5px;font-weight:700;color:#2A6E4F;margin:12px 0 4px}
+.card{background:#fff;border-radius:12px;margin:14px 0;box-shadow:0 1px 4px rgba(11,61,28,.18);overflow:hidden}
+.card h3{margin:0;padding:12px 14px;background:#2A6E4F;color:#fff;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3 small{font-weight:700;color:#F4C04A;font-size:13px;white-space:nowrap}
+.card h3.gris{background:#7d8a80}
+.cuerpo{padding:6px 14px 14px}
+.kpi{border-top:1px solid #e6ece7;padding:12px 0}.kpi:first-child{border-top:0}
+.kpi b{font-size:15px}.que{font-size:12.5px;color:#5c6b60;margin:2px 0 8px}
+.btns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.btns button{font:600 15px Montserrat,Arial,sans-serif;padding:10px 0;border:1px solid #c9d6cc;border-radius:8px;background:#fff;color:#16261b;cursor:pointer}
+.btns button.on1{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.btns button.onm{background:#f9a825;border-color:#f9a825;color:#fff}
+.btns button.on0{background:#c62828;border-color:#c62828;color:#fff}
+.fijo{display:flex;align-items:center;gap:10px;background:#F3F6F3;border-radius:8px;padding:9px 10px}
+.fijo .val{font-size:20px;font-weight:800}
+.fijo a{margin-left:auto;font-size:12.5px;color:#2A6E4F;font-weight:700;cursor:pointer;text-decoration:underline}
+textarea{margin-top:8px}
+.nota{display:none}.nota.ver{display:block}
+.btn{display:inline-block;font:700 15px Montserrat,Arial,sans-serif;padding:12px 16px;background:#F4C04A;color:#0A3A18;border:0;border-radius:10px;cursor:pointer;text-align:center}
+.btn.full{width:100%;margin-top:12px}
+.btn.sec{background:#fff;color:#0B3D1C;border:2px solid #2A6E4F}
+.btn.rojo{background:#c62828;color:#fff}
+.btn.chico{font-size:12.5px;padding:7px 10px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:default}
+.ok{color:#2e7d32;font-weight:700;margin-top:8px}.err{color:#c62828;font-weight:700;margin-top:8px}
+.aviso{background:#FFF6DC;border-left:4px solid #F4C04A;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:13px;line-height:1.45}
+.aviso.verde{background:#E3F3E5;border-color:#2A6E4F}.aviso.rojo{background:#fdecea;border-color:#c62828}
+.vacio{background:#fff;border-radius:12px;padding:20px;text-align:center;color:#5c6b60;margin-top:14px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{background:#E3F3E5;color:#0A3A18;font-weight:700;padding:7px 5px;text-align:center}
+td{padding:8px 5px;border-bottom:1px solid #eef2ef;text-align:center;vertical-align:top}
+th.izq,td.izq{text-align:left}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.v1{color:#1b5e20;font-weight:700}td.vm{color:#b26a00;font-weight:700}td.v0{color:#c62828;font-weight:700}
+tr.tot td{font-weight:800;border-top:2px solid #2A6E4F;border-bottom:0}
+.tabla{overflow-x:auto;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(11,61,28,.18);margin-top:12px}
+.q{font-size:11.5px;color:#5c6b60;font-style:italic;margin-top:2px}
+.com{font-size:12px;color:#7a4b00;background:#FFF6DC;border-radius:6px;padding:4px 6px;margin-top:4px;text-align:left}
+.fila2{display:flex;gap:10px;flex-wrap:wrap}.fila2>div{flex:1;min-width:140px}
+.chk{display:block;padding:9px 4px;border-bottom:1px solid #eef2ef;font-size:14px;cursor:pointer}.chk input{transform:scale(1.3);margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{border:1px solid #2A6E4F;background:#fff;color:#0B3D1C;border-radius:18px;padding:7px 13px;font:600 13px Montserrat;cursor:pointer}
+.chips button.on{background:#0B3D1C;color:#F4C04A;border-color:#0B3D1C}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;background:#E3F3E5;color:#2A6E4F}
+.tag.am{background:#FFF1C9;color:#8a5a00}.tag.ro{background:#fdecea;color:#c62828}.tag.gr{background:#eceff0;color:#5c6b60}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.sub button{border:0;background:#E3F3E5;color:#0B3D1C;border-radius:8px;padding:8px 12px;font:700 13px Montserrat;cursor:pointer}
+.sub button.on{background:#0B3D1C;color:#F4C04A}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;z-index:20;overflow:auto;padding:20px 10px}
+.modal .card{width:100%;max-width:560px;margin:0}
+.pie{text-align:center;font-size:11px;color:#8a978d;padding:18px}
+.big{font-size:26px;font-weight:800;color:#0B3D1C}
+.mini{font-size:12px;color:#5c6b60}
+.otp{font-size:28px;letter-spacing:10px;text-align:center;font-weight:800}
+.cargando{text-align:center;color:#5c6b60;padding:30px}
+.prog{height:8px;background:#e6ece7;border-radius:5px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:#2A6E4F}
+</style></head><body>
+<div id="acceso" class="wrap" style="display:none"></div>
+<div id="app" style="display:none">
+ <div class="top">
+  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="salir">Salir</button></div></div>
+  <div class="quien" id="quien"></div>
+  <div class="tabs" id="tabs"></div>
+ </div>
+ <div class="wrap" id="vista"></div>
+</div>
+<div class="pie">Mill Portones · Gestión del Talento Humano<br><span id="ver"></span></div>
+<div id="modal"></div>
+<script>
+// ===================== CONFIGURACIÓN =====================
+// Liga /exec de la app web del archivo "KPIs – Central"
+var API = "PEGAR_AQUI_LA_LIGA_EXEC_DEL_CENTRAL";
+// =========================================================
+(function(){var p=new URLSearchParams(location.search).get("api");if(p&&/^https?:\/\//.test(p))API=p;})();
+
+var MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+var VALS=[1,0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.1,0];
+var S={codigo:"",sesion:"",D:null,anio:null,tab:null};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){n=Number(n)||0;return "$"+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function pct(n){return Math.round((Number(n)||0)*100)+"%";}
+function clase(v){if(v===""||v==null)return"";v=Number(v);return v>=1?"v1":v<=0?"v0":"vm";}
+function guardaLocal(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}}
+function leeLocal(k){try{return localStorage.getItem(k)||"";}catch(e){return"";}}
+
+function api(fn,args,publica){
+  var body={fn:fn,args:args||{}};
+  if(!publica){body.codigo=S.codigo;body.sesion=S.sesion;}
+  return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
+   .then(function(r){return r.json();})
+   .then(function(r){if(!r.ok){var e=new Error(r.error);throw e;}return r.data;})
+   .catch(function(e){
+     var m=String(e&&e.message||e);
+     if(m==="SESION"){S.sesion="";guardaLocal("kpiSesion","");entrar();}
+     if(m==="Failed to fetch"||m.indexOf("NetworkError")!==-1)throw new Error("No hay conexión. Revisa tu internet e inténtalo de nuevo.");
+     throw new Error(m);});
+}
+function descargar(d,tipo){
+  var b=atob(d.datos),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([u],{type:tipo}));var a=document.createElement("a");a.href=url;a.download=d.archivo;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},4000);
+}
+function opcionesMes(sel,actual,todos){
+  var ms=(S.D&&S.D.meses)||[];var h=todos?'<option value="">Todo el año</option>':"";
+  ms.forEach(function(m){h+='<option value="'+m.mes+'"'+(m.mes===actual?" selected":"")+">"+m.nombre+"</option>";});
+  sel.innerHTML=h||'<option value="">Sin meses</option>';
+}
+function msg(el,txt,tipo){el.innerHTML=txt?'<div class="'+(tipo||"ok")+'">'+txt+"</div>":"";}
+
+// ===================== ACCESO =====================
+function leerCodigo(){
+  var p=new URLSearchParams(location.search),c=p.get("codigo")||"";
+  if(!c){var k=Array.from(p.keys()).filter(function(x){return /^[0-9a-f]{8}$/i.test(x);})[0];if(k)c=k;}
+  if(c){guardaLocal("kpiCodigo",c.trim());history.replaceState(null,"",location.pathname+(p.get("api")?"?api="+encodeURIComponent(p.get("api")):""));}
+  return (c||leeLocal("kpiCodigo")).trim();
+}
+function pantallaAcceso(error){
+  $("app").style.display="none";$("acceso").style.display="";
+  $("acceso").innerHTML='<div class="top" style="margin:-12px -12px 0;padding-bottom:14px"><div class="marca"><b>MILL</b><span>KPIs</span></div></div>'+
+  (error?'<div class="aviso rojo">'+esc(error)+"</div>":"")+
+  '<div class="card"><h3>Entrar con tu código</h3><div class="cuerpo"><p class="mini">Tu código viene en la liga que te llegó por correo.</p>'+
+  '<input type="text" id="cod" placeholder="Ej. a1b2c3d4" autocomplete="off"><button class="btn full" id="entrarBtn">Entrar</button></div></div>'+
+  '<div class="card"><h3>¿No tienes tu liga?</h3><div class="cuerpo"><p class="mini">Escribe tu correo. Si estás registrado, te la mandamos en este momento.</p>'+
+  '<input type="email" id="correo" placeholder="tu correo"><button class="btn full sec" id="mandar">Mandarme mi liga</button><div id="msgL"></div></div></div>'+
+  '<div id="regCaja"></div>';
+  $("entrarBtn").onclick=function(){var c=$("cod").value.trim();if(!c)return;S.codigo=c;guardaLocal("kpiCodigo",c);entrar();};
+  $("mandar").onclick=function(){var v=$("correo").value.trim();if(!v)return msg($("msgL"),"Escribe tu correo.","err");
+    msg($("msgL"),"Enviando…");api("reenviarLiga",{correo:v},true).then(function(){msg($("msgL"),"Si tu correo está registrado, ya te llegó tu liga. Revisa también correo no deseado.");})
+    .catch(function(e){msg($("msgL"),e.message,"err");});};
+  api("opcionesRegistro",{},true).then(function(o){if(!o.abierto)return;
+    $("regCaja").innerHTML='<div class="card"><h3>¿Eres nuevo?</h3><div class="cuerpo"><p class="mini">Regístrate y RH aprobará tu acceso.</p><button class="btn full sec" id="regBtn">Registrarme</button></div></div>';
+    $("regBtn").onclick=function(){formRegistro(o);};}).catch(function(){});
+}
+function formRegistro(o){
+  var s=o.sucursales.map(function(x){return"<option>"+esc(x)+"</option>";}).join("");
+  $("regCaja").innerHTML='<div class="card"><h3>Registro</h3><div class="cuerpo">'+
+  '<label class="l">Nombre completo (apellidos y nombres, como en tu contrato)</label><input type="text" id="rNombre">'+
+  '<label class="l">Correo</label><input type="email" id="rCorreo"><label class="l">Celular</label><input type="tel" id="rCel">'+
+  '<label class="l">¿Para qué entras?</label><select id="rTipo"><option value="Evaluador">Califico a personal (evaluador)</option><option value="Consulta">Solo consultar (directivos)</option></select>'+
+  '<label class="l">Sucursal</label><select id="rSuc"><option value="">Elige…</option>'+s+'</select>'+
+  '<label class="l">Puesto</label><input type="text" id="rPuesto"><label class="l">Comentario (opcional)</label><textarea id="rCom" rows="2"></textarea>'+
+  '<button class="btn full" id="rEnviar">Enviar registro</button><div id="rMsg"></div></div></div>';
+  $("rEnviar").onclick=function(){var b=this;b.disabled=true;msg($("rMsg"),"Enviando…");
+    api("registrarme",{nombre:$("rNombre").value,correo:$("rCorreo").value,cel:$("rCel").value,tipo:$("rTipo").value,sucursal:$("rSuc").value,puesto:$("rPuesto").value,comentario:$("rCom").value},true)
+    .then(function(){$("regCaja").innerHTML='<div class="aviso verde">Listo. RH revisará tu registro; cuando lo apruebe te llegará tu liga por correo.</div>';})
+    .catch(function(e){b.disabled=false;msg($("rMsg"),e.message,"err");});};
+}
+function pantallaOtp(d){
+  $("app").style.display="none";$("acceso").style.display="";
+  $("acceso").innerHTML='<div class="top" style="margin:-12px -12px 0;padding-bottom:14px"><div class="marca"><b>MILL</b><span>KPIs · RH</span></div></div>'+
+  '<div class="card"><h3>Confirma que eres tú</h3><div class="cuerpo"><p>Te mandamos una clave de 6 números a <b>'+esc(d.correo)+'</b>'+(d.mandada?"":" (la que te llegó hace un momento sigue sirviendo)")+'. Vence en 10 minutos.</p>'+
+  '<input type="text" inputmode="numeric" maxlength="6" class="otp" id="otp"><button class="btn full" id="otpBtn">Entrar</button>'+
+  '<button class="btn full sec" id="otpOtra">Mandarme otra clave</button><div id="otpMsg"></div></div></div>';
+  $("otpBtn").onclick=function(){var v=$("otp").value.trim();if(v.length!==6)return msg($("otpMsg"),"Son 6 números.","err");
+    msg($("otpMsg"),"Revisando…");api("entrar",{otp:v}).then(function(r){S.sesion=r.sesion;guardaLocal("kpiSesion",r.sesion);entrar();})
+    .catch(function(e){msg($("otpMsg"),e.message,"err");});};
+  $("otpOtra").onclick=function(){msg($("otpMsg"),"Enviando…");api("entrar",{}).then(function(r){msg($("otpMsg"),r.mandada?"Listo, revisa tu correo.":"Espera un minuto para pedir otra.");}).catch(function(e){msg($("otpMsg"),e.message,"err");});};
+}
+function entrar(){
+  if(!S.codigo)return pantallaAcceso("");
+  $("acceso").style.display="";$("acceso").innerHTML='<div class="cargando">Cargando…</div>';
+  api("entrar",{anio:S.anio}).then(function(d){
+    if(d.otp)return pantallaOtp(d);
+    S.D=d;S.anio=d.anio;armarApp();
+  }).catch(function(e){
+    var m=e.message;
+    if(m==="CODIGO_INVALIDO"){guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Ese código no es válido. Revisa tu liga o pide que te la reenviemos.");}
+    if(m==="PENDIENTE")return pantallaAcceso("Tu registro está en revisión. Cuando RH lo apruebe te llegará tu liga por correo.");
+    if(m==="INACTIVO"){guardaLocal("kpiCodigo","");return pantallaAcceso("Tu acceso está desactivado. Habla con RH.");}
+    if(m==="SESION")return;
+    pantallaAcceso(m);
+  });
+}
+
+// ===================== APP =====================
+var TABS=[
+ {id:"calificar",t:"Calificar",si:function(p){return p.calificar;}},
+ {id:"ver",t:"Ver calificaciones",si:function(p,d){return d.tipo!=="Contabilidad";}},
+ {id:"validar",t:"Validar mes",si:function(p,d){return d.tipo==="Evaluador";}},
+ {id:"montos",t:"Montos",si:function(p){return p.montos;}},
+ {id:"descuentos",t:"Descuentos",si:function(p){return p.descuentos;}},
+ {id:"admin",t:"Administrar",si:function(p){return p.admin;}}
+];
+function armarApp(){
+  var d=S.D;$("acceso").style.display="none";$("app").style.display="";
+  $("quien").textContent=d.nombre+" · "+d.tipo;$("ver").textContent=d.version||"";
+  $("anio").innerHTML=d.anios.map(function(a){return'<option'+(a===d.anio?" selected":"")+">"+a+"</option>";}).join("");
+  $("anio").style.display=d.anios.length>1?"":"none";
+  $("anio").onchange=function(){S.anio=Number(this.value);entrar();};
+  $("salir").onclick=function(){if(!confirm("¿Salir? En este celular se borrará tu acceso guardado."))return;guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";S.sesion="";pantallaAcceso("");};
+  var vis=TABS.filter(function(t){return t.si(d.permisos,d);});
+  if(!vis.some(function(t){return t.id===S.tab;}))S.tab=vis[0]&&vis[0].id;
+  $("tabs").innerHTML=vis.map(function(t){return'<button data-t="'+t.id+'"'+(t.id===S.tab?' class="on"':"")+">"+t.t+"</button>";}).join("");
+  Array.prototype.forEach.call($("tabs").children,function(b){b.onclick=function(){S.tab=b.getAttribute("data-t");armarApp();};});
+  $("vista").className="wrap"+(S.tab==="montos"||S.tab==="admin"?" ancho":"");
+  ({calificar:vCalificar,ver:vVer,validar:vValidar,montos:vMontos,descuentos:vDescuentos,admin:vAdmin})[S.tab]();
+}
+
+// ---------- Calificar ----------
+function vCalificar(){
+  var d=S.D,v=$("vista");
+  if(d.anio!==d.anioActual){v.innerHTML='<div class="vacio">Solo se califica el año actual ('+d.anioActual+'). Cambia el año arriba.</div>';return;}
+  if(!d.semanas.length){v.innerHTML='<div class="vacio">Hoy no hay semanas abiertas para calificar.<br>Cada semana se califica desde que empieza hasta '+d.diasGracia+' días después de terminar.</div>';return;}
+  v.innerHTML='<select id="sem">'+d.semanas.map(function(s,i){return'<option value="'+i+'">'+s.etiqueta+"</option>";}).join("")+"</select>"+
+   (d.permisos.admin?'<select id="sucF" style="margin-top:8px"><option value="">Todas las sucursales</option>'+d.sucursales.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+"</select>":"")+
+   '<div id="lista"><div class="cargando">Cargando…</div></div>';
+  $("sem").onchange=cargarSemana;if($("sucF"))$("sucF").onchange=cargarSemana;cargarSemana();
+}
+function cargarSemana(){
+  var s=S.D.semanas[Number($("sem").value)],l=$("lista");l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("cargarSemana",{anio:S.anio,mes:s.mes,semana:s.semana,sucursal:$("sucF")?$("sucF").value:""}).then(function(r){
+    if(!r.personas.length){l.innerHTML='<div class="vacio">No tienes personas asignadas en esta semana.</div>';return;}
+    l.innerHTML="";r.personas.forEach(function(p,i){l.appendChild(tarjetaPersona(p,s,r.esRH,i));});
+  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function tarjetaPersona(p,s,esRH,i){
+  var c=document.createElement("div");c.className="card";
+  var hechos=p.kpis.filter(function(k){return k.valor!=="";}).length;
+  var h='<h3'+(p.validado||!p.aplica?' class="gris"':"")+'><span>'+esc(p.nombre)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(p.puesto)+" · "+esc(p.sucursal)+'</span></span><small>'+hechos+"/"+p.kpis.length+"</small></h3><div class='cuerpo'>";
+  if(p.validado)h+='<div class="aviso">Este mes ya está validado. '+(esRH?"Como RH puedes cambiarlo (con motivo).":"Si algo está mal, usa «Pedir corrección».")+"</div>";
+  if(!p.aplica)h+='<div class="aviso">Esta semana no le toca (entró después o ya había salido). Déjala vacía.</div>';
+  p.kpis.forEach(function(k,j){
+    h+='<div class="kpi" data-j="'+j+'"><b>'+esc(k.kpi)+'</b><div class="que">'+esc(k.que)+"</div>";
+    if(k.fijo){h+='<div class="fijo"><span class="val '+clase(k.valor)+'">'+(k.valor===""?"—":k.valor)+'</span><span class="mini">'+(k.valor===""?"Sin calificar":"Guardado")+'</span><a data-cor="'+j+'">Pedir corrección</a></div>'+(k.nota?'<div class="com">'+esc(k.nota)+"</div>":"");}
+    else{h+='<div class="btns">'+VALS.map(function(x){return'<button data-v="'+x+'" class="'+(k.valor!==""&&Number(k.valor)===x?(x>=1?"on1":x<=0?"on0":"onm"):"")+'">'+x+"</button>";}).join("")+"</div>"+
+      '<textarea class="nota'+(k.valor!==""&&Number(k.valor)<1||k.nota?" ver":"")+'" rows="2" placeholder="Nota (obligatoria si pones 0)">'+esc(k.nota)+"</textarea>";}
+    h+="</div>";
+  });
+  var editables=p.kpis.some(function(k){return!k.fijo;});
+  if(editables)h+=(esRH&&p.kpis.some(function(k){return k.valor!=="";})?'<input type="text" class="motivo" placeholder="Motivo del cambio (obligatorio si cambias algo ya guardado)" style="margin-top:10px">':"")+
+    '<button class="btn full guardar">Guardar '+esc(p.nombre.split(" ").slice(-1)[0]||"")+'</button>';
+  h+='<div class="msg"></div></div>';c.innerHTML=h;
+  var vals=p.kpis.map(function(k){return k.valor;});
+  Array.prototype.forEach.call(c.querySelectorAll(".kpi"),function(div){
+    var j=Number(div.getAttribute("data-j"));
+    Array.prototype.forEach.call(div.querySelectorAll(".btns button"),function(b){b.onclick=function(){
+      var x=Number(b.getAttribute("data-v"));vals[j]=x;
+      Array.prototype.forEach.call(div.querySelectorAll(".btns button"),function(o){o.className="";});
+      b.className=x>=1?"on1":x<=0?"on0":"onm";
+      var t=div.querySelector("textarea");if(x<1)t.classList.add("ver");
+      if(x===0){t.placeholder="¿Qué pasó? (obligatorio)";t.focus();}};});
+    var cor=div.querySelector("[data-cor]");if(cor)cor.onclick=function(){pedirCorreccion(p,p.kpis[j],s);};
+  });
+  var g=c.querySelector(".guardar");
+  if(g)g.onclick=function(){
+    var m=c.querySelector(".msg"),kp=[];
+    for(var j=0;j<p.kpis.length;j++){var k=p.kpis[j];if(k.fijo)continue;
+      var nota=c.querySelector('.kpi[data-j="'+j+'"] textarea').value.trim();
+      if(vals[j]===""){if(!esRH)return msg(m,"Falta calificar "+k.kpi+".","err");continue;}
+      if(vals[j]===0&&!nota)return msg(m,"Escribe la nota de "+k.kpi+" (pusiste 0).","err");
+      kp.push({fila:k.fila,kpi:k.kpi,valor:vals[j],nota:nota});}
+    if(!kp.length)return msg(m,"No hay nada que guardar.","err");
+    if(!esRH&&!confirm("Una vez guardado ya no se puede cambiar (solo con «Pedir corrección»). ¿Guardar?"))return;
+    g.disabled=true;msg(m,"Guardando…");
+    api("guardarPersona",{anio:S.anio,mes:s.mes,semana:s.semana,puesto:p.puesto,nombre:p.nombre,kpis:kp,motivo:c.querySelector(".motivo")?c.querySelector(".motivo").value:""})
+     .then(function(){msg(m,"✔ Guardado");setTimeout(cargarSemana,700);})
+     .catch(function(e){g.disabled=false;msg(m,e.message,"err");});
+  };
+  return c;
+}
+function pedirCorreccion(p,k,s){
+  modal('<h3>Pedir corrección</h3><div class="cuerpo"><p><b>'+esc(p.nombre)+"</b> · "+esc(k.kpi)+"<br>"+MESES[s.mes]+", semana "+s.semana+" · Valor guardado: <b>"+(k.valor===""?"—":k.valor)+"</b></p>"+
+   '<label class="l">Valor correcto (0 a 1)</label><input type="number" id="cProp" min="0" max="1" step="0.1">'+
+   '<label class="l">¿Por qué se debe corregir?</label><textarea id="cMot" rows="3"></textarea>'+
+   '<button class="btn full" id="cEnv">Mandar a RH</button><button class="btn full sec" onclick="cerrarModal()">Cancelar</button><div id="cMsg"></div></div>');
+  $("cEnv").onclick=function(){var b=this;b.disabled=true;msg($("cMsg"),"Enviando…");
+    api("pedirCorreccion",{anio:S.anio,mes:s.mes,semana:s.semana,puesto:p.puesto,nombre:p.nombre,kpi:k.kpi,propuesto:$("cProp").value,motivo:$("cMot").value})
+    .then(function(r){msg($("cMsg"),"Listo, folio "+r.folio+". RH te avisará por correo.");setTimeout(cerrarModal,1800);})
+    .catch(function(e){b.disabled=false;msg($("cMsg"),e.message,"err");});};
+}
+function modal(h){$("modal").innerHTML='<div class="modal"><div class="card">'+h+"</div></div>";}
+function cerrarModal(){$("modal").innerHTML="";}
+
+// ---------- Ver calificaciones ----------
+function vVer(){
+  var d=S.D,v=$("vista");
+  var lobby=d.permisos.verTodas&&d.sucursales.length>1;
+  v.innerHTML='<select id="mes"></select>'+
+   (lobby?'<div class="chips" id="sucs"><button data-s="" class="on">'+(d.equipo.length?"Mi equipo":"Todas")+"</button>"+d.sucursales.map(function(s){return'<button data-s="'+esc(s)+'">'+esc(s)+"</button>";}).join("")+"</div>":"")+
+   '<button class="btn full sec" id="abrirBajar">⬇ Descargar resoluciones (PDF)</button><div id="panel" style="display:none"></div><div id="vlista"></div>';
+  opcionesMes($("mes"),d.mesActual);
+  S.verSuc="";S.verMios=d.equipo.length>0;
+  $("mes").onchange=cargarVer;
+  if(lobby)Array.prototype.forEach.call($("sucs").children,function(b){b.onclick=function(){
+    Array.prototype.forEach.call($("sucs").children,function(o){o.className="";});b.className="on";
+    S.verSuc=b.getAttribute("data-s");S.verMios=!S.verSuc&&d.equipo.length>0;cargarVer();};});
+  $("abrirBajar").onclick=panelPdf;cargarVer();
+}
+function cargarVer(){
+  var l=$("vlista");if($("mes").value===""){l.innerHTML='<div class="vacio">Aún no hay meses.</div>';return;}
+  l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("verCalificaciones",{anio:S.anio,mes:Number($("mes").value),sucursal:S.verSuc,soloMios:S.verMios}).then(function(r){
+    S.ultVer=r;
+    if(!r.personas.length){l.innerHTML='<div class="vacio">No hay calificaciones que mostrar.</div>';return;}
+    l.innerHTML='<p class="mini" style="margin:10px 2px 0">Semanas: '+r.etiquetas.map(function(e,i){return"S"+(i+1)+" "+e;}).join(" · ")+"</p>"+r.personas.map(function(p){
+      var h='<div class="card"><h3><span>'+esc(p.nombre)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(p.puesto)+" · "+esc(p.sucursal)+(p.mio?"":" · Evalúa: "+esc(p.evaluador))+"</span></span><small>"+
+        (p.ganado!=null?money(p.ganado-(p.descuento||0))+" de "+money(p.maximo):"")+(p.validado?' <span class="tag">Validado</span>':"")+'</small></h3><div class="cuerpo"><table><tr><th class="izq">KPI</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th>'+(p.ganado!=null?'<th class="num">$</th>':"")+"</tr>";
+      p.kpis.forEach(function(k){
+        h+='<tr><td class="izq"><b>'+esc(k.kpi)+'</b><div class="q">'+esc(k.que)+"</div>"+(k.nota?'<div class="com">'+esc(k.nota)+"</div>":"")+"</td>"+
+          k.sem.map(function(x){return'<td class="'+clase(x)+'">'+(x===""?"—":x)+"</td>";}).join("")+(k.ganado!=null?'<td class="num">'+money(k.ganado)+"</td>":"")+"</tr>";});
+      if(p.descuento)h+='<tr><td class="izq" colspan="5" style="color:#c62828">Descuento por faltas</td><td class="num" style="color:#c62828">-'+money(p.descuento)+"</td></tr>";
+      return h+"</table></div></div>";}).join("");
+  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function panelPdf(){
+  var pn=$("panel");if(pn.style.display===""){pn.style.display="none";return;}
+  var gente=(S.ultVer&&S.ultVer.personas||[]).filter(function(p){return p.mio||p.ganado!=null;});
+  if(!gente.length){pn.style.display="";pn.innerHTML='<div class="aviso">No hay resoluciones que puedas descargar en esta vista.</div>';return;}
+  pn.style.display="";
+  pn.innerHTML='<div class="card"><div class="cuerpo"><label class="l">Periodo</label><div class="fila2"><div>De<select id="desde"></select></div><div>A<select id="hasta"></select></div></div>'+
+   '<label class="l">Personas</label><label class="chk"><input type="checkbox" id="todos" checked> <b>Todas</b></label>'+
+   gente.map(function(p,i){return'<label class="chk"><input type="checkbox" class="per" data-i="'+i+'" checked> '+esc(p.nombre)+' <span class="mini">'+esc(p.puesto)+"</span></label>";}).join("")+
+   '<button class="btn full" id="bajar">Descargar</button><div id="msgB"></div></div></div>';
+  opcionesMes($("desde"),Number($("mes").value));opcionesMes($("hasta"),Number($("mes").value));
+  $("todos").onchange=function(){var t=this.checked;Array.prototype.forEach.call(pn.querySelectorAll(".per"),function(c){c.checked=t;});};
+  $("bajar").onclick=function(){
+    var sel=Array.prototype.filter.call(pn.querySelectorAll(".per"),function(c){return c.checked;}).map(function(c){var p=gente[Number(c.getAttribute("data-i"))];return{nombre:p.nombre,puesto:p.puesto};});
+    if(!sel.length)return msg($("msgB"),"Elige al menos una persona.","err");
+    var b=this;b.disabled=true;msg($("msgB"),"Armando el PDF… puede tardar un minuto.");
+    api("descargarResoluciones",{anio:S.anio,desde:Number($("desde").value),hasta:Number($("hasta").value),personas:sel})
+     .then(function(r){descargar(r,"application/pdf");msg($("msgB"),"✔ Listo: "+r.cuantas+" resolución(es).");b.disabled=false;})
+     .catch(function(e){msg($("msgB"),e.message,"err");b.disabled=false;});};
+}
+
+// ---------- Validar mes (evaluador) ----------
+function vValidar(){
+  var v=$("vista");v.innerHTML='<select id="mes"></select><div id="vval"></div>';
+  var d=S.D,m=d.mesActual;var hoy=new Date();if(hoy.getDate()<=d.diaCierre&&m>0&&d.anio===d.anioActual)m=m-1;
+  opcionesMes($("mes"),m);$("mes").onchange=cargarValidar;cargarValidar();
+}
+function cargarValidar(){
+  var l=$("vval");if($("mes").value==="")return;l.innerHTML='<div class="cargando">Cargando…</div>';var mes=Number($("mes").value);
+  api("estadoMes",{anio:S.anio,mes:mes}).then(function(r){
+    if(!r.personas.length){l.innerHTML='<div class="vacio">No tienes personas en '+r.mes+".</div>";return;}
+    var h=r.todoValidado?'<div class="aviso verde">✔ '+r.mes+" ya está validado. Tus montos ya están en Contabilidad.</div>":
+      '<div class="aviso">Cuando termines de calificar las 4 semanas, valida el mes: tus montos pasan a Contabilidad y ya no se pueden cambiar. Si no lo validas, el día '+r.diaCierre+" del mes siguiente se valida solo con lo que hayas calificado.</div>";
+    h+='<div class="tabla"><table><tr><th class="izq">Persona</th><th>Falta calificar</th><th>Estado</th></tr>'+r.personas.map(function(p){
+      return'<tr><td class="izq"><b>'+esc(p.nombre)+'</b><div class="mini">'+esc(p.puesto)+" · "+esc(p.sucursal)+"</div></td><td>"+(p.faltan?'<span class="tag ro">'+p.faltan+" casilla(s)</span>":'<span class="tag">Completo</span>')+"</td><td>"+
+        (p.validado?'<span class="tag">Validado</span><div class="mini">'+p.fecha+"</div>":'<span class="tag am">Pendiente</span>')+"</td></tr>";}).join("")+"</table></div>";
+    if(!r.todoValidado)h+='<button class="btn full" id="valBtn"'+(r.puedeValidar?"":" disabled")+'>Validar '+r.mes+'</button>'+(r.puedeValidar?"":'<p class="mini">Primero termina de calificar todas las casillas.</p>');
+    h+='<div id="valMsg"></div>';l.innerHTML=h;
+    if($("valBtn"))$("valBtn").onclick=function(){if(!confirm("¿Validar "+r.mes+"? Ya no podrás cambiar calificaciones de este mes."))return;
+      var b=this;b.disabled=true;msg($("valMsg"),"Validando…");
+      api("validarMes",{anio:S.anio,mes:mes}).then(function(x){msg($("valMsg"),"✔ Listo: "+x.personas+" persona(s) validadas.");setTimeout(cargarValidar,1200);})
+      .catch(function(e){b.disabled=false;msg($("valMsg"),e.message,"err");});};
+  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+
+// ---------- Montos (Contabilidad / Ver Montos) ----------
+function vMontos(){
+  var d=S.D,v=$("vista");
+  v.innerHTML='<div class="fila2"><div><label class="l">Mes</label><select id="mes"></select></div><div><label class="l">Sucursal</label><select id="mSuc"><option value="">Todas</option>'+
+   d.sucursales.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+'</select></div><div><label class="l">Puesto</label><select id="mPue"><option value="">Todos</option>'+
+   d.puestos.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+'</select></div></div><div id="mres"></div>'+
+   '<div class="card"><h3>Descargar Excel</h3><div class="cuerpo"><div class="fila2"><div>De<select id="xD"></select></div><div>A<select id="xH"></select></div></div>'+
+   '<button class="btn full" id="xBtn">⬇ Descargar Excel</button><div id="xMsg"></div></div></div>';
+  var m=d.mesActual;opcionesMes($("mes"),m>0&&new Date().getDate()<=d.diaCierre&&d.anio===d.anioActual?m-1:m,true);opcionesMes($("xD"),$("mes").value===""?0:Number($("mes").value));opcionesMes($("xH"),$("mes").value===""?11:Number($("mes").value));
+  $("mes").onchange=$("mSuc").onchange=$("mPue").onchange=cargarMontos;cargarMontos();
+  $("xBtn").onclick=function(){var b=this;b.disabled=true;msg($("xMsg"),"Armando el Excel…");
+    api("descargarMontos",{anio:S.anio,desde:Number($("xD").value),hasta:Number($("xH").value),sucursal:$("mSuc").value,puesto:$("mPue").value})
+    .then(function(r){descargar(r,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");msg($("xMsg"),"✔ Listo");b.disabled=false;})
+    .catch(function(e){msg($("xMsg"),e.message,"err");b.disabled=false;});};
+}
+function cargarMontos(){
+  var l=$("mres");l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("montos",{anio:S.anio,mes:$("mes").value,sucursal:$("mSuc").value,puesto:$("mPue").value}).then(function(r){
+    var h="";
+    if($("mes").value!==""){h+=r.completo?'<div class="aviso verde">✔ Mes completo: todos validados'+(r.enviado?" y enviado a Contabilidad por correo.":".")+"</div>":
+      '<div class="aviso">Faltan '+r.pendientes+" persona(s) por validar. Lo que ves abajo ya está validado y no cambia (salvo correcciones de RH, marcadas «Corregido»).</div>";}
+    if(!r.filas.length){l.innerHTML=h+'<div class="vacio">Todavía no hay montos validados.</div>';return;}
+    var t={m:0,d:0,n:0};
+    h+='<div class="tabla"><table><tr>'+($("mes").value===""?"<th class=izq>Mes</th>":"")+'<th class="izq">Sucursal</th><th class="izq">Nombre</th><th class="izq">Puesto</th><th class="num">Monto KPI</th><th class="num">Descuento</th><th class="num">Neto a pagar</th><th>Estado</th></tr>'+
+     r.filas.map(function(f){t.m+=f.monto;t.d+=f.descuento;t.n+=f.neto;
+      return"<tr>"+($("mes").value===""?"<td class=izq>"+f.mes+"</td>":"")+'<td class="izq">'+esc(f.sucursal)+'</td><td class="izq">'+esc(f.nombre)+'</td><td class="izq">'+esc(f.puesto)+'</td><td class="num">'+money(f.monto)+'</td><td class="num">'+(f.descuento?"-"+money(f.descuento):"")+'</td><td class="num"><b>'+money(f.neto)+"</b></td><td>"+
+       (f.estado==="Corregido"?'<span class="tag am">Corregido</span><div class="mini">antes '+money(f.anterior)+"</div>":'<span class="tag">'+f.estado+"</span>")+"</td></tr>";}).join("")+
+     '<tr class="tot"><td class="izq" colspan="'+($("mes").value===""?4:3)+'">Total ('+r.filas.length+')</td><td class="num">'+money(t.m)+'</td><td class="num">'+(t.d?"-"+money(t.d):"")+'</td><td class="num">'+money(t.n)+"</td><td></td></tr></table></div>";
+    l.innerHTML=h;
+  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+
+// ---------- Descuentos ----------
+function vDescuentos(){
+  var v=$("vista");v.innerHTML='<div class="sub"><button data-s="nuevo" class="on">Aplicar descuento</button><button data-s="hist">Historial</button></div><div id="dv"></div>';
+  Array.prototype.forEach.call(v.querySelectorAll(".sub button"),function(b){b.onclick=function(){
+    Array.prototype.forEach.call(v.querySelectorAll(".sub button"),function(o){o.className="";});b.className="on";
+    b.getAttribute("data-s")==="nuevo"?formDescuento():historial(false);};});
+  formDescuento();
+}
+function formDescuento(){
+  var l=$("dv");l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("catalogo",{}).then(function(c){
+    S.cat=c;
+    l.innerHTML='<div class="aviso">Solo para faltas justificadas al Reglamento Interior de Trabajo. Antes de aplicarlo debe haber audiencia con el trabajador y notificación por escrito (Art. 69).'+(S.D.permisos.admin?"":" Tu descuento queda <b>pendiente</b> hasta que RH lo apruebe.")+"</div>"+
+    '<div class="card"><div class="cuerpo"><label class="l">Persona</label><select id="dPer"><option value="">Elige…</option>'+c.personas.map(function(p,i){return'<option value="'+i+'">'+esc(p.nombre)+" · "+esc(p.sucursal)+"</option>";}).join("")+"</select>"+
+    '<label class="l">Mes del bono al que se aplica</label><select id="dMes">'+MESES.map(function(m,i){return'<option value="'+i+'"'+(i===S.D.mesActual?" selected":"")+">"+m+" "+c.anio+"</option>";}).join("")+"</select>"+
+    '<label class="l">Falta (catálogo del reglamento)</label><select id="dFal"><option value="">Elige…</option>'+c.catalogo.map(function(f,i){return'<option value="'+i+'">Art. '+esc(f.art)+" · "+esc(f.falta)+"</option>";}).join("")+"</select><div id=\"dLiga\" class=\"mini\"></div>"+
+    '<label class="l">Fecha de la falta</label><input type="date" id="dFecha">'+
+    '<div class="fila2"><div><label class="l">Descuento sugerido</label><input type="text" id="dSug" readonly style="background:#F3F6F3"></div>'+
+    '<div><label class="l">Descuento a aplicar</label><input type="number" id="dApl" min="0" step="1"></div><div><label class="l">Tipo</label><select id="dTipo"><option value="%">% del bono ganado</option><option value="$">Pesos ($)</option></select></div></div>'+
+    '<label class="l">Explicación <span class="mini">(obligatoria si es distinto al sugerido)</span></label><textarea id="dExp" rows="2"></textarea>'+
+    '<label class="l">Evidencia (descripción o liga)</label><input type="text" id="dEvi"><input type="file" id="dArc" style="margin-top:6px" accept="image/*,application/pdf">'+
+    '<div class="fila2"><div><label class="l">Fecha de la audiencia (Art. 69)</label><input type="date" id="dAud"></div></div>'+
+    '<label class="l">Lo que declaró el trabajador</label><textarea id="dDec" rows="2"></textarea>'+
+    '<button class="btn full" id="dEnv">Guardar descuento</button><div id="dMsg"></div></div></div>';
+    $("dFal").onchange=function(){var f=c.catalogo[Number(this.value)];if(!f){$("dSug").value="";$("dLiga").textContent="";return;}
+      $("dSug").value=f.sugerido===""?"Sin sugerido (RH lo define)":(f.tipo==="$"?money(f.sugerido):f.sugerido+"%");$("dTipo").value=f.tipo;
+      if(f.sugerido!==""&&!$("dApl").value)$("dApl").value=f.sugerido;$("dLiga").textContent=f.liga||"";};
+    $("dEnv").onclick=enviarDescuento;
+  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function enviarDescuento(){
+  var c=S.cat,p=c.personas[Number($("dPer").value)],f=c.catalogo[Number($("dFal").value)],b=$("dEnv");
+  if(!p)return msg($("dMsg"),"Elige a la persona.","err");if(!f)return msg($("dMsg"),"Elige la falta.","err");
+  var args={anio:c.anio,mes:Number($("dMes").value),puesto:p.puesto,nombre:p.nombre,art:f.art,falta:f.falta,fecha:$("dFecha").value,aplicar:$("dApl").value,tipo:$("dTipo").value,
+    explicacion:$("dExp").value,evidencia:$("dEvi").value,audiencia:$("dAud").value,declaro:$("dDec").value};
+  var go=function(){b.disabled=true;msg($("dMsg"),"Guardando…");api("capturarDescuento",args).then(function(r){
+    msg($("dMsg"),"✔ Guardado con folio "+r.folio+(r.estado==="Pendiente"?". Queda pendiente de aprobación de RH.":"."));setTimeout(formDescuento,2500);})
+    .catch(function(e){b.disabled=false;msg($("dMsg"),e.message,"err");});};
+  var file=$("dArc").files[0];
+  if(!file)return go();
+  if(file.size>5*1024*1024)return msg($("dMsg"),"La evidencia pesa más de 5 MB.","err");
+  var rd=new FileReader();rd.onload=function(){args.archivo={nombre:file.name,tipo:file.type,datos:String(rd.result).split(",")[1]};go();};rd.readAsDataURL(file);
+}
+function historial(soloPend){
+  var l=soloPend?$("av"):$("dv");l.innerHTML='<input type="text" id="hBus" placeholder="Buscar por nombre"><div id="hLista"><div class="cargando">Cargando…</div></div>';
+  var cargar=function(){api("historialDescuentos",{nombre:$("hBus").value}).then(function(r){
+    if(soloPend)r=r.filter(function(x){return x.estado==="Pendiente";});
+    if(!r.length){$("hLista").innerHTML='<div class="vacio">'+(soloPend?"No hay descuentos pendientes.":"No hay descuentos registrados.")+"</div>";return;}
+    $("hLista").innerHTML=r.map(function(x){
+      var tag=x.estado==="Aprobado"?"tag":x.estado==="Pendiente"?"tag am":x.estado==="Anulado"?"tag gr":"tag ro";
+      return'<div class="card"><h3><span>'+esc(x.nombre)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(x.sucursal)+" · "+x.mes+" "+x.anio+' · '+x.folio+'</span></span><small><span class="'+tag+'">'+x.estado+"</span></small></h3><div class=\"cuerpo\">"+
+       "<p><b>Art. "+esc(x.art)+"</b> · "+esc(x.falta)+"<br>Fecha de la falta: "+esc(x.fecha)+"<br>Descuento: <b>"+(x.tipo==="$"?money(x.aplicar):x.aplicar+"%")+"</b>"+(x.sugerido!==""?" (sugerido "+(x.tipo==="$"?money(x.sugerido):x.sugerido+"%")+")":"")+
+       (x.explicacion?"<br>Explicación: "+esc(x.explicacion):"")+(x.evidencia?"<br>Evidencia: "+esc(x.evidencia).replace(/(https:\/\/\S+)/g,'<a href="$1" target="_blank">ver archivo</a>'):"")+
+       "<br>Audiencia: "+esc(x.audiencia)+" · Declaró: "+esc(x.declaro)+'<br><span class="mini">Capturó '+esc(x.capturo)+" el "+esc(x.capturado)+(x.resolvio?" · "+x.estado+" por "+esc(x.resolvio)+" el "+esc(x.fres):"")+(x.motivo?" · Motivo: "+esc(x.motivo):"")+"</span></p>"+
+       (S.D.permisos.admin&&x.estado==="Pendiente"?'<button class="btn chico" data-a="Aprobar" data-f="'+x.folio+'">Aprobar</button> <button class="btn chico rojo" data-a="Rechazar" data-f="'+x.folio+'">Rechazar</button>':"")+
+       (S.D.permisos.admin&&x.estado==="Aprobado"?'<button class="btn chico sec" data-a="Anular" data-f="'+x.folio+'">Anular</button>':"")+"</div></div>";}).join("");
+    Array.prototype.forEach.call($("hLista").querySelectorAll("[data-a]"),function(b){b.onclick=function(){
+      var a=b.getAttribute("data-a"),mot="";if(a!=="Aprobar"){mot=prompt("Motivo para "+a.toLowerCase()+":");if(!mot)return;}
+      b.disabled=true;api("adminResolverDescuento",{folio:b.getAttribute("data-f"),accion:a,motivo:mot}).then(cargar).catch(function(e){alert(e.message);b.disabled=false;});};});
+  }).catch(function(e){$("hLista").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});};
+  var t=null;$("hBus").oninput=function(){clearTimeout(t);t=setTimeout(cargar,400);};cargar();
+}
+
+// ---------- Administrar (RH) ----------
+function vAdmin(){
+  var v=$("vista");v.innerHTML='<div class="sub" id="asub"><button data-s="usuarios" class="on">Usuarios</button><button data-s="avance">Avance del mes</button><button data-s="correcciones">Correcciones</button><button data-s="desc">Descuentos</button><button data-s="config">Configuración</button><button data-s="bitacora">Bitácora</button></div><div id="av"></div>';
+  Array.prototype.forEach.call($("asub").children,function(b){b.onclick=function(){
+    Array.prototype.forEach.call($("asub").children,function(o){o.className="";});b.className="on";
+    ({usuarios:aUsuarios,avance:aAvance,correcciones:aCorrecciones,desc:function(){historial(true);},config:aConfig,bitacora:aBitacora})[b.getAttribute("data-s")]();};});
+  aUsuarios();
+}
+function aUsuarios(){
+  var l=$("av");l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("adminResumen",{}).then(function(r){
+    S.adm=r;var p=r.pendientes;
+    var h=(p.usuarios||p.correcciones||p.descuentos?'<div class="aviso">Pendientes: '+[p.usuarios?p.usuarios+" registro(s)":"",p.correcciones?p.correcciones+" corrección(es)":"",p.descuentos?p.descuentos+" descuento(s)":""].filter(Boolean).join(" · ")+"</div>":"")+
+     '<div class="fila2"><div><input type="text" id="uBus" placeholder="Buscar"></div><div style="flex:0"><button class="btn" id="uNuevo">+ Nuevo usuario</button></div></div><div id="uLista"></div>';
+    l.innerHTML=h;var pinta=function(){var q=$("uBus").value.toLowerCase();
+      var us=r.usuarios.filter(function(u){return!q||(u.nombre+" "+u.correo+" "+u.tipo+" "+u.sucursales).toLowerCase().indexOf(q)!==-1;})
+       .sort(function(a,b){return(a.estado==="Pendiente"?0:1)-(b.estado==="Pendiente"?0:1)||(a.estado==="Inactivo")-(b.estado==="Inactivo")||a.nombre.localeCompare(b.nombre);});
+      $("uLista").innerHTML='<div class="tabla"><table><tr><th class="izq">Nombre</th><th class="izq">Tipo</th><th>Estado</th><th class="izq">Extra</th><th>Último acceso</th><th></th></tr>'+us.map(function(u){
+        var ex=[u.verMontos?"Montos":"",u.verTodas?"Todas suc.":"",u.descuentos?"Descuentos":"",u.resumen?"Resumen":""].filter(Boolean).join(", ");
+        return'<tr><td class="izq"><b>'+esc(u.nombre)+'</b><div class="mini">'+esc(u.correo)+(u.sucursales?" · "+esc(u.sucursales):"")+'</div></td><td class="izq">'+u.tipo+'</td><td><span class="tag '+(u.estado==="Activo"?"":u.estado==="Pendiente"?"am":"gr")+'">'+u.estado+'</span></td><td class="izq mini">'+ex+'</td><td class="mini">'+(u.acceso||"—")+"</td><td>"+
+         (u.estado==="Pendiente"?'<button class="btn chico" data-ac="aprobar" data-f="'+u.fila+'">Aprobar</button> <button class="btn chico rojo" data-ac="rechazar" data-f="'+u.fila+'">Rechazar</button> ':"")+
+         '<button class="btn chico sec" data-ed="'+u.fila+'">Editar</button></td></tr>';}).join("")+"</table></div>";
+      Array.prototype.forEach.call($("uLista").querySelectorAll("[data-ac]"),function(b){b.onclick=function(){b.disabled=true;
+        api("adminAccionUsuario",{fila:Number(b.getAttribute("data-f")),accion:b.getAttribute("data-ac")}).then(aUsuarios).catch(function(e){alert(e.message);b.disabled=false;});};});
+      Array.prototype.forEach.call($("uLista").querySelectorAll("[data-ed]"),function(b){b.onclick=function(){editarUsuario(r.usuarios.filter(function(u){return u.fila===Number(b.getAttribute("data-ed"));})[0]);};});};
+    $("uBus").oninput=pinta;$("uNuevo").onclick=function(){editarUsuario(null);};pinta();
+  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function editarUsuario(u){
+  var n=!u;u=u||{tipo:"Evaluador",estado:"Activo",puestos:"",sucursales:""};var r=S.adm;
+  var op=function(lista,val){return lista.map(function(x){return"<option"+(x===val?" selected":"")+">"+x+"</option>";}).join("");};
+  modal("<h3>"+(n?"Nuevo usuario":"Editar usuario")+'</h3><div class="cuerpo">'+
+   '<label class="l">Nombre (si es evaluador, tal cual en la Relación de Empleados)</label><input type="text" id="eNom" value="'+esc(u.nombre||"")+'">'+
+   '<div class="fila2"><div><label class="l">Correo</label><input type="email" id="eCor" value="'+esc(u.correo||"")+'"></div><div><label class="l">Celular</label><input type="tel" id="eCel" value="'+esc(u.cel||"")+'"></div></div>'+
+   '<div class="fila2"><div><label class="l">Tipo</label><select id="eTip">'+op(["Evaluador","Consulta","Contabilidad","RH"],u.tipo)+'</select></div><div><label class="l">Estado</label><select id="eEst">'+op(["Activo","Pendiente","Inactivo"],u.estado)+"</select></div></div>"+
+   '<label class="l">Sucursales que ve <span class="mini">(separadas por coma; vacío = todas las que le tocan)</span></label><input type="text" id="eSuc" value="'+esc(u.sucursales||"")+'" list="lsuc"><datalist id="lsuc">'+r.sucursales.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+"</datalist>"+
+   '<label class="l">Puestos que ve <span class="mini">(vacío = todos)</span></label><input type="text" id="ePue" value="'+esc(u.puestos||"")+'" placeholder="'+esc(r.puestos.join(", "))+'">'+
+   '<label class="l">Permisos extra (solo lectura)</label>'+
+   '<label class="chk"><input type="checkbox" id="eM"'+(u.verMontos?" checked":"")+"> Ver Montos</label>"+
+   '<label class="chk"><input type="checkbox" id="eT"'+(u.verTodas?" checked":"")+"> Ver todas las sucursales</label>"+
+   '<label class="chk"><input type="checkbox" id="eD"'+(u.descuentos?" checked":"")+"> Aplicar descuentos (a su equipo; pasan por aprobación de RH)</label>"+
+   '<label class="chk"><input type="checkbox" id="eR"'+(u.resumen?" checked":"")+"> Resumen mensual por correo</label>"+
+   '<label class="l">Notas</label><input type="text" id="eNot" value="'+esc(u.notas||"")+'">'+
+   (n?"":'<p class="mini">Liga personal:<br><input type="text" readonly value="'+esc(u.liga)+'" onclick="this.select()"></p><div class="fila2"><button class="btn chico sec" id="eLiga">Reenviar liga por correo</button><button class="btn chico sec" id="eCod">Cambiar código</button></div>')+
+   '<button class="btn full" id="eGua">Guardar</button><button class="btn full sec" onclick="cerrarModal()">Cancelar</button><div id="eMsg"></div></div>');
+  $("eGua").onclick=function(){var b=this;b.disabled=true;msg($("eMsg"),"Guardando…");
+    api("adminGuardarUsuario",{fila:u.fila,nombre:$("eNom").value,correo:$("eCor").value,cel:$("eCel").value,tipo:$("eTip").value,estado:$("eEst").value,sucursales:$("eSuc").value,puestos:$("ePue").value,
+      verMontos:$("eM").checked,verTodas:$("eT").checked,descuentos:$("eD").checked,resumen:$("eR").checked,notas:$("eNot").value})
+    .then(function(x){msg($("eMsg"),"✔ Guardado"+(x.bienvenida?" y se le mandó su bienvenida.":"."));setTimeout(function(){cerrarModal();aUsuarios();},1200);})
+    .catch(function(e){b.disabled=false;msg($("eMsg"),e.message,"err");});};
+  if($("eLiga"))$("eLiga").onclick=function(){api("adminAccionUsuario",{fila:u.fila,accion:"reenviarLiga"}).then(function(){msg($("eMsg"),"✔ Liga enviada.");}).catch(function(e){msg($("eMsg"),e.message,"err");});};
+  if($("eCod"))$("eCod").onclick=function(){if(!confirm("La liga anterior dejará de servir. ¿Cambiar código?"))return;
+    api("adminAccionUsuario",{fila:u.fila,accion:"nuevoCodigo"}).then(function(){msg($("eMsg"),"✔ Código cambiado. Reenvíale su liga.");}).catch(function(e){msg($("eMsg"),e.message,"err");});};
+}
+function aAvance(){
+  var l=$("av");l.innerHTML='<select id="mes"></select><div id="avl"></div>';
+  var d=S.D,m=d.mesActual;opcionesMes($("mes"),m);
+  var cargar=function(){var mes=Number($("mes").value);$("avl").innerHTML='<div class="cargando">Cargando…</div>';
+    api("adminAvance",{anio:S.anio,mes:mes}).then(function(r){
+      var h=(r.completo?'<div class="aviso verde">✔ Mes completo'+(r.enviado?" y enviado a Contabilidad.":". Aún no se envía (falta el correo de Contabilidad en Configuración).")+"</div>":"")+
+       '<div class="tabla"><table><tr><th class="izq">Evaluador</th><th>Validadas</th><th>Sin calificar S1</th><th>S2</th><th>S3</th><th>S4</th><th class="num">Neto validado</th><th></th></tr>'+r.evaluadores.map(function(e){
+        return'<tr><td class="izq"><b>'+esc(e.evaluador)+'</b><div class="prog"><i style="width:'+(e.personas?Math.round(100*e.validadas/e.personas):0)+'%"></i></div></td><td>'+e.validadas+"/"+e.personas+"</td>"+
+         e.faltan.map(function(f){return'<td class="'+(f?"v0":"v1")+'">'+(f||"✔")+"</td>";}).join("")+'<td class="num">'+money(e.neto)+"</td><td>"+
+         (e.validadas<e.personas?'<button class="btn chico" data-va="'+esc(e.evaluador)+'">Validar ya</button> ':"")+(e.validadas?'<button class="btn chico sec" data-re="'+esc(e.evaluador)+'">Reabrir</button>':"")+"</td></tr>";}).join("")+"</table></div>"+
+       '<div class="fila2" style="margin-top:12px"><button class="btn sec" id="reTodo">Reabrir todo el mes</button>'+(r.completo?'<button class="btn sec" id="reEnv">Reenviar a Contabilidad</button>':"")+'</div><div id="avMsg"></div>';
+      $("avl").innerHTML=h;
+      Array.prototype.forEach.call($("avl").querySelectorAll("[data-va]"),function(b){b.onclick=function(){
+        if(!confirm("Se validará a las personas pendientes de "+b.getAttribute("data-va")+" con lo que tengan calificado (las casillas vacías cuentan como 0). ¿Continuar?"))return;
+        b.disabled=true;api("adminValidarAhora",{anio:S.anio,mes:mes,evaluador:b.getAttribute("data-va")}).then(cargar).catch(function(e){alert(e.message);b.disabled=false;});};});
+      var reabrir=function(ev){var mot=prompt("Motivo para reabrir "+(ev==="*"?"todo el mes":"el mes de "+ev)+":");if(!mot)return;
+        api("adminReabrir",{anio:S.anio,mes:mes,evaluador:ev,motivo:mot}).then(function(x){msg($("avMsg"),"✔ Reabiertas "+x.personas+" persona(s).");cargar();}).catch(function(e){alert(e.message);});};
+      Array.prototype.forEach.call($("avl").querySelectorAll("[data-re]"),function(b){b.onclick=function(){reabrir(b.getAttribute("data-re"));};});
+      $("reTodo").onclick=function(){reabrir("*");};
+      if($("reEnv"))$("reEnv").onclick=function(){api("adminValidarAhora",{anio:S.anio,mes:mes,reenviar:true}).then(function(){msg($("avMsg"),"✔ Reenviado a Contabilidad.");}).catch(function(e){msg($("avMsg"),e.message,"err");});};
+    }).catch(function(e){$("avl").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});};
+  $("mes").onchange=cargar;cargar();
+}
+function aCorrecciones(){
+  var l=$("av");l.innerHTML='<label class="chk"><input type="checkbox" id="cTod"> Ver también las ya resueltas</label><div id="cl"></div>';
+  var cargar=function(){$("cl").innerHTML='<div class="cargando">Cargando…</div>';api("adminCorrecciones",{todas:$("cTod").checked}).then(function(r){
+    if(!r.length){$("cl").innerHTML='<div class="vacio">No hay solicitudes de corrección.</div>';return;}
+    $("cl").innerHTML=r.map(function(c){return'<div class="card"><h3><span>'+esc(c.persona)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+c.mes+" "+c.anio+" · semana "+c.semana+" · "+c.folio+'</span></span><small>'+c.estado+'</small></h3><div class="cuerpo"><p><b>'+esc(c.kpi)+"</b>: de <b>"+c.actual+"</b> a <b>"+c.propuesto+"</b><br>Pide: "+esc(c.evaluador)+" el "+c.fecha+"<br>Motivo: "+esc(c.motivo)+"</p>"+
+      (c.estado==="Pendiente"?'<button class="btn chico" data-ok="'+c.folio+'">Aplicar</button> <button class="btn chico rojo" data-no="'+c.folio+'">Rechazar</button>':"")+"</div></div>";}).join("");
+    Array.prototype.forEach.call($("cl").querySelectorAll("[data-ok],[data-no]"),function(b){b.onclick=function(){
+      var ok=b.hasAttribute("data-ok"),mot=prompt(ok?"Comentario (opcional):":"Motivo del rechazo:");if(mot===null||(!ok&&!mot))return;
+      b.disabled=true;api("adminResolverCorreccion",{folio:b.getAttribute(ok?"data-ok":"data-no"),aprobar:ok,motivo:mot}).then(cargar).catch(function(e){alert(e.message);b.disabled=false;});};});
+  }).catch(function(e){$("cl").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});};
+  $("cTod").onchange=cargar;cargar();
+}
+function aConfig(){
+  var l=$("av");l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("adminResumen",{}).then(function(r){var c=r.config;
+    l.innerHTML='<div class="card"><div class="cuerpo"><label class="chk"><input type="checkbox" id="kReg"'+(c.registroAbierto?" checked":"")+"> <b>Registro abierto</b> (cualquiera puede registrarse; tú apruebas)</label>"+
+     '<label class="l">Límite de usuarios de Consulta <span class="mini">(vacío = sin límite)</span></label><input type="number" id="kLim" value="'+esc(c.limiteConsulta)+'">'+
+     '<label class="l">Correo de Contabilidad <span class="mini">(a donde llega el Excel cuando el mes se completa)</span></label><input type="email" id="kCon" value="'+esc(c.correoConta)+'">'+
+     '<p class="mini">Días de gracia para calificar: '+c.diasGracia+" · Cierre automático: día "+c.diaCierre+" (se cambian en el archivo central)</p>"+
+     '<button class="btn full" id="kGua">Guardar</button><div id="kMsg"></div></div></div>'+
+     '<div class="card"><h3>Altas y bajas</h3><div class="cuerpo"><p class="mini">Se actualizan solas cada mañana desde la Relación de Empleados. Si acabas de dar de alta a alguien y lo necesitas ya, actualiza ahora.</p><button class="btn full sec" id="kAct">Actualizar ahora</button><div id="kMsg2"></div></div></div>';
+    $("kGua").onclick=function(){msg($("kMsg"),"Guardando…");api("adminConfig",{registroAbierto:$("kReg").checked,limiteConsulta:$("kLim").value,correoConta:$("kCon").value}).then(function(){msg($("kMsg"),"✔ Guardado");}).catch(function(e){msg($("kMsg"),e.message,"err");});};
+    $("kAct").onclick=function(){var b=this;b.disabled=true;msg($("kMsg2"),"Actualizando… puede tardar un minuto.");api("adminActualizar",{}).then(function(x){msg($("kMsg2"),"✔ Listo: "+x.activos+" activos y "+x.bajas+" bajas leídos.");b.disabled=false;}).catch(function(e){msg($("kMsg2"),e.message,"err");b.disabled=false;});};
+  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function aBitacora(){
+  var l=$("av");l.innerHTML='<input type="text" id="bBus" placeholder="Buscar"><div id="bl"></div>';
+  var cargar=function(){$("bl").innerHTML='<div class="cargando">Cargando…</div>';api("adminBitacora",{buscar:$("bBus").value}).then(function(r){
+    $("bl").innerHTML=r.length?'<div class="tabla"><table><tr><th class="izq">Fecha</th><th class="izq">Usuario</th><th class="izq">Acción</th><th class="izq">Detalle</th></tr>'+r.map(function(x){
+      return'<tr><td class="izq mini">'+x.fecha+'</td><td class="izq">'+esc(x.usuario)+'</td><td class="izq">'+esc(x.accion)+'</td><td class="izq mini">'+esc(x.detalle)+"</td></tr>";}).join("")+"</table></div>":'<div class="vacio">Sin movimientos.</div>';
+  }).catch(function(e){$("bl").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});};
+  var t=null;$("bBus").oninput=function(){clearTimeout(t);t=setTimeout(cargar,400);};cargar();
+}
+
+// ===================== ARRANQUE =====================
+S.codigo=leerCodigo();S.sesion=leeLocal("kpiSesion");
+if(API.indexOf("PEGAR_AQUI")===0){document.body.innerHTML='<div class="wrap"><div class="aviso rojo">Falta poner la liga del script en la página.</div></div>';}
+else entrar();
+</script></body></html>
