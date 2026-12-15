@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>KPIs Mill Portones</title>
+<meta name="theme-color" content="#0B3D1C"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:Montserrat,Arial,sans-serif;margin:0;background:#F3F6F3;color:#16261b}
+.top{background:linear-gradient(180deg,#0F4A24,#072E14);color:#fff;padding:14px 16px 0}
+.marca{display:flex;align-items:baseline;gap:10px}
+.marca b{font-weight:800;font-size:22px;letter-spacing:3px;color:#EEEFE2}
+.marca span{font-size:12px;color:#F4C04A;font-weight:700;letter-spacing:1px}
+.quien{font-size:13px;color:#E3F3E5;margin:6px 0 10px}
+.tabs{display:flex}
+.tabs button{flex:1;border:0;padding:11px 6px;font:600 14px Montserrat,Arial,sans-serif;background:transparent;color:#bcd6c3;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:#fff;border-bottom-color:#F4C04A}
+.wrap{padding:12px;max-width:720px;margin:0 auto}
+select,textarea{width:100%;font:500 15px Montserrat,Arial,sans-serif;padding:10px;border:1px solid #c9d6cc;border-radius:8px;background:#fff;color:#16261b}
+.card{background:#fff;border-radius:12px;margin:14px 0;box-shadow:0 1px 4px rgba(11,61,28,.18);overflow:hidden}
+.card h3{margin:0;padding:12px 14px;background:#2A6E4F;color:#fff;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3 small{font-weight:700;color:#F4C04A;font-size:13px;white-space:nowrap}
+.cuerpo{padding:4px 14px 14px}
+.kpi{border-top:1px solid #e6ece7;padding:12px 0}.kpi:first-child{border-top:0}
+.kpi b{font-size:15px}.que{font-size:12.5px;color:#5c6b60;margin:2px 0 8px}
+.btns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.btns button{font:600 15px Montserrat,Arial,sans-serif;padding:10px 0;border:1px solid #c9d6cc;border-radius:8px;background:#fff;color:#16261b}
+.btns button.on1{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.btns button.onm{background:#f9a825;border-color:#f9a825;color:#fff}
+.btns button.on0{background:#c62828;border-color:#c62828;color:#fff}
+textarea{margin-top:8px;display:none}textarea.ver{display:block}
+.guardar{width:100%;font:700 16px Montserrat,Arial,sans-serif;padding:13px;margin-top:12px;background:#F4C04A;color:#0A3A18;border:0;border-radius:10px;cursor:pointer}
+.ok{color:#2e7d32;font-weight:700;text-align:center;margin-top:8px}.err{color:#c62828;font-weight:700;margin-top:8px}
+.vacio{background:#fff;border-radius:12px;padding:20px;text-align:center;color:#5c6b60;margin-top:14px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{background:#E3F3E5;color:#0A3A18;font-weight:700;padding:7px 4px;text-align:center}
+td{padding:8px 4px;border-bottom:1px solid #eef2ef;text-align:center}
+th:first-child,td:first-child{text-align:left}
+td.v1{color:#1b5e20;font-weight:700}td.vm{color:#b26a00;font-weight:700}td.v0{color:#c62828;font-weight:700}
+tr.tot td{font-weight:800;border-top:2px solid #2A6E4F;border-bottom:0}
+.sems{font-size:11.5px;color:#5c6b60;margin:10px 2px 0}
+.q{font-size:11.5px;color:#5c6b60;font-style:italic;margin-top:2px}
+.com{font-size:12px;color:#7a4b00;background:#FFF6DC;border-radius:6px;padding:4px 6px;margin-top:4px}
+.tit{font-weight:700;color:#2A6E4F;margin:12px 0 6px}
+.fila2{display:flex;gap:10px}.fila2>div{flex:1;font-size:13px;color:#5c6b60}
+.chk{display:block;padding:9px 4px;border-bottom:1px solid #eef2ef;font-size:14px}.chk input{transform:scale(1.3);margin-right:8px}
+.pdf{width:100%;font:700 14px Montserrat,Arial,sans-serif;padding:11px;margin-top:12px;background:#fff;color:#0B3D1C;border:2px solid #2A6E4F;border-radius:10px;cursor:pointer}
+input.cod{width:100%;font:500 16px Montserrat,Arial,sans-serif;padding:11px;border:1px solid #c9d6cc;border-radius:8px;margin-bottom:4px}
+.sec{background:#fff;color:#0B3D1C;border:2px solid #2A6E4F}
+.pie{text-align:center;font-size:11px;color:#8a978d;padding:18px}
+</style></head><body>
+<div id="acceso" style="display:none"></div>
+<div id="app" style="display:none">
+<div class="top">
+ <div class="marca"><b>MILL</b><span id="titulo">KPIs</span></div>
+ <div class="quien" id="quien"></div>
+ <div class="tabs"><button id="t1" class="on">Calificar</button><button id="t2">Ver calificaciones</button></div>
+</div>
+<div class="wrap">
+ <div id="v1"><select id="sem"></select><div id="lista"></div></div>
+ <div id="v2" style="display:none"><select id="mes"></select>
+  <button class=pdf id="abrirBajar">⬇ Descargar resoluciones (PDF)</button>
+  <div id="panel" class="card" style="display:none"><div class=cuerpo>
+   <p class=tit>Periodo</p><div class=fila2><div>De<select id="desde"></select></div><div>A<select id="hasta"></select></div></div>
+   <p class=tit>Personas</p><div id="equipo"></div>
+   <button class=guardar id="bajar">Descargar</button><div id="msgBajar"></div></div></div>
+  <div id="vista"></div></div>
+</div>
+</div>
+<div class="pie">Mill Portones · Gestión del Talento Humano</div>
+<script>
+var API="https://script.google.com/macros/s/AKfycbxKMRz14taj94_M2ZGR0eVufIlsQ3k8_4LUFktDlFgu4RZ5gptQwVOwRT_6nIKmU1Yj/exec";
+var D=null;
+function api(fn,args){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
+ .then(function(r){return r.json();}).then(function(j){if(!j.ok)throw new Error(j.error);return j.data;});}
+// Igual que google.script.run, pero por internet normal (no depende de las cuentas de Google del celular)
+function corredor(ok,mal){return new Proxy({},{get:function(_,k){
+ if(k==="withSuccessHandler")return function(f){return corredor(f,mal);};
+ if(k==="withFailureHandler")return function(f){return corredor(ok,f);};
+ return function(){var a=[].slice.call(arguments);api(k,a).then(function(d){if(ok)ok(d);}).catch(function(e){if(mal)mal(e);});};}});}
+var google={script:{run:corredor(null,null)}};
+function $(i){return document.getElementById(i);}
+function leerCodigo(){var q=location.search.replace(/^\?/,"").split("&"),c="";
+ q.forEach(function(p){var kv=p.split("=");if(kv[0]==="codigo")c=decodeURIComponent(kv[1]||"");else if(!c&&kv[0]&&kv.length===1)c=decodeURIComponent(kv[0]);});
+ if(!c){try{c=localStorage.getItem("kpiCodigo")||"";}catch(e){}}return c.trim();}
+function pantallaAcceso(error){
+ $("app").style.display="none";var A=$("acceso");A.style.display="";
+ A.innerHTML="<div class=top style='padding-bottom:14px'><div class=marca><b>MILL</b><span>KPIs 2027</span></div></div><div class=wrap>"+
+  (error?"<p class=err>"+error+"</p>":"")+
+  "<div class=card><h3>Entrar con tu código</h3><div class=cuerpo><p class=que>Tu código viene en la liga del correo de bienvenida y de los recordatorios de los viernes.</p>"+
+  "<input class=cod id=cod placeholder='Ej. 052e3164' autocomplete=off><button class=guardar id=entrar>Entrar</button></div></div>"+
+  "<div class=card><h3>¿No tienes tu liga?</h3><div class=cuerpo><p class=que>Escribe tu correo y, si está registrado como evaluador, te mandamos tu liga en este momento.</p>"+
+  "<input class=cod id=correo type=email placeholder='tu correo'><button class='guardar sec' id=mandar>Mandarme mi liga</button><div id=msgA></div></div></div></div>";
+ $("entrar").onclick=function(){var c=$("cod").value.trim();if(c)location.href=location.pathname+"?codigo="+encodeURIComponent(c);};
+ $("mandar").onclick=function(){var v=$("correo").value.trim(),m=$("msgA");if(!v){m.innerHTML="<p class=err>Escribe tu correo.</p>";return;}
+  m.innerHTML="<p>Enviando…</p>";api("reenviarLiga",[v]).then(function(){m.innerHTML="<p class=ok>Si tu correo está registrado, ya te llegó tu liga. Revisa también correo no deseado.</p>";})
+  .catch(function(){m.innerHTML="<p class=err>No se pudo enviar. Avisa a RH.</p>";});};}
+(function(){var c=leerCodigo();
+ if(!c){pantallaAcceso("");return;}
+ $("acceso").style.display="";$("acceso").innerHTML="<div class=vacio style='margin:40px 16px'>Cargando…</div>";
+ api("inicio",[c]).then(function(d){D=d;try{localStorage.setItem("kpiCodigo",c);}catch(e){}
+  if(location.search.indexOf("codigo=")===-1)history.replaceState(null,"",location.pathname+"?codigo="+encodeURIComponent(c));
+  $("acceso").style.display="none";$("app").style.display="";arrancar();})
+ .catch(function(e){if(String(e.message)==="CODIGO_INVALIDO"){try{localStorage.removeItem("kpiCodigo");}catch(x){}pantallaAcceso("Ese código no es válido. Revisa tu liga o pide que te la reenviemos.");}
+  else pantallaAcceso("No hay conexión con el sistema. Intenta de nuevo en un momento.");});})();
+function arrancar(){
+var VALS=[1,0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.1,0];
+function $(i){return document.getElementById(i);}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function money(n){return "$"+(Number(n)||0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+$("titulo").textContent="KPIs "+(D.anio||"");
+$("quien").innerHTML=D.evaluador?"Evaluador: <b>"+esc(D.evaluador)+"</b>":"Vista de RH (todas las personas)";
+$("t1").onclick=function(){tab(1);};$("t2").onclick=function(){tab(2);};
+function tab(n){$("v1").style.display=n==1?"":"none";$("v2").style.display=n==2?"":"none";
+ $("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";if(n==2&&!$("vista").getAttribute("data-ok"))verMes();}
+
+// ---------- Calificar ----------
+var sel=$("sem");
+if(!D.semanas.length){$("lista").innerHTML="<div class=vacio>No hay semanas abiertas para calificar.<br>Puedes revisar lo ya calificado en <b>Ver calificaciones</b>.</div>";sel.style.display="none";}
+D.semanas.forEach(function(s,i){var o=document.createElement("option");o.value=i;o.text=s.etiqueta;sel.appendChild(o);});
+sel.onchange=cargar;if(D.semanas.length)cargar();
+function cargar(){var s=D.semanas[sel.value];$("lista").innerHTML="<div class=vacio>Cargando…</div>";
+ google.script.run.withSuccessHandler(pintar).withFailureHandler(fallo).cargarSemana(D.codigo,s.mes,s.semana);}
+function fallo(e){$("lista").innerHTML="<p class=err>"+esc(e.message)+"</p>";}
+function pintar(ps){var L=$("lista");if(!ps.length){L.innerHTML="<div class=vacio>No tienes personas para calificar.</div>";return;}
+ L.innerHTML="";ps.forEach(function(p){var c=document.createElement("div");c.className="card";
+  var h="<h3>"+esc(p.nombre)+"<small>"+esc(p.puesto)+"</small></h3><div class=cuerpo>";
+  p.kpis.forEach(function(k){h+="<div class=kpi><b>"+esc(k.kpi)+"</b><div class=que>"+esc(k.que)+"</div><div class=btns>";
+   VALS.forEach(function(v){h+="<button data-v='"+v+"'>"+v+"</button>";});
+   h+="</div><textarea rows=2 placeholder='¿Qué pasó? (obligatorio si es 0)'>"+esc(k.nota)+"</textarea></div>";});
+  h+="<button class=guardar>Guardar a "+esc(String(p.nombre).split(" ")[0])+"</button><div class=msg></div></div>";
+  c.innerHTML=h;L.appendChild(c);
+  var kd=c.querySelectorAll(".kpi");
+  p.kpis.forEach(function(k,ki){var d=kd[ki];
+   var bs=d.querySelectorAll("button");for(var i=0;i<bs.length;i++)(function(b){b.onclick=function(){marcar(d,Number(b.getAttribute("data-v")));};})(bs[i]);
+   if(k.valor!==""&&k.valor!==null)marcar(d,Number(k.valor));});
+  c.querySelector(".guardar").onclick=function(){guardar(p,c);};});}
+function marcar(d,v){d.setAttribute("data-v",v);var bs=d.querySelectorAll("button");
+ for(var i=0;i<bs.length;i++){var bv=Number(bs[i].getAttribute("data-v"));bs[i].className=bv===v?(v===1?"on1":v===0?"on0":"onm"):"";}
+ d.querySelector("textarea").className=v<1?"ver":"";}
+function guardar(p,c){var s=D.semanas[sel.value],kd=c.querySelectorAll(".kpi"),msg=c.querySelector(".msg"),datos=[];
+ for(var i=0;i<p.kpis.length;i++){var d=kd[i];if(d.getAttribute("data-v")===null){msg.innerHTML="<p class=err>Falta calificar "+esc(p.kpis[i].kpi)+"</p>";return;}
+  var v=Number(d.getAttribute("data-v")),n=d.querySelector("textarea").value;
+  if(v===0&&!n.trim()){msg.innerHTML="<p class=err>Escribe la nota de "+esc(p.kpis[i].kpi)+"</p>";return;}
+  datos.push({fila:p.kpis[i].fila,kpi:p.kpis[i].kpi,valor:v,nota:n});}
+ msg.innerHTML="<p>Guardando…</p>";
+ google.script.run.withSuccessHandler(function(){msg.innerHTML="<p class=ok>✔ Guardado</p>";})
+  .withFailureHandler(function(e){msg.innerHTML="<p class=err>"+esc(e.message)+"</p>";}).guardarPersona(D.codigo,s.mes,s.semana,p.hoja,datos);}
+
+// ---------- Ver calificaciones ----------
+var ms=$("mes");
+function llenarMeses(s){(D.meses||[]).forEach(function(m){var o=document.createElement("option");o.value=m.mes;o.text=m.nombre+" "+D.anio;s.appendChild(o);});
+ if(D.mesActual!==null&&D.mesActual!==undefined)s.value=D.mesActual;}
+llenarMeses(ms);llenarMeses($("desde"));llenarMeses($("hasta"));
+ms.onchange=verMes;
+// panel de descarga
+var eq=$("equipo"),hh="<label class=chk><input type=checkbox id=todos checked> <b>Todas las personas</b></label>";
+(D.equipo||[]).forEach(function(n){hh+="<label class=chk><input type=checkbox class=per value=\""+esc(n)+"\" checked> "+esc(n)+"</label>";});
+eq.innerHTML=(D.equipo||[]).length?hh:"<p>No hay personas.</p>";
+if($("todos"))$("todos").onchange=function(){var cs=document.querySelectorAll(".per");for(var i=0;i<cs.length;i++)cs[i].checked=this.checked;};
+$("abrirBajar").onclick=function(){var p=$("panel");p.style.display=p.style.display=="none"?"":"none";};
+$("bajar").onclick=function(){var cs=document.querySelectorAll(".per"),ns=[];for(var i=0;i<cs.length;i++)if(cs[i].checked)ns.push(cs[i].value);
+ if(!ns.length){$("msgBajar").innerHTML="<p class=err>Elige al menos una persona.</p>";return;}
+ pedirPdf(this,$("msgBajar"),Number($("desde").value),Number($("hasta").value),ns);};
+function verMes(){var V=$("vista");V.setAttribute("data-ok","1");
+ if(!(D.meses||[]).length){V.innerHTML="<div class=vacio>Todavía no hay meses creados.</div>";ms.style.display="none";$("abrirBajar").style.display="none";return;}
+ V.innerHTML="<div class=vacio>Cargando…</div>";
+ google.script.run.withSuccessHandler(pintarVista).withFailureHandler(function(e){V.innerHTML="<p class=err>"+esc(e.message)+"</p>";})
+  .verCalificaciones(D.codigo,Number(ms.value));}
+function cls(v){return (v===""||v===null)?"":(v>=1?"v1":(v===0?"v0":"vm"));}
+function pintarVista(r){var V=$("vista");
+ if(!r.personas.length){V.innerHTML="<div class=vacio>No hay personas en este mes.</div>";return;}
+ var h="<div class=sems>"+r.etiquetas.map(function(e,i){return "S"+(i+1)+": "+esc(e);}).join(" · ")+"</div>";
+ r.personas.forEach(function(p){var tot=0;
+  var t="<table><tr><th>KPI</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>$</th></tr>";
+  p.kpis.forEach(function(k){tot+=Number(k.ganado)||0;
+   t+="<tr><td><b>"+esc(k.kpi)+"</b>"+(k.que?"<div class=q>"+esc(k.que)+"</div>":"")+
+    (k.nota?"<div class=com>💬 "+esc(k.nota)+"</div>":"")+"</td>"+
+    k.sem.map(function(v){return "<td class="+cls(v)+">"+(v===""||v===null?"–":v)+"</td>";}).join("")+"<td>"+money(k.ganado)+"</td></tr>";});
+  t+="<tr class=tot><td>Total del mes</td><td colspan=4></td><td>"+money(tot)+"</td></tr></table>";
+  h+="<div class=card><h3>"+esc(p.nombre)+"<small>"+money(tot)+" de "+money(p.maximo)+"</small></h3><div class=cuerpo>"+t+
+   "<button class=pdf data-n=\""+esc(p.nombre)+"\">⬇ Resolución de "+esc(String(p.nombre).split(" ")[0])+" ("+esc(r.mes)+")</button><div class=msg></div></div></div>";});
+ V.innerHTML=h;var bs=V.querySelectorAll(".pdf");
+ for(var i=0;i<bs.length;i++)bs[i].onclick=function(){pedirPdf(this,this.nextSibling,Number(ms.value),Number(ms.value),[this.getAttribute("data-n")]);};}
+function pedirPdf(b,msg,desde,hasta,nombres){b.disabled=true;
+ msg.innerHTML="<p>Generando el PDF… (unos segundos por cada resolución)</p>";
+ google.script.run.withSuccessHandler(function(r){b.disabled=false;
+  var bin=atob(r.datos),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([u],{type:"application/pdf"}));
+  var a=document.createElement("a");a.href=url;a.download=r.archivo;a.target="_blank";document.body.appendChild(a);a.click();
+  msg.innerHTML="<p class=ok>✔ Listo: "+r.cuantas+(r.cuantas==1?" resolución":" resoluciones en un solo PDF")+". Si no se descargó, <a href='"+url+"' download='"+esc(r.archivo)+"' target='_blank'>toca aquí</a>.</p>";})
+  .withFailureHandler(function(e){b.disabled=false;msg.innerHTML="<p class=err>"+esc(e.message)+"</p>";})
+  .descargarResoluciones(D.codigo,desde,hasta,nombres);}
+if(!D.semanas.length)tab(2);
+}
+</script></body></html>
