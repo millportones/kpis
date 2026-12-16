@@ -369,7 +369,7 @@ function panelPdf(){
 
 // ---------- Validar mes (evaluador) ----------
 function vValidar(){
-  var v=$("vista"),d=S.D,ab=d.abiertos||[];
+  var v=$("vista"),d=S.D;if(!d.abiertos)d.abiertos=(d.meses||[]).map(function(m){return{anio:d.anio,mes:m.mes,nombre:m.nombre};});var ab=d.abiertos;
   if(!ab.length){v.innerHTML='<div class="vacio">No hay meses abiertos para validar.</div>';return;}
   // por defecto: el mes pasado mientras no llegue el día de cierre; si no, el más reciente
   var hoy=new Date(),ant=new Date(hoy.getFullYear(),hoy.getMonth()-1,1),sel=ab.length-1;
