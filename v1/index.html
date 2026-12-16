@@ -125,23 +125,56 @@ ul.coms{margin:6px 0;padding-left:18px;font-size:13px;line-height:1.55}
 details.mesD{border:1px solid #e6ece7;border-radius:10px;margin:8px 0;padding:0 10px;background:#fff}
 details.mesD summary{cursor:pointer;padding:10px 2px;font-size:14px}
 .tabla.plana{box-shadow:none;margin-top:4px}
+@media (max-width:520px){th,td{padding-left:3px;padding-right:3px}details.mesD{padding:0 6px}details.mesD table{font-size:12px}details.mesD .q{font-size:11px}}
+@media (max-width:360px){details.mesD table{font-size:11px}details.mesD th,details.mesD td{padding-left:2px;padding-right:2px}details.mesD td.izq{hyphens:auto;-webkit-hyphens:auto}}
 .pcard{border-top:1px solid #eef2ef;padding:10px 0}.pcard .pc1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .pcard .pcV{text-align:right;white-space:nowrap}.pcard .pcV b{font-size:20px}.pcard .pc2{margin:6px 0 4px;display:flex;flex-wrap:wrap;gap:4px}
 .pcard .pc3{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 body.g1{zoom:1.15}body.g2{zoom:1.3}
 .gtip{position:fixed;pointer-events:none;background:#16261b;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;z-index:30;display:none;max-width:260px;line-height:1.4}
+.offline{margin:0 -16px;background:#46524a;color:#fff;font-size:12.5px;font-weight:600;padding:7px 14px;text-align:center;line-height:1.45}
+.offline.cola{background:#8a5a00}.offline.listo{background:#2A6E4F}.offline a{color:#F4C04A;text-decoration:underline;cursor:pointer;margin-left:6px}
+#avisosApp{padding-bottom:0}#avisosApp:empty{display:none}#avisosApp .aviso{margin:4px 0}
+.dosBtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bEst{border:2px solid #F4C04A;background:#F4C04A;color:#0A3A18;border-radius:10px;padding:10px 6px;font:700 15px Montserrat,Arial,sans-serif;cursor:pointer;line-height:1.25}
+.bEst small{display:block;font-weight:500;font-size:11.5px;color:#5c4a12;margin-top:2px}
+.bEst.hecho{background:#E3F3E5;border-color:#2e7d32;color:#1b5e20;cursor:default}.bEst.hecho small{color:#2A6E4F}
+.compM{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.igual>div{display:flex}.igual>div>button{margin:0}
+.firmaCaja{position:relative;border:2px dashed #2A6E4F;border-radius:10px;background:#fff;margin-top:6px;user-select:none;-webkit-user-select:none}
+.firmaCaja canvas{display:block;width:100%;height:210px;touch-action:none;cursor:crosshair}
+.firmaCaja .linea{position:absolute;left:8%;right:8%;bottom:48px;border-bottom:1.5px solid #9aa79d;pointer-events:none}
+.firmaCaja .x{position:absolute;left:5%;bottom:50px;color:#9aa79d;font:700 18px Montserrat,Arial,sans-serif;pointer-events:none}
+.firmaCaja .ph{position:absolute;left:0;right:0;top:38%;text-align:center;color:#b3beb6;font-size:15px;pointer-events:none}
+.fotoF{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fotoB{display:inline-flex;align-items:center;gap:6px;border:1px dashed #2A6E4F;border-radius:8px;padding:7px 10px;font:600 12.5px Montserrat,Arial,sans-serif;color:#2A6E4F;cursor:pointer;background:#fff}
+.fotoF img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #c9d6cc;cursor:pointer}
+a.evid{display:inline-block;font-size:11.5px;font-weight:700;color:#2A6E4F;background:#E3F3E5;border-radius:8px;padding:2px 7px;margin:4px 4px 0 0;cursor:pointer;text-decoration:none}
+.capa{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:26;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px}
+.capa .card{width:100%;max-width:760px;margin:0}
+.tourAro{position:fixed;z-index:40;border-radius:10px;box-shadow:0 0 0 3px #F4C04A,0 0 0 9999px rgba(7,25,13,.55);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
+.tourAro.sinAro{box-shadow:0 0 0 9999px rgba(7,25,13,.55)}
+.tourCaja{position:fixed;z-index:41;background:#fff;border-radius:12px;padding:14px 16px;width:min(340px,calc(100vw - 24px));box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:14px;line-height:1.45;color:#16261b}
+.tourCaja b.t{display:block;color:#0B3D1C;font-size:15.5px;margin-bottom:4px}
+.tourCaja .pie2{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.copa{background:linear-gradient(90deg,#0B3D1C,#2A6E4F);color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13.5px;line-height:1.55}
+.copa b{color:#F4C04A}
+.pila{display:flex;gap:2px;height:12px;min-width:110px}.pila i{display:block;height:100%}.pila i:last-child{border-radius:0 4px 4px 0}
 </style></head><body>
 <div id="acceso" class="wrap" style="display:none"></div>
 <div id="app" style="display:none">
  <div class="top">
-  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir bLetra" onclick="cambiarLetra()" title="Letra más grande">A+</button><button class="salir" id="miClave" title="Cambiar mi contraseña">🔑</button><button class="salir" id="salir">Salir</button></div></div>
+  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="ayuda" title="Recorrido guiado: cómo se usa">?</button><button class="salir bLetra" onclick="cambiarLetra()" title="Letra más grande">A+</button><button class="salir" id="miClave" title="Cambiar mi contraseña">🔑</button><button class="salir" id="salir">Salir</button></div></div>
   <div class="quien" id="quien"></div>
   <div class="tabs" id="tabs"></div>
+  <div id="sinRed" class="offline" style="display:none"></div>
  </div>
+ <div class="wrap" id="avisosApp"></div>
  <div class="wrap" id="vista"></div>
 </div>
 <div class="pie">Mill Portones · Gestión del Talento Humano<br><span id="ver"></span></div>
 <div id="modal"></div>
+<div id="capa"></div>
 <div class="gtip" id="gtip"></div>
 <script>
 // ===================== CONFIGURACIÓN =====================
@@ -168,11 +201,11 @@ function api(fn,args,publica){
   if(!publica){body.codigo=S.codigo;body.sesion=S.sesion;}
   return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
    .then(function(r){return r.json();})
-   .then(function(r){if(!r.ok){var e=new Error(r.error);throw e;}return r.data;})
+   .then(function(r){if(S.offline){S.offline=false;pintarRed();}if(!r.ok){var e=new Error(r.error);throw e;}return r.data;})
    .catch(function(e){
      var m=String(e&&e.message||e);
      if(m==="SESION"){S.sesion="";guardaLocal("kpiSesion","");entrar();}
-     if(m==="Failed to fetch"||m.indexOf("NetworkError")!==-1)throw new Error("No hay conexión. Revisa tu internet e inténtalo de nuevo.");
+     if(m==="Failed to fetch"||m.indexOf("NetworkError")!==-1||m==="Load failed"||(e&&e.name==="TypeError"&&/fetch|network/i.test(m))){var x=new Error("No hay conexión. Revisa tu internet e inténtalo de nuevo.");x.red=true;throw x;}
      throw new Error(m);});
 }
 function descargar(d,tipo){
@@ -301,9 +334,10 @@ function entrar(){
     if(d.primeraVez)return pantallaPrimeraVez(d);
     if(d.pedirClave){guardaLocal("kpiCorreo",d.correo);return pantallaAcceso("",d.correo);}
     if(d.otp)return pantallaOtp(d);
-    S.D=d;S.anio=d.anio;armarApp();
+    S.D=d;S.anio=d.anio;S.offline=false;guardaJSON("kpiD_"+S.codigo,d);armarApp();despuesDeEntrar();
   }).catch(function(e){
     var m=e.message;
+    if(e.red&&S.sesion){var c=leeJSON("kpiD_"+S.codigo);if(c&&c.nombre){S.D=c;S.anio=c.anio;S.offline=true;armarApp();setTimeout(mandarCola,1500);return;}}
     if(m==="CODIGO_INVALIDO"){guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Tu liga ya no es válida. Entra con tu correo y contraseña.");}
     if(m==="PENDIENTE")return pantallaAcceso("Tu registro está en revisión. Cuando RH lo apruebe te llegará un correo.");
     if(m==="INACTIVO"){guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";return pantallaAcceso("Tu acceso está desactivado. Habla con RH.");}
@@ -316,27 +350,32 @@ function entrar(){
 var TABS=[
  {id:"calificar",t:"Calificar",si:function(p){return p.calificar;}},
  {id:"equipo",t:function(d){return d.permisos.admin?"Equipos":"Mi equipo";},si:function(p){return p.equipo;}},
- {id:"ver",t:"Ver calificaciones",si:function(p,d){return d.tipo!=="Contabilidad";}},
+ {id:"ver",t:"Ver calificaciones",si:function(p,d){return d.tipo!=="Contabilidad"&&d.tipo!=="Colaborador";}},
  {id:"validar",t:"Validar mes",si:function(p,d){return d.tipo==="Evaluador";}},
- {id:"graficas",t:"Gráficas",si:function(){return true;}},
+ {id:"graficas",t:"Gráficas",si:function(p,d){return d.tipo!=="Colaborador";}},
  {id:"montos",t:"Montos",si:function(p){return p.montos;}},
  {id:"descuentos",t:"Descuentos",si:function(p){return p.descuentos;}},
+ {id:"comprobantes",t:"Mis comprobantes",si:function(p){return!!p.portal;}},
+ {id:"mihist",t:"Mi historial",si:function(p,d){return!!p.portal&&!!d.yo;}},
  {id:"admin",t:"Administrar",si:function(p){return p.admin;}}
 ];
 function armarApp(){
   var d=S.D;$("acceso").style.display="none";$("app").style.display="";
   $("quien").textContent=d.nombre+" · "+d.tipo;$("ver").textContent=d.version||"";
-  $("anio").innerHTML=d.anios.map(function(a){return'<option'+(a===d.anio?" selected":"")+">"+a+"</option>";}).join("");
-  $("anio").style.display=d.anios.length>1?"":"none";
+  $("anio").innerHTML=(d.anios||[]).map(function(a){return'<option'+(a===d.anio?" selected":"")+">"+a+"</option>";}).join("");
+  $("anio").style.display=(d.anios||[]).length>1?"":"none";
   $("anio").onchange=function(){S.anio=Number(this.value);entrar();};
-  $("salir").onclick=function(){if(!confirm("¿Cerrar sesión? Para volver a entrar usarás tu correo y contraseña."))return;guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";S.sesion="";pantallaAcceso("");};
-  $("miClave").onclick=miClave;
+  $("salir").onclick=function(){var n=cuantosEnCola();if(!confirm((n?"Ojo: "+n+(n===1?" persona calificada sin señal espera":" personas calificadas sin señal esperan")+" mandarse desde este aparato. Se mandarán cuando vuelvas a entrar aquí.\n\n":"")+"¿Cerrar sesión? Para volver a entrar usarás tu correo y contraseña."))return;
+    borrarCaches();guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";S.sesion="";S.D=null;S.cal=null;S.offline=false;pantallaAcceso("");};
+  $("miClave").onclick=miClave;$("ayuda").onclick=function(){iniciarTour();};
   var vis=TABS.filter(function(t){return t.si(d.permisos,d);});
   if(!vis.some(function(t){return t.id===S.tab;}))S.tab=vis[0]&&vis[0].id;
   $("tabs").innerHTML=vis.map(function(t){return'<button data-t="'+t.id+'"'+(t.id===S.tab?' class="on"':"")+">"+(typeof t.t==="function"?t.t(d):t.t)+"</button>";}).join("");
   Array.prototype.forEach.call($("tabs").children,function(b){b.onclick=function(){S.tab=b.getAttribute("data-t");armarApp();};});
-  $("vista").className="wrap"+(S.tab==="montos"||S.tab==="admin"||S.tab==="graficas"||S.tab==="equipo"||(S.tab==="calificar"&&vistaCal()==="tabla")||S.tab==="validar"?" ancho":"");
-  ({calificar:vCalificar,equipo:vEquipo,ver:vVer,validar:vValidar,graficas:vGraf,montos:vMontos,descuentos:vDescuentos,admin:vAdmin})[S.tab]();
+  $("vista").className="wrap"+(["montos","admin","graficas","equipo","validar","mihist"].indexOf(S.tab)!==-1||(S.tab==="calificar"&&vistaCal()==="tabla")?" ancho":"");
+  pintarAvisos();pintarRed();
+  if(!S.tab){$("vista").innerHTML='<div class="vacio">Tu usuario todavía no tiene pantallas. Habla con RH.</div>';return;}
+  ({calificar:vCalificar,equipo:vEquipo,ver:vVer,validar:vValidar,graficas:vGraf,montos:vMontos,descuentos:vDescuentos,comprobantes:vComprobantes,mihist:vMiHist,admin:vAdmin})[S.tab]();
   aplicarLetra();
 }
 
@@ -361,14 +400,18 @@ function cargarSemana(){
   if(S.cal.key===key&&S.cal.r&&Date.now()-S.cal.t<300000){pintarSemana();return;}
   l.innerHTML='<div class="cargando">Cargando…</div>';$("barraSem").innerHTML="";
   var uni=function(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;});};
+  var deCache=function(){var c=leeJSON(semK(key));if(!c||!c.r)return false;S.cal={key:key,s:s,r:c.r,t:0,borr:leeBorr(key),cache:c.t};pintarSemana();return true;};
+  if((navigator.onLine===false||S.offline)&&deCache())return;
   api("cargarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,soloPuestos:uni((S.D.equipo||[]).map(function(e){return e.puesto;}))}).then(function(r){
-    S.cal={key:key,s:s,r:r,t:Date.now(),borr:leeBorr(key)};pintarSemana();
-  }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+    S.cal={key:key,s:s,r:r,t:Date.now(),borr:leeBorr(key)};guardaJSON(semK(key),{t:Date.now(),r:r});pintarSemana();
+  }).catch(function(e){if(e.red&&deCache())return;
+    l.innerHTML='<div class="aviso rojo">'+esc(e.red?"Sin señal, y esta semana no se ha abierto antes en este aparato. Ábrela una vez con señal para poder calificarla sin señal.":e.message)+"</div>";});
 }
 // Borrador: lo que el evaluador va marcando antes de «Guardar semana» (se queda en el celular)
 function idP(p){return p.puesto+"|"+p.nombre;}
 function leeBorr(key){try{return JSON.parse(leeLocal("kpiBorr_"+S.codigo+"_"+key)||"{}");}catch(e){return{};}}
-function guardaBorr(){var c=S.cal;var t=JSON.stringify(c.borr);guardaLocal("kpiBorr_"+S.codigo+"_"+c.key,t==="{}"?"":t);}
+function guardaBorrDe(c){var t=JSON.stringify(c.borr);guardaLocal("kpiBorr_"+S.codigo+"_"+c.key,t==="{}"?"":t);}
+function guardaBorr(){guardaBorrDe(S.cal);}
 function borrDe(p){var b=S.cal.borr,i=idP(p);if(!b[i])b[i]={v:{},n:{},m:""};return b[i];}
 function valorDe(p,j){var k=p.kpis[j],b=S.cal.borr[idP(p)];if(!k.fijo&&b&&b.v[j]!==undefined)return b.v[j];return k.valor;}
 function notaDe(p,j){var k=p.kpis[j],b=S.cal.borr[idP(p)];if(!k.fijo&&b&&b.n[j]!==undefined)return b.n[j];return k.nota||"";}
@@ -387,7 +430,7 @@ function pintarSemana(){
   $("vista").className="wrap"+(vt==="tabla"?" ancho":"");
   if(!ps.length){l.innerHTML='<div class="vacio">No hay personas para calificar con esos filtros en esta semana.</div>';$("barraSem").innerHTML="";return;}
   var hayLibres=ps.some(function(p){return cuenta2(p)&&p.kpis.some(function(k,j){return!k.fijo&&valorDe(p,j)==="";});});
-  l.innerHTML='<div class="herr"><div class="seg"><button data-vt="tarjetas"'+(vt==="tarjetas"?' class="on"':"")+'>▤ Tarjetas</button><button data-vt="tabla"'+(vt==="tabla"?' class="on"':"")+'>▦ Tabla</button></div>'+
+  l.innerHTML=(S.cal.cache?'<div class="aviso">📵 Sin señal: es la lista que se guardó en este aparato el '+fechaCorta(S.cal.cache)+'. Califica normal; al guardar se queda en el celular y se manda solo cuando regrese la señal.</div>':"")+'<div class="herr"><div class="seg"><button data-vt="tarjetas"'+(vt==="tarjetas"?' class="on"':"")+'>▤ Tarjetas</button><button data-vt="tabla"'+(vt==="tabla"?' class="on"':"")+'>▦ Tabla</button></div>'+
     '<button class="btn chico sec" id="todo1"'+(hayLibres?"":" disabled")+' title="Pone 1 en todo lo que está vacío. Luego solo cambias a quien no cumplió.">✔ Todo en 1 a los que faltan</button></div>';
   Array.prototype.forEach.call(l.querySelectorAll("[data-vt]"),function(b){b.onclick=function(){guardaLocal("kpiVistaCal",b.getAttribute("data-vt"));pintarSemana();};});
   $("todo1").onclick=function(){ps.forEach(function(p){todoEn1(p);});guardaBorr();pintarSemana();};
@@ -410,11 +453,11 @@ function tablaSemana(ps){
     var h='<table><tr><th class="izq">'+esc(pu)+"</th>"+kp.map(function(k){return'<th title="'+esc(k.que)+'">'+esc(k.kpi)+'<div class="mini">'+Math.round((k.peso||0)*100)+"%</div></th>";}).join("")+'<th class="num">Semana</th><th></th></tr>';
     gente.forEach(function(p,r){
       var gris=!cuenta2(p);
-      h+='<tr data-p="'+esc(idP(p))+'"'+(gris?' class="gris"':"")+'><td class="izq"><b>'+hl(p.nombre,p.puesto)+'</b><div class="mini">'+esc(p.sucursal)+(p.validado?" · validado":!p.aplica?" · no le toca":"")+"</div>"+(p._err?'<div class="mini rojo">'+esc(p._err)+"</div>":"")+"</td>";
+      h+='<tr data-p="'+esc(idP(p))+'"'+(gris?' class="gris"':"")+'><td class="izq"><b>'+hl(p.nombre,p.puesto)+'</b><div class="mini">'+esc(p.sucursal)+(p.validado?" · validado":!p.aplica?" · no le toca":"")+(p.sinBono?' · <span title="'+esc(p.sinBono)+'">1er mes sin bono</span>':"")+((S.cal.borr[idP(p)]||{}).q?' · <b>⏳ espera señal</b>':"")+"</div>"+(p._err?'<div class="mini rojo">'+esc(p._err)+"</div>":"")+"</td>";
       p.kpis.forEach(function(k,j){
         var v=valorDe(p,j),n=notaDe(p,j);
         if(k.fijo)h+='<td class="fijoT"><span class="val '+clase(k.valor)+'">'+(k.valor===""?"—":k.valor)+"</span>"+(k.nota?'<span class="nn" title="'+esc(k.nota)+'">✎</span>':"")+'<a class="mini" data-cor="'+j+'">corregir</a></td>';
-        else h+='<td><div class="celda"><input class="tc '+clase(v)+(v===0&&!n.trim()?" falta":"")+'" data-j="'+j+'" data-r="'+r+'" inputmode="decimal" autocomplete="off" value="'+(v===""?"":v)+'"'+(gris?" disabled":"")+'><button class="nb'+(n.trim()?" con":"")+'" data-nj="'+j+'" title="'+(n?esc(n):"Agregar nota")+'"'+(gris?" disabled":"")+">✎</button></div>"+puntitos(k,w)+"</td>";
+        else h+='<td><div class="celda"><input class="tc '+clase(v)+(v===0&&!n.trim()?" falta":"")+'" data-j="'+j+'" data-r="'+r+'" inputmode="decimal" autocomplete="off" value="'+(v===""?"":v)+'"'+(gris?" disabled":"")+'><button class="nb'+(conNota(p,j)?" con":"")+'" data-nj="'+j+'" title="'+(n?esc(n):"Agregar nota o foto")+(fotoDe(S.cal.key,p,j)?" · 📎 con foto":"")+'"'+(gris?" disabled":"")+">✎</button></div>"+puntitos(k,w)+"</td>";
       });
       var q=cuenta(p);
       h+='<td class="num mto">'+money(q.monto)+'</td><td>'+(p.kpis.some(function(k){return!k.fijo;})&&!gris?'<button class="btn chico sec t1" title="Todo en 1">1</button>':"")+"</td></tr>";
@@ -430,13 +473,13 @@ function tablaSemana(ps){
           if(x!==""&&(isNaN(x)||x<0||x>1)){inp.classList.add("falta");inp.value="";return;}
           var b=borrDe(p);if(x===""&&p.kpis[j].valor==="")delete b.v[j];else b.v[j]=x;
           inp.value=x===""?"":x;inp.className="tc "+clase(x)+(x===0&&!notaDe(p,j).trim()?" falta":"");
-          if(x===0&&!notaDe(p,j).trim())notaCelda(p,j,function(){inp.classList.toggle("falta",!notaDe(p,j).trim());tr.querySelector('[data-nj="'+j+'"]').classList.toggle("con",!!notaDe(p,j).trim());fila();});
+          if(x===0&&!notaDe(p,j).trim())notaCelda(p,j,function(){inp.classList.toggle("falta",!notaDe(p,j).trim());tr.querySelector('[data-nj="'+j+'"]').classList.toggle("con",conNota(p,j));fila();});
           fila();};
         inp.onkeydown=function(e){var d=e.key==="Enter"||e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0;if(!d)return;e.preventDefault();inp.onchange();
           var todos=Array.prototype.slice.call(t.querySelectorAll('input.tc[data-j="'+j+'"]:not([disabled])')),i=todos.indexOf(inp),sig=todos[i+d];if(sig){sig.focus();sig.select();}};
         inp.onfocus=function(){inp.select();};
       });
-      Array.prototype.forEach.call(tr.querySelectorAll("[data-nj]"),function(b){var j=Number(b.getAttribute("data-nj"));b.onclick=function(){notaCelda(p,j,function(){b.classList.toggle("con",!!notaDe(p,j).trim());b.title=notaDe(p,j)||"Agregar nota";var i=tr.querySelector('input[data-j="'+j+'"]');i.classList.toggle("falta",valorDe(p,j)===0&&!notaDe(p,j).trim());fila();});};});
+      Array.prototype.forEach.call(tr.querySelectorAll("[data-nj]"),function(b){var j=Number(b.getAttribute("data-nj"));b.onclick=function(){notaCelda(p,j,function(){b.classList.toggle("con",conNota(p,j));b.title=(notaDe(p,j)||"Agregar nota o foto")+(fotoDe(S.cal.key,p,j)?" · 📎 con foto":"");var i=tr.querySelector('input[data-j="'+j+'"]');i.classList.toggle("falta",valorDe(p,j)===0&&!notaDe(p,j).trim());fila();});};});
       Array.prototype.forEach.call(tr.querySelectorAll("[data-cor]"),function(a){a.onclick=function(){pedirCorreccion(p,p.kpis[Number(a.getAttribute("data-cor"))],s);};});
       var t1=tr.querySelector(".t1");if(t1)t1.onclick=function(){todoEn1(p);guardaBorr();pintarSemana();};
     });
@@ -448,13 +491,13 @@ function notaCelda(p,j,listo){
   modal('<h3>Nota · '+esc(p.nombre)+'</h3><div class="cuerpo"><p><b>'+esc(k.kpi)+"</b> · "+esc(k.que)+"<br>Calificación: <b>"+(valorDe(p,j)===""?"—":valorDe(p,j))+"</b></p>"+
    '<textarea id="ncT" rows="3" placeholder="¿Qué pasó?">'+esc(notaDe(p,j))+"</textarea>"+chipsNotas()+
    (S.cal.r.esRH&&k.valor!==""?'<input type="text" id="ncM" placeholder="Motivo del cambio (RH)" value="'+esc((S.cal.borr[idP(p)]||{}).m||"")+'" style="margin-top:8px">':"")+
-   '<button class="btn full" id="ncOk">Listo</button></div>');
-  var t=$("ncT");t.focus();ligarChips($("modal"),t,function(){});
+   '<div id="ncF"></div><button class="btn full" id="ncOk">Listo</button></div>');
+  var t=$("ncT");t.focus();ligarChips($("modal"),t,function(){});montarFoto($("ncF"),p,j,null);
   $("ncOk").onclick=function(){var b=borrDe(p);b.n[j]=t.value;if(b.v[j]===undefined&&k.valor!=="")b.v[j]=k.valor;if($("ncM"))b.m=$("ncM").value;cerrarModal();listo();};
 }
 window.addEventListener("beforeunload",function(e){
   if(!S.cal||!S.cal.r)return;
-  var hay=S.cal.r.personas.some(function(p){return pendientesDe(p)>0;});
+  var hay=S.cal.r.personas.some(function(p){return pendientesDe(p)>0&&!(S.cal.borr[idP(p)]||{}).q;});
   if(hay){e.preventDefault();e.returnValue="Tienes calificaciones sin guardar.";return e.returnValue;}
 });
 function pintarBarra(){
@@ -464,6 +507,7 @@ function pintarBarra(){
   var h='<div class="resSem"><div class="resN"><b>'+compl+"/"+cuentan+'</b> personas completas · Monto de la semana <b>'+money(tot)+"</b></div>";
   if(falta.length)h+='<div class="mini">Faltan: '+falta.map(function(x){return'<a data-ir="'+esc(idP(x.p))+'">'+esc(x.p.nombre)+" ("+x.f+")</a>";}).join(", ")+"</div>";
   else if(cuentan)h+='<div class="mini">✔ Ya están todos calificados.</div>';
+  var enC=ps.filter(function(p){return(c.borr[idP(p)]||{}).q;}).length;if(enC)h+='<div class="mini"><b>⏳ '+enC+(enC===1?" persona espera":" personas esperan")+" señal para mandarse.</b></div>";
   h+='<button class="btn full" id="gSem"'+(pend?"":" disabled")+">Guardar semana"+(pend?" ("+pend+" calificaciones)":"")+'</button><div id="gMsg"></div></div>';
   $("barraSem").innerHTML=h;
   Array.prototype.forEach.call($("barraSem").querySelectorAll("[data-ir]"),function(a){a.onclick=function(){irA(a.getAttribute("data-ir"));};});
@@ -472,32 +516,22 @@ function pintarBarra(){
 function irA(id){var el=document.querySelector('.card[data-p="'+id.replace(/"/g,'\\"')+'"]');if(!el)return;
   el.classList.remove("cerrada");el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("brilla");setTimeout(function(){el.classList.remove("brilla");},1600);}
 function guardarSemana(personas,m){
-  var c=S.cal,s=c.s,esRH=c.r.esRH,envio=[],n=0;
-  for(var i=0;i<personas.length;i++){var p=personas[i],b=borrDe(p),kp=[];
-    for(var j=0;j<p.kpis.length;j++){var k=p.kpis[j];if(k.fijo||b.v[j]===undefined)continue;
-      var v=b.v[j],nota=(b.n[j]||"").trim();if(v==="")continue;
-      if(v===0&&!nota){msg(m,"Falta la nota de "+esc(k.kpi)+" en "+esc(p.nombre)+" (pusiste 0).","err");irA(idP(p));return;}
-      if(esRH&&k.valor!==""&&!(b.m||"").trim()){msg(m,"Escribe el motivo del cambio de "+esc(p.nombre)+".","err");irA(idP(p));return;}
-      kp.push({fila:k.fila,kpi:k.kpi,valor:v,nota:nota});}
-    if(kp.length){envio.push({puesto:p.puesto,nombre:p.nombre,kpis:kp,motivo:b.m||""});n+=kp.length;}}
-  if(!envio.length)return msg(m,"No hay nada nuevo que guardar.","err");
-  var faltan=visibles().filter(function(p){return cuenta2(p)&&cuenta(p).hechos<p.kpis.length;}).length;
-  if(!esRH&&!confirm("Vas a guardar "+n+" calificaciones de "+envio.length+(envio.length===1?" persona":" personas")+".\nYa guardadas no se pueden cambiar (solo con «Pedir corrección»)."+(faltan?"\n\nOjo: "+faltan+(faltan===1?" persona sigue incompleta":" personas siguen incompletas")+"; las puedes completar y guardar después.":"")+"\n\n¿Guardar?"))return;
-  Array.prototype.forEach.call(document.querySelectorAll("#gSem,.gSolo"),function(b){b.disabled=true;});msg(m,"Guardando…");
-  api("guardarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,personas:envio}).then(function(r){
-    var errs=[];
-    r.resultados.forEach(function(x){
-      var p=c.r.personas.filter(function(q){return q.nombre===x.nombre&&q.puesto===x.puesto;})[0];if(!p)return;
-      if(x.error){errs.push(x.nombre+": "+x.error);p._err=x.error;return;}
-      p._err="";var b=borrDe(p),e=envio.filter(function(q){return q.nombre===x.nombre&&q.puesto===x.puesto;})[0];
-      e.kpis.forEach(function(k){var j=p.kpis.map(function(o){return o.fila;}).indexOf(k.fila);var o=p.kpis[j];
-        o.valor=k.valor;o.nota=k.nota;if(!esRH)o.fijo=true;delete b.v[j];delete b.n[j];});
-      b.m="";if(!Object.keys(b.v).length&&!Object.keys(b.n).length)delete c.borr[idP(p)];
-    });
-    guardaBorr();pintarSemana();
-    var ok=r.resultados.filter(function(x){return x.ok;}).length;
-    msg($("gMsg"),errs.length?"Se guardaron "+ok+". No se guardaron:<br>"+errs.map(esc).join("<br>"):"✔ Guardado ("+ok+(ok===1?" persona)":" personas)"),errs.length?"err":"ok");
-  }).catch(function(e){Array.prototype.forEach.call(document.querySelectorAll("#gSem,.gSolo"),function(b){b.disabled=false;});msg(m,esc(e.message),"err");});
+  var c=S.cal,s=c.s,esRH=c.r.esRH,a=armarEnvio(c.r,c.borr,c.key,personas,esRH);
+  if(a.err){msg(m,esc(a.err.t),"err");irA(idP(a.err.p));return;}
+  if(!a.envio.length)return msg(m,"No hay nada nuevo que guardar.","err");
+  var faltan=visibles().filter(function(p){return cuenta2(p)&&cuenta(p).hechos<p.kpis.length;}).length,fotos=0;
+  a.envio.forEach(function(e){e.kpis.forEach(function(k){if(k.foto)fotos++;});});
+  if(!esRH&&!confirm("Vas a guardar "+a.n+" calificaciones de "+a.envio.length+(a.envio.length===1?" persona":" personas")+(fotos?" (con "+fotos+(fotos===1?" foto)":" fotos)"):"")+".\nYa guardadas no se pueden cambiar (solo con «Pedir corrección»)."+(faltan?"\n\nOjo: "+faltan+(faltan===1?" persona sigue incompleta":" personas siguen incompletas")+"; las puedes completar y guardar después.":"")+"\n\n¿Guardar?"))return;
+  if(navigator.onLine===false)return encolar(c,a.envio,m);
+  var botones=function(on){Array.prototype.forEach.call(document.querySelectorAll("#gSem,.gSolo"),function(b){b.disabled=!on;});};
+  botones(false);msg(m,fotos?"Guardando… (con fotos tarda un poco más)":"Guardando…");
+  api("guardarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,personas:a.envio}).then(function(r){
+    var z=aplicarResultados(c.r,c.borr,c.key,a.envio,r,esRH);
+    guardaBorrDe(c);guardaJSON(semK(c.key),{t:Date.now(),r:c.r});
+    if(S.cal!==c)return;
+    pintarSemana();
+    msg($("gMsg"),z.errs.length?"Se guardaron "+z.ok+". Revisa:<br>"+z.errs.map(esc).join("<br>"):"✔ Guardado ("+z.ok+(z.ok===1?" persona)":" personas)"),z.errs.length?"err":"ok");
+  }).catch(function(e){if(e.red)return encolar(c,a.envio,m);botones(true);msg(m,esc(e.message),"err");});
 }
 function tarjetaPersona(p){
   var c=document.createElement("div"),esRH=S.cal.r.esRH,s=S.cal.s;c.className="card";c.setAttribute("data-p",idP(p));
@@ -507,13 +541,15 @@ function tarjetaPersona(p){
   if(p._err)h+='<div class="aviso rojo">'+esc(p._err)+"</div>";
   if(p.validado)h+='<div class="aviso">Este mes ya está validado. '+(esRH?"Como RH puedes cambiarlo (con motivo).":"Si algo está mal, usa «Pedir corrección».")+"</div>";
   if(!p.aplica)h+='<div class="aviso">Esta semana no le toca (entró después o ya había salido). Déjala vacía.</div>';
+  if(p.sinBono)h+='<div class="aviso">'+esc(p.sinBono)+' Califícalo igual: cuenta para su historial.</div>';
+  if((S.cal.borr[idP(p)]||{}).q)h+='<div class="aviso">⏳ Guardado en este aparato: se manda solo cuando regrese la señal.</div>';
   if(cuenta2(p)&&p.kpis.some(function(k,j){return!k.fijo&&valorDe(p,j)==="";}))h+='<button class="btn chico sec t1" style="margin-bottom:6px">✔ Todo en 1</button>';
   p.kpis.forEach(function(k,j){
     var v=valorDe(p,j),nota=notaDe(p,j);
     h+='<div class="kpi" data-j="'+j+'"><b>'+esc(k.kpi)+"</b> "+puntitos(k,s.semana)+'<div class="que">'+esc(k.que)+"</div>";
     if(k.fijo){h+='<div class="fijo"><span class="val '+clase(k.valor)+'">'+(k.valor===""?"—":k.valor)+'</span><span class="mini">'+(k.valor===""?"Sin calificar":"Guardado")+'</span><a data-cor="'+j+'">Pedir corrección</a></div>'+(k.nota?'<div class="com">'+esc(k.nota)+"</div>":"");}
     else{h+='<div class="btns">'+VALS.map(function(x){return'<button data-v="'+x+'" class="'+(v!==""&&Number(v)===x?(x>=1?"on1":x<=0?"on0":"onm"):"")+'">'+x+"</button>";}).join("")+"</div>"+
-      '<textarea class="nota'+(v!==""&&Number(v)<1||nota?" ver":"")+'" rows="2" placeholder="'+(v===0?"¿Qué pasó? (obligatorio)":"Nota (obligatoria si pones 0)")+'">'+esc(nota)+"</textarea>"+'<div class="chipsW'+(v!==""&&Number(v)<1||nota?" ver":"")+'">'+chipsNotas()+"</div>";}
+      '<textarea class="nota'+(v!==""&&Number(v)<1||nota?" ver":"")+'" rows="2" placeholder="'+(v===0?"¿Qué pasó? (obligatorio)":"Nota (obligatoria si pones 0)")+'">'+esc(nota)+"</textarea>"+'<div class="chipsW'+(v!==""&&Number(v)<1||nota?" ver":"")+'">'+chipsNotas()+"</div>"+'<div class="fotoW"></div>';}
     h+="</div>";
   });
   var editables=p.kpis.some(function(k){return!k.fijo;});
@@ -535,6 +571,7 @@ function tarjetaPersona(p){
       refrescar();};});
     var t=div.querySelector("textarea");if(t){t.oninput=function(){var b=borrDe(p);b.n[j]=t.value;if(b.v[j]===undefined&&p.kpis[j].valor!=="")b.v[j]=p.kpis[j].valor;refrescar();};ligarChips(div,t,t.oninput);}
     var cor=div.querySelector("[data-cor]");if(cor)cor.onclick=function(){pedirCorreccion(p,p.kpis[j],s);};
+    var fw=div.querySelector(".fotoW");if(fw)montarFoto(fw,p,j,null);
   });
   var mo=c.querySelector(".motivo");if(mo)mo.oninput=function(){borrDe(p).m=mo.value;guardaBorr();};
   var g=c.querySelector(".gSolo");if(g)g.onclick=function(){guardarSemana([p],c.querySelector(".msg"));};
@@ -553,8 +590,8 @@ function pedirCorreccion(p,k,s){
 }
 function modal(h,cls){$("modal").innerHTML='<div class="modal"><div class="card'+(cls?" "+cls:"")+'">'+h+"</div></div>";
   var m=$("modal").firstChild;if(cls==="grande")m.onclick=function(e){if(e.target===m)cerrarModal();};}
-function cerrarModal(){$("modal").innerHTML="";var t=$("gtip");if(t)t.style.display="none";}
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("modal").innerHTML)cerrarModal();});
+function cerrarModal(){$("modal").innerHTML="";var t=$("gtip");if(t)t.style.display="none";if(!$("tourCaja"))aplicarLetra();}
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if($("capa")&&$("capa").innerHTML)cerrarCapa();else if($("tourCaja"))cerrarTour();else if($("modal").innerHTML)cerrarModal();});
 
 // ---------- Filtros comunes: periodo y casillas de varios ----------
 function selMeses(id,actual,placeholder){
@@ -615,9 +652,9 @@ function cargarVer(){
     r.personas.forEach(function(p){
       if(p.mes!==ult){ult=p.mes;h+=(varios?'<h3 class="mesT">'+p.mesNombre+" "+S.anio+"</h3>":"")+'<p class="mini" style="margin:6px 2px 0">Semanas: '+p.etiquetas.map(function(e,i){return"S"+(i+1)+" "+e;}).join(" · ")+"</p>";}
       h+='<div class="card"><h3><span>'+hl(p.nombre,p.puesto)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+(varios?p.mesNombre+" · ":"")+esc(p.puesto)+" · "+esc(p.sucursal)+(p.mio?"":" · Evalúa: "+esc(p.evaluador))+"</span></span><small>"+
-        (p.ganado!=null?money(p.ganado-(p.descuento||0))+" de "+money(p.maximo):"")+(p.validado?' <span class="tag">Validado</span>':"")+'</small></h3><div class="cuerpo"><table><tr><th class="izq">KPI</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th>'+(p.ganado!=null?'<th class="num">$</th>':"")+"</tr>";
+        (p.ganado!=null?money(p.ganado-(p.descuento||0))+" de "+money(p.maximo):"")+(p.validado?' <span class="tag">Validado</span>':"")+(p.sinBono?' <span class="tag am" title="'+esc(p.sinBono)+'">1er mes sin bono</span>':"")+'</small></h3><div class="cuerpo"><table><tr><th class="izq">KPI</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th>'+(p.ganado!=null?'<th class="num">$</th>':"")+"</tr>";
       p.kpis.forEach(function(k){
-        h+='<tr><td class="izq"><b>'+esc(k.kpi)+'</b><div class="q">'+esc(k.que)+"</div>"+(k.nota?'<div class="com">'+esc(k.nota)+"</div>":"")+"</td>"+
+        h+='<tr><td class="izq"><b>'+esc(k.kpi)+'</b><div class="q">'+esc(k.que)+"</div>"+(k.nota?'<div class="com">'+esc(k.nota)+"</div>":"")+evLinks(k.ev)+"</td>"+
           k.sem.map(function(x){return'<td class="'+clase(x)+'">'+(x===""?"—":x)+"</td>";}).join("")+(k.ganado!=null?'<td class="num">'+money(k.ganado)+"</td>":"")+"</tr>";});
       if(p.descuento)h+='<tr><td class="izq" colspan="5" style="color:#c62828">Descuento por faltas</td><td class="num" style="color:#c62828">-'+money(p.descuento)+"</td></tr>";
       h+="</table></div></div>";});
@@ -737,13 +774,13 @@ function pintarEquipo(){
     ORD_EQ.map(function(o){return'<button data-o="'+o[0]+'"'+(o[0]===ord?' class="on"':"")+">"+o[1]+"</button>";}).join("")+'</div><span class="mini">Toca un nombre para ver su historial del año.</span></div>'+
    (angosto?ps.map(function(p){
      var tend=tendencia(p,uno),tags=dondeBajo(p);
-     return'<div class="pcard"><div class="pc1"><div><b>'+hl(p.nombre,p.puesto)+'</b><div class="mini">'+esc(p.puesto)+" · "+esc(p.sucursal)+(d.permisos.admin&&p.evaluador?" · Evalúa: "+esc(p.evaluador):"")+"</div></div>"+
+     return'<div class="pcard"><div class="pc1"><div><b>'+hl(p.nombre,p.puesto)+'</b><div class="mini">'+esc(p.puesto)+" · "+esc(p.sucursal)+(d.permisos.admin&&p.evaluador?" · Evalúa: "+esc(p.evaluador):"")+tagsEq(p)+"</div></div>"+
        '<div class="pcV"><b class="'+claseP(p.pct)+'">'+gPct(p.pct)+"</b>"+(uno&&tend?'<div class="mini">'+tend+" vs mes pasado</div>":"")+(!uno?sparkMeses(p.meses,r.desde,r.hasta):"")+"</div></div>"+
        '<div class="pc2">'+tags+'</div><div class="pc3 mini"><span>Ceros: '+(p.ceros?'<b class="pR">'+p.ceros+"</b>":"0")+"</span><span>Neto: <b>"+money(p.neto)+"</b></span>"+estadoEq(p)+"</div></div>";}).join(""):
    '<div class="tabla plana"><table><tr><th class="izq">Persona</th><th>Cumpl.</th>'+(uno?"<th>vs mes pasado</th>":"")+'<th class="izq">Dónde bajó</th><th>Ceros</th><th class="num">Neto</th><th>Estado</th></tr>'+
    ps.map(function(p){
      var tend=tendencia(p,uno)||'<span class="mini">—</span>';
-     return'<tr><td class="izq"><b>'+hl(p.nombre,p.puesto)+'</b><div class="mini">'+esc(p.puesto)+" · "+esc(p.sucursal)+(d.permisos.admin&&p.evaluador?" · Evalúa: "+esc(p.evaluador):"")+"</div></td>"+
+     return'<tr><td class="izq"><b>'+hl(p.nombre,p.puesto)+'</b><div class="mini">'+esc(p.puesto)+" · "+esc(p.sucursal)+(d.permisos.admin&&p.evaluador?" · Evalúa: "+esc(p.evaluador):"")+tagsEq(p)+"</div></td>"+
       '<td><b class="'+claseP(p.pct)+'">'+gPct(p.pct)+"</b>"+(!uno?sparkMeses(p.meses,r.desde,r.hasta):"")+"</td>"+(uno?"<td>"+tend+"</td>":"")+
       '<td class="izq">'+dondeBajo(p)+"</td>"+
       "<td>"+(p.ceros?'<b class="pR">'+p.ceros+"</b>":'<span class="mini">0</span>')+'</td><td class="num">'+money(p.neto)+"</td><td>"+estadoEq(p)+"</td></tr>";}).join("")+"</table></div>")+"</div></div>";
@@ -759,12 +796,15 @@ function verHistorial(pu,no,an){
   api("historial",{anio:an,puesto:pu,nombre:no}).then(function(r){if(S.hTok===tok&&$("hBody"))pintarHistorial(r);})
    .catch(function(e){if(S.hTok===tok&&$("hBody"))$("hBody").innerHTML='<div class="aviso rojo">'+esc(e.message)+'</div><button class="btn full sec" onclick="cerrarModal()">Cerrar</button>';});
 }
-function pintarHistorial(r){
+function pintarHistorial(r,enVista){
   var b=$("hBody"),R=r.resumen,st=gEstado(R.pct),con=r.meses.filter(function(m){return m.pct!=null;}),bajo=R.kpis[0];
-  var h='<p class="mini" style="margin:8px 0 0">'+esc(r.puesto)+" · "+esc(r.sucursal||"—")+(r.evaluador?" · Evalúa: "+esc(r.evaluador):"")+(r.alta?" · Ingreso: "+esc(r.alta):"")+(r.baja?' · <b class="pR">Baja: '+esc(r.baja)+"</b>":"")+"</p>"+
+  var h='<p class="mini" style="margin:8px 0 0">'+esc(r.puesto)+" · "+esc(r.sucursal||"—")+(r.evaluador?" · Evalúa: "+esc(r.evaluador):"")+(r.alta?" · Ingreso: "+esc(r.alta):"")+(r.baja?' · <b class="pR">Baja: '+esc(r.baja)+"</b>":"")+
+    (r.renueva?' · <span class="tag am">📄 Contrato '+esc(r.renueva.contrato)+" vence "+esc(r.renueva.vence)+" ("+(r.renueva.dias===0?"hoy":r.renueva.dias===1?"mañana":"en "+r.renueva.dias+" días")+")</span>":"")+
+    (r.expediente&&/^https:\/\//.test(r.expediente)?' · <a href="'+esc(r.expediente)+'" target="_blank" rel="noopener">📁 Expediente</a>':"")+"</p>"+
     (r.anios.length>1?'<div style="max-width:150px"><label class="l">Año</label><select id="hAnio">'+r.anios.map(function(y){return"<option"+(y===r.anio?" selected":"")+">"+y+"</option>";}).join("")+"</select></div>":"");
-  var fin='<div class="fila2" style="margin-top:6px">'+(r.dinero&&con.length?'<div><button class="btn full sec" id="hPdf">⬇ Resoluciones del año (PDF)</button></div>':"")+'<div><button class="btn full" onclick="cerrarModal()">Cerrar</button></div></div><div id="hMsg"></div>';
-  if(!r.meses.length){b.innerHTML=h+'<div class="vacio">No tiene calificaciones en '+r.anio+".</div>"+fin;ligarHist(r,con);return;}
+  var fin='<div class="fila2" style="margin-top:6px">'+(r.dinero&&con.length&&S.D.tipo!=="Colaborador"?'<div><button class="btn full sec" id="hPdf">⬇ Resoluciones del año (PDF)</button></div>':"")+(enVista?"":'<div><button class="btn full" onclick="cerrarModal()">Cerrar</button></div>')+"</div>"+
+    (enVista&&S.D.permisos.portal?'<p class="mini">Tus comprobantes, para marcarlos recibidos y firmarlos, están en «Mis comprobantes».</p>':"")+'<div id="hMsg"></div>';
+  if(!r.meses.length){b.innerHTML=h+'<div class="vacio">No tiene calificaciones en '+r.anio+".</div>"+fin;ligarHist(r,con,enVista);return;}
   h+='<div class="tiles">'+tile("Promedio del año",'<span class="'+claseP(R.pct)+'">'+gPct(R.pct)+"</span>",R.pct==null?"Sin calificar todavía":'<span class="st '+st[0]+'">'+st[1]+"</span> en "+R.meses+(R.meses===1?" mes calificado":" meses calificados"))+
     tile("Meses en 90% o más",R.meses90+" de "+R.meses,R.ceros?'<span class="pR">'+R.ceros+(R.ceros===1?" semana":" semanas")+" con 0</span> en el año":"Ningún 0 en el año")+
     tile("Su KPI más bajo",bajo?esc(bajo.kpi):"—",bajo?gPct(bajo.pct)+" en el año":"","chico")+
@@ -783,16 +823,16 @@ function pintarHistorial(r){
   h+='<h4 class="secT">Comentarios del año</h4>'+(coms.length?'<ul class="coms">'+coms.join("")+"</ul>":'<p class="mini">Sin comentarios en el año.</p>');
   h+='<h4 class="secT">Mes por mes</h4>'+r.meses.slice().reverse().map(function(m,i){
     return'<details class="mesD"'+(i===0?" open":"")+"><summary><b>"+m.nombre+'</b> · <b class="'+claseP(m.pct)+'">'+gPct(m.pct)+"</b>"+(r.dinero?" · "+money(m.neto):"")+" "+
-      (m.validado?'<span class="tag'+(m.estado==="Corregido"?" am":"")+'">'+esc(m.estado||"Validado")+"</span>":'<span class="tag gr">Sin validar</span>')+"</summary>"+
+      (m.validado?'<span class="tag'+(m.estado==="Corregido"?" am":"")+'">'+esc(m.estado||"Validado")+"</span>":'<span class="tag gr">Sin validar</span>')+(m.sinBono?' <span class="tag am" title="'+esc(m.sinBono)+'">1er mes sin bono</span>':"")+"</summary>"+
       '<div class="tabla plana"><table><tr><th class="izq">KPI</th>'+m.etiquetas.map(function(e,j){return'<th title="'+esc(e)+'">S'+(j+1)+"</th>";}).join("")+"<th>Cumpl.</th>"+(r.dinero?'<th class="num">$</th>':"")+"</tr>"+
-      m.kpis.map(function(k){return'<tr><td class="izq"><b>'+esc(k.kpi)+'</b><div class="q">'+esc(k.que)+"</div>"+(k.nota?'<div class="com">'+esc(k.nota)+"</div>":"")+"</td>"+
+      m.kpis.map(function(k){return'<tr><td class="izq"><b>'+esc(k.kpi)+'</b><div class="q">'+esc(k.que)+"</div>"+(k.nota?'<div class="com">'+esc(k.nota)+"</div>":"")+evLinks(k.ev)+"</td>"+
         k.sem.map(function(x){return'<td class="'+clase(x)+'">'+(x===""?"—":x)+"</td>";}).join("")+'<td class="'+claseP(k.pct)+'">'+gPct(k.pct)+"</td>"+(r.dinero?'<td class="num">'+money(k.ganado)+"</td>":"")+"</tr>";}).join("")+
-      (r.dinero&&m.descuento?'<tr><td class="izq" colspan="6" style="color:#c62828">Descuento por faltas</td><td class="num" style="color:#c62828">-'+money(m.descuento)+"</td></tr>":"")+
+      (r.dinero&&m.descuento?'<tr><td class="izq" colspan="'+(m.etiquetas.length+2)+'" style="color:#c62828">Descuento por faltas</td><td class="num" style="color:#c62828">-'+money(m.descuento)+"</td></tr>":"")+
       '</table></div><p class="mini">Semanas: '+m.etiquetas.map(function(e,j){return"S"+(j+1)+" "+e;}).join(" · ")+"</p></details>";}).join("");
-  b.innerHTML=h+fin;graficaHist(r,$("hGraf"));gTip(b);ligarHist(r,con);
+  b.innerHTML=h+fin;graficaHist(r,$("hGraf"));gTip(b);ligarHist(r,con,enVista);
 }
-function ligarHist(r,con){
-  if($("hAnio"))$("hAnio").onchange=function(){verHistorial(r.puesto,r.nombre,Number(this.value));};
+function ligarHist(r,con,enVista){
+  if($("hAnio"))$("hAnio").onchange=function(){if(enVista)cargarMiHist(Number(this.value));else verHistorial(r.puesto,r.nombre,Number(this.value));};
   if($("hPdf"))$("hPdf").onclick=function(){var bt=this,ms=con.map(function(m){return m.mes;});bt.disabled=true;msg($("hMsg"),"Armando el PDF… puede tardar un minuto.");
     api("descargarResoluciones",{anio:r.anio,desde:ms[0],hasta:ms[ms.length-1],personas:[{nombre:r.nombre,puesto:r.puesto}]})
     .then(function(x){descargar(x,"application/pdf");msg($("hMsg"),"✔ Listo: "+x.cuantas+" resolución(es).");bt.disabled=false;})
@@ -866,7 +906,7 @@ function dibujar(){
   var est=$("gEst").value,ms=gMesesPeriodo(),g=$("gv"),gente=gFiltro(ms);
   if(!ms.length){g.innerHTML='<div class="vacio">No hay meses en ese periodo.</div>';return;}
   if(!gente.length){g.innerHTML='<div class="vacio">No hay personas con esos filtros en ese periodo.</div>';return;}
-  ({barras:gBarras,tendencia:gTendencia,calor:gCalor,tarjetas:gTarjetas})[est](g,gente,ms);gTip(g);
+  ({barras:gBarras,tendencia:gTendencia,calor:gCalor,tarjetas:gTarjetas})[est](g,gente,ms);var cp=copaGraf(ms);if(cp)g.insertAdjacentHTML("afterbegin",cp);gTip(g);
 }
 function gBarras(g,gente,ms){
   var con=gente.map(function(p){return{p:p,v:gValor(p,ms)};}),pr=gMedia(con.map(function(x){return x.v;}));
@@ -924,7 +964,7 @@ function vMontos(){
   v.innerHTML='<div class="fila2"><div><label class="l">De</label>'+selMeses("mDe",m,"Selecciona el mes")+'</div><div><label class="l">A</label>'+selMeses("mA",m)+"</div>"+
    (d.puestos.length>1?'<div><label class="l">Puestos</label>'+multi("mPue",d.puestos,"Todos los puestos")+"</div>":"")+
    (d.sucursales.length>1?'<div><label class="l">Sucursales</label>'+multi("mSuc",d.sucursales,"Todas las sucursales")+"</div>":"")+"</div>"+
-   '<div class="chips"><button id="mAnio">Todo el año</button></div><div id="mres"></div>'+
+   '<div class="chips"><button id="mAnio">Todo el año</button></div><div id="mres"></div><div id="mcost"></div>'+
    '<div class="card"><h3>Descargar Excel</h3><div class="cuerpo"><p class="mini" id="xTxt">Elige el periodo arriba.</p>'+
    '<button class="btn full" id="xBtn" disabled>⬇ Descargar Excel</button><div id="xMsg"></div></div></div>';
   ligarPeriodo("mDe","mA",cargarMontos);ligarMulti("mPue",cargarMontos,"Todos los puestos");ligarMulti("mSuc",cargarMontos,"Todas las sucursales");
@@ -937,10 +977,10 @@ function vMontos(){
 }
 function cargarMontos(){
   var l=$("mres");
-  if($("mDe").value==="-"){l.innerHTML='<div class="vacio">Elige arriba el mes (o el periodo De/A) que quieres ver.<br>También puedes escoger varios puestos o sucursales para comparar.</div>';$("xBtn").disabled=true;return;}
+  if($("mDe").value==="-"){l.innerHTML='<div class="vacio">Elige arriba el mes (o el periodo De/A) que quieres ver.<br>También puedes escoger varios puestos o sucursales para comparar.</div>';$("xBtn").disabled=true;$("mcost").innerHTML="";return;}
   var de=Number($("mDe").value),a=Number($("mA").value),uno=de===a;
   $("xBtn").disabled=false;$("xTxt").textContent="Periodo: "+(uno?MESES[de]:MESES[de]+" a "+MESES[a])+" "+S.anio+", con los puestos y sucursales elegidos.";
-  l.innerHTML='<div class="cargando">Cargando…</div>';
+  l.innerHTML='<div class="cargando">Cargando…</div>';cargarCostos(de,a);
   api("montos",{anio:S.anio,mes:de,desde:de,hasta:a,sucursales:valMulti("mSuc"),puestos:valMulti("mPue")}).then(function(r){
     var h="",comp=uno&&r.comprobantes&&S.D.permisos.comprobantes;S.ultMontos=r;
     if(uno){h+=r.completo?'<div class="aviso verde">✔ Mes completo: todos validados'+(r.enviado?" y enviado a Contabilidad por correo.":".")+"</div>":
@@ -953,8 +993,6 @@ function cargarMontos(){
        (f.estado==="Corregido"?'<span class="tag am">Corregido</span><div class="mini">antes '+money(f.anterior)+"</div>":'<span class="tag">'+f.estado+"</span>")+"</td>"+
        (comp?'<td>'+(f.recibido?'<span class="tag" title="Recibido '+esc(f.recibido)+'">✔ Recibido</span> ':f.comp?'<span class="tag gr">Enviado</span> ':"")+'<button class="btn chico sec compUno" data-i="'+i+'" title="Mandar solo a esta persona">✉ '+(f.comp?"Reenviar":"Mandar")+"</button></td>":"")+"</tr>";}).join("")+
      '<tr class="tot"><td class="izq" colspan="'+(!uno?4:3)+'">Total ('+r.filas.length+')</td><td class="num">'+money(t.m)+'</td><td class="num">'+(t.d?"-"+money(t.d):"")+'</td><td class="num">'+money(t.n)+"</td><td></td>"+(comp?"<td></td>":"")+"</tr></table></div>";
-    var ks=Object.keys(porSuc).sort();
-    if(ks.length>1)h+='<div class="tabla"><table><tr><th class="izq">Comparativo por sucursal</th><th class="num">Neto a pagar</th></tr>'+ks.map(function(s){return'<tr><td class="izq">'+esc(s)+'</td><td class="num">'+money(porSuc[s])+"</td></tr>";}).join("")+"</table></div>";
     l.innerHTML=h+(comp?tarjetaComprobantes(r,de):"");if(comp)ligarComprobantes(r,de);
   }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
 }
@@ -1050,11 +1088,13 @@ function historial(soloPend){
 
 // ---------- Administrar (RH) ----------
 function vAdmin(){
-  var v=$("vista");v.innerHTML='<div class="sub" id="asub"><button data-s="usuarios" class="on">Usuarios</button><button data-s="avance">Avance del mes</button><button data-s="correcciones">Correcciones</button><button data-s="desc">Descuentos</button><button data-s="config">Configuración</button><button data-s="bitacora">Bitácora</button></div><div id="av"></div>';
+  var v=$("vista"),subs=[["usuarios","Usuarios"],["avance","Avance del mes"],["correcciones","Correcciones"],["desc","Descuentos"],["supl","Suplencias"],["renov","Renovaciones"],["calib","Calibración"],["portal","Portal y CONTPAQi"],["salud","Salud del sistema"],["config","Configuración"],["bitacora","Bitácora"]];
+  var fn={usuarios:aUsuarios,avance:aAvance,correcciones:aCorrecciones,desc:function(){historial(true);},supl:aSuplencias,renov:aRenovaciones,calib:aCalibracion,portal:aPortal,salud:aSalud,config:aConfig,bitacora:aBitacora};
+  var s=S.aSub&&fn[S.aSub]?S.aSub:"usuarios";
+  v.innerHTML='<div class="sub" id="asub">'+subs.map(function(x){return'<button data-s="'+x[0]+'"'+(x[0]===s?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="av"></div>';
   Array.prototype.forEach.call($("asub").children,function(b){b.onclick=function(){
-    Array.prototype.forEach.call($("asub").children,function(o){o.className="";});b.className="on";
-    ({usuarios:aUsuarios,avance:aAvance,correcciones:aCorrecciones,desc:function(){historial(true);},config:aConfig,bitacora:aBitacora})[b.getAttribute("data-s")]();};});
-  aUsuarios();
+    Array.prototype.forEach.call($("asub").children,function(o){o.className="";});b.className="on";S.aSub=b.getAttribute("data-s");fn[S.aSub]();};});
+  fn[s]();
 }
 function aUsuarios(){
   var l=$("av");l.innerHTML='<div class="cargando">Cargando…</div>';
@@ -1143,7 +1183,7 @@ function aConfig(){
     l.innerHTML='<div class="card"><div class="cuerpo"><label class="chk"><input type="checkbox" id="kReg"'+(c.registroAbierto?" checked":"")+"> <b>Registro abierto</b> (cualquiera puede registrarse; tú apruebas)</label>"+
      '<label class="l">Límite de usuarios de Consulta <span class="mini">(vacío = sin límite)</span></label><input type="number" id="kLim" value="'+esc(c.limiteConsulta)+'">'+
      '<label class="l">Correo de Contabilidad <span class="mini">(a donde llega el Excel cuando el mes se completa)</span></label><input type="email" id="kCon" value="'+esc(c.correoConta)+'">'+
-     '<p class="mini">Se califica hasta el día '+(c.diaLimite||5)+" del mes siguiente · Cierre automático: día "+c.diaCierre+" (se cambian en el archivo central)</p>"+
+     '<p class="mini">Se califica hasta el día '+(c.diaLimite||5)+" del mes siguiente · Cierre automático: día "+c.diaCierre+(c.corteBono?" · Bono desde el primer mes solo si entra hasta el día "+c.corteBono:"")+(c.contratos?" · Contratos de prueba: "+esc(c.contratos)+" días (aviso "+esc(c.avisoRenovacion)+" días antes)":"")+" (se cambian en el archivo central, pestaña Configuración)</p>"+
      '<button class="btn full" id="kGua">Guardar</button><div id="kMsg"></div></div></div>'+
      '<div class="card"><h3>Altas y bajas</h3><div class="cuerpo"><p class="mini">Se actualizan solas cada mañana desde la Relación de Empleados. Si acabas de dar de alta a alguien y lo necesitas ya, actualiza ahora.</p><button class="btn full sec" id="kAct">Actualizar ahora</button><div id="kMsg2"></div></div></div>'+
      '<div class="card"><h3>Respaldos</h3><div class="cuerpo"><p class="mini">Cada domingo se copian solos los Excel de cada puesto y el archivo central a la carpeta «Respaldos» (junto al central). Se guardan los últimos 8.</p><div id="kResI">'+infoResp(c.respaldo)+'</div>'+
@@ -1162,14 +1202,402 @@ function aBitacora(){
   var t=null;$("bBus").oninput=function(){clearTimeout(t);t=setTimeout(cargar,400);};cargar();
 }
 
+// ===================== v1.7 =====================
+// ---------- Guardado local (para trabajar sin señal) ----------
+function guardaJSON(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true;}catch(e){return false;}}
+function leeJSON(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
+function semK(key){return"kpiSem_"+S.codigo+"_"+key;}
+function colaK(){return"kpiCola_"+S.codigo;}
+function leeCola(){return S.codigo?leeJSON(colaK())||[]:[];}
+function guardaCola(c){if(c.length)guardaJSON(colaK(),c);else guardaLocal(colaK(),"");}
+function cuantosEnCola(){var n=0;leeCola().forEach(function(x){n+=x.personas.length;});return n;}
+function dos(n){return("0"+n).slice(-2);}
+function fechaCorta(t){var d=new Date(t);return dos(d.getDate())+"/"+dos(d.getMonth()+1)+" a las "+dos(d.getHours())+":"+dos(d.getMinutes());}
+function hoyISO(){var d=new Date();return d.getFullYear()+"-"+dos(d.getMonth()+1)+"-"+dos(d.getDate());}
+function borrarCaches(){try{var pre=["kpiD_"+S.codigo,"kpiSem_"+S.codigo+"_","kpiPre_"+S.codigo];
+  for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&pre.some(function(p){return k.indexOf(p)===0;}))localStorage.removeItem(k);}}catch(e){}}
+
+// ---------- Después de entrar: avisos, pendientes sin señal, recorrido, liga al historial ----------
+function despuesDeEntrar(){
+  pintarRed();setTimeout(mandarCola,1500);
+  if(S.irHist&&S.D.tipo!=="Colaborador"){var x=S.irHist;S.irHist=null;setTimeout(function(){verHistorial(x.puesto,x.nombre);},300);}
+  else if(!leeLocal("kpiTour_"+S.D.tipo))setTimeout(function(){if(S.D&&!$("modal").innerHTML&&$("app").style.display!=="none")iniciarTour();},900);
+  setTimeout(precargarSemanas,6000);
+}
+function pintarAvisos(){var el=$("avisosApp");if(!el)return;var l=(S.D&&S.D.avisos)||[];
+  el.innerHTML=l.length&&!S.avisosOcultos?l.map(function(a){return'<div class="aviso'+(/^⚠️/.test(a)?" rojo":"")+'">'+esc(a)+"</div>";}).join("")+
+    '<div style="text-align:right"><a class="mini" id="avOk" style="cursor:pointer;text-decoration:underline">Ocultar</a></div>':"";
+  if($("avOk"))$("avOk").onclick=function(){S.avisosOcultos=true;pintarAvisos();};}
+
+// ---------- Foto de evidencia (opcional, 6) ----------
+// Se reduce a 1280 px en el celular, se queda con el borrador y se manda junto con la calificación.
+var FOTOS={};
+function fotoK(key,p,j){return"kpiFoto_"+S.codigo+"_"+key+"_"+idP(p)+"_"+j;}
+function fotoDe(key,p,j){var k=fotoK(key,p,j);return FOTOS[k]||leeLocal(k);}
+function ponerFoto(key,p,j,d){var k=fotoK(key,p,j);if(d){FOTOS[k]=d;try{localStorage.setItem(k,d);}catch(e){}}else{delete FOTOS[k];guardaLocal(k,"");}}
+function conNota(p,j){return!!notaDe(p,j).trim()||!!fotoDe(S.cal.key,p,j);}
+function comprimirFoto(file,cb){
+  if(!file||(file.type&&!/^image\//.test(file.type)))return cb(new Error("Eso no es una foto."));
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,1280/Math.max(w,h,1)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);var q=0.72,d=c.toDataURL("image/jpeg",q);while(d.length>900000&&q>0.3){q-=0.14;d=c.toDataURL("image/jpeg",q);}cb(null,d);};
+  img.onerror=function(){URL.revokeObjectURL(url);cb(new Error("No se pudo leer la foto. Prueba con otra."));};
+  img.src=url;
+}
+function fotoCtl(p,j){var f=fotoDe(S.cal.key,p,j);
+  return f?'<div class="fotoF"><img src="'+esc(f)+'" alt="Foto adjunta" title="Ver foto"><span class="mini">📎 Foto lista: se manda al guardar.</span><a class="mini rojo qf" style="cursor:pointer;text-decoration:underline">Quitar</a></div>':
+    '<div class="fotoF"><label class="fotoB"><span>📎 Foto (opcional)</span><input type="file" accept="image/*" style="display:none"></label></div>';}
+function montarFoto(caja,p,j,despues){
+  caja.innerHTML=fotoCtl(p,j);
+  var inp=caja.querySelector("input[type=file]"),q=caja.querySelector(".qf"),img=caja.querySelector("img");
+  if(inp)inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;inp.parentNode.firstChild.textContent="Preparando foto…";
+    comprimirFoto(f,function(err,d){if(err)alert(err.message);else ponerFoto(S.cal.key,p,j,d);montarFoto(caja,p,j,despues);if(despues)despues();});};
+  if(q)q.onclick=function(){ponerFoto(S.cal.key,p,j,"");montarFoto(caja,p,j,despues);if(despues)despues();};
+  if(img)img.onclick=function(){verFotoLocal(img.src,p.nombre+" · "+p.kpis[j].kpi);};
+}
+function evLinks(ev){return ev&&ev.length?"<div>"+ev.map(function(e){return'<a class="evid" data-ev="'+esc(e.id)+'" title="Ver la foto">📎 Foto S'+e.w+"</a>";}).join("")+"</div>":"";}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.evid");if(!a)return;e.preventDefault();verFoto(a.getAttribute("data-ev"));});
+function capa(h){var c=$("capa");c.innerHTML='<div class="capa"><div class="card">'+h+"</div></div>";c.firstChild.onclick=function(e){if(e.target===c.firstChild)cerrarCapa();};}
+function cerrarCapa(){$("capa").innerHTML="";}
+function verFoto(id){
+  capa('<h3><span>Foto de evidencia</span><button class="xBtn" onclick="cerrarCapa()" title="Cerrar">✕</button></h3><div class="cuerpo" id="fotoB"><div class="cargando">Cargando…</div></div>');
+  api("verEvidencia",{id:id}).then(function(r){if(!$("fotoB"))return;var t=/^image\/(jpeg|png)$/.test(r.tipo)?r.tipo:"image/jpeg";
+    $("fotoB").innerHTML='<p class="mini"><b>'+esc(r.nombre)+"</b> · "+esc(r.kpi)+" · "+esc(r.mes)+", semana "+esc(r.semana)+"<br>Subió: "+esc(r.subio)+" · "+esc(r.fecha)+"</p>"+
+     '<img src="data:'+t+";base64,"+String(r.datos||"").replace(/[^A-Za-z0-9+\/=]/g,"")+'" alt="Foto de evidencia" style="max-width:100%;display:block;margin:8px auto;border-radius:8px">';})
+  .catch(function(e){if($("fotoB"))$("fotoB").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function verFotoLocal(src,t){capa('<h3><span>'+esc(t)+'</span><button class="xBtn" onclick="cerrarCapa()" title="Cerrar">✕</button></h3><div class="cuerpo"><img src="'+esc(src)+'" alt="Foto" style="max-width:100%;display:block;margin:8px auto;border-radius:8px"></div>');}
+
+// ---------- Calificar sin señal (7) ----------
+// Lo marcado ya se queda en el aparato (borrador). Si al guardar no hay señal, se forma aquí
+// y se manda solo cuando regrese (también al abrir la página y cada minuto).
+function armarEnvio(r,borr,key,personas,esRH){
+  var envio=[],n=0,err=null;
+  personas.forEach(function(p){if(err)return;var b=borr[idP(p)];if(!b)return;var kp=[];
+    p.kpis.forEach(function(k,j){if(err||k.fijo||b.v[j]===undefined)return;var v=b.v[j],nota=(b.n[j]||"").trim();if(v==="")return;
+      if(v===0&&!nota){err={p:p,t:"Falta la nota de "+k.kpi+" en "+p.nombre+" (pusiste 0)."};return;}
+      if(esRH&&k.valor!==""&&!(b.m||"").trim()){err={p:p,t:"Escribe el motivo del cambio de "+p.nombre+"."};return;}
+      var it={fila:k.fila,kpi:k.kpi,valor:v,nota:nota},f=fotoDe(key,p,j);if(f)it.foto=f;kp.push(it);});
+    if(kp.length){envio.push({puesto:p.puesto,nombre:p.nombre,kpis:kp,motivo:b.m||""});n+=kp.length;}});
+  return{envio:envio,n:n,err:err};
+}
+function aplicarResultados(r,borr,key,envio,res,esRH){
+  var errs=[],ok=0;
+  (res.resultados||[]).forEach(function(x){
+    var p=r.personas.filter(function(q){return q.nombre===x.nombre&&q.puesto===x.puesto;})[0];if(!p)return;var b=borr[idP(p)];
+    if(x.error){errs.push(x.nombre+": "+x.error);p._err=x.error;if(b)delete b.q;return;}
+    ok++;p._err="";b=b||{v:{},n:{},m:""};var e=envio.filter(function(q){return q.nombre===x.nombre&&q.puesto===x.puesto;})[0];
+    if(e)e.kpis.forEach(function(k){var j=p.kpis.map(function(o){return o.fila;}).indexOf(k.fila);if(j<0)return;var o=p.kpis[j];
+      o.valor=k.valor;o.nota=k.nota;if(!esRH)o.fijo=true;delete b.v[j];delete b.n[j];if(k.foto)ponerFoto(key,p,j,"");});
+    if(x.fotoError)errs.push(x.nombre+": "+x.fotoError);
+    b.m="";delete b.q;if(!Object.keys(b.v).length&&!Object.keys(b.n).length)delete borr[idP(p)];
+  });
+  return{errs:errs,ok:ok};
+}
+function encolar(c,envio,el){
+  var cola=leeCola(),it=cola.filter(function(x){return x.key===c.key;})[0];
+  if(!it){it={key:c.key,anio:c.s.anio||S.anio,mes:c.s.mes,semana:c.s.semana,etiqueta:c.s.etiqueta||(MESES[c.s.mes]+" · Semana "+c.s.semana),esRH:!!c.r.esRH,personas:[],t:Date.now()};cola.push(it);}
+  envio.forEach(function(e){var id=e.puesto+"|"+e.nombre,b=c.borr[id];if(it.personas.indexOf(id)===-1)it.personas.push(id);if(b)b.q=Date.now();});
+  guardaBorrDe(c);guardaJSON(semK(c.key),{t:c.cache||c.t||Date.now(),r:c.r});guardaCola(cola);
+  if(S.cal===c&&$("lista"))pintarSemana();pintarRed();
+  msg($("gMsg")||el,"⏳ Sin señal: quedó guardado en este aparato y se manda solo cuando regrese la señal. Puedes cerrar la página (no borres los datos del navegador).","ok");
+}
+function mandarCola(){
+  if(S.mandando||!S.codigo||!S.sesion||navigator.onLine===false)return;
+  var cola=leeCola();if(!cola.length){pintarRed();return;}
+  var it=cola[0],vivo=!!(S.cal&&S.cal.key===it.key&&S.cal.r),cache=leeJSON(semK(it.key)),r=vivo?S.cal.r:cache&&cache.r,borr=vivo?S.cal.borr:leeBorr(it.key);
+  var quitar=function(){guardaCola(leeCola().filter(function(x){return x.key!==it.key;}));};
+  var guardarTodo=function(){if(vivo)guardaBorrDe(S.cal);else{var t=JSON.stringify(borr);guardaLocal("kpiBorr_"+S.codigo+"_"+it.key,t==="{}"?"":t);}if(r)guardaJSON(semK(it.key),{t:Date.now(),r:r});};
+  var repintar=function(){if(vivo&&S.cal&&S.cal.key===it.key&&$("lista")&&S.tab==="calificar")pintarSemana();pintarRed();};
+  if(!r){quitar();S.colaMsg="No se pudo mandar "+it.etiqueta+": ábrela otra vez y toca «Guardar semana».";repintar();return;}
+  var a=armarEnvio(r,borr,it.key,r.personas.filter(function(p){return it.personas.indexOf(idP(p))!==-1;}),it.esRH);
+  if(a.err||!a.envio.length){it.personas.forEach(function(id){if(borr[id])delete borr[id].q;});guardarTodo();quitar();
+    if(a.err)S.colaMsg="No se mandó "+it.etiqueta+": "+a.err.t;repintar();setTimeout(mandarCola,300);return;}
+  S.mandando=true;pintarRed();
+  api("guardarSemana",{anio:it.anio,mes:it.mes,semana:it.semana,personas:a.envio}).then(function(res){
+    S.mandando=false;var z=aplicarResultados(r,borr,it.key,a.envio,res,it.esRH);
+    it.personas.forEach(function(id){if(borr[id])delete borr[id].q;});guardarTodo();quitar();
+    S.colaMsg="✔ Se mandó lo calificado sin señal ("+it.etiqueta+": "+z.ok+(z.ok===1?" persona)":" personas)")+(z.errs.length?". No se guardó: "+z.errs.join(" · "):".");
+    repintar();setTimeout(mandarCola,500);
+  }).catch(function(e){S.mandando=false;
+    if(!e.red&&e.message!=="SESION"){it.personas.forEach(function(id){if(borr[id])delete borr[id].q;});guardarTodo();quitar();S.colaMsg="No se pudo mandar "+it.etiqueta+": "+e.message;}
+    repintar();});
+}
+window.addEventListener("online",function(){pintarRed();setTimeout(mandarCola,1200);});
+window.addEventListener("offline",function(){pintarRed();});
+setInterval(function(){if(S.codigo&&leeCola().length)mandarCola();},60000);
+function pintarRed(){
+  var el=$("sinRed");if(!el)return;var n=cuantosEnCola(),off=navigator.onLine===false||!!S.offline,h="";
+  if(off)h="📵 Sin señal. Puedes seguir calificando: se guarda en este aparato"+(n?" ("+n+(n===1?" persona espera)":" personas esperan)"):"")+" y se manda solo cuando regrese la señal.";
+  else if(n)h="⏳ "+(S.mandando?"Mandando lo calificado sin señal…":n+(n===1?" persona calificada sin señal espera":" personas calificadas sin señal esperan")+' mandarse. <a id="colaYa">Mandar ahora</a>');
+  if(S.colaMsg)h+=(h?"<br>":"")+esc(S.colaMsg)+' <a id="colaOk" title="Ocultar">✕</a>';
+  el.innerHTML=h;el.style.display=h?"":"none";el.className="offline"+(off?"":n?" cola":" listo");
+  if($("colaYa"))$("colaYa").onclick=function(){mandarCola();};
+  if($("colaOk"))$("colaOk").onclick=function(){S.colaMsg="";pintarRed();};
+}
+// Deja guardadas en el aparato las semanas abiertas, por si luego no hay señal (cada 6 horas como máximo)
+function precargarSemanas(){
+  var d=S.D;if(!d||!d.permisos.calificar||d.permisos.admin||S.offline||navigator.onLine===false||!(d.semanas||[]).length)return;
+  var k="kpiPre_"+S.codigo;if(Date.now()-Number(leeLocal(k)||0)<6*3600000)return;guardaLocal(k,String(Date.now()));
+  var pu=(d.equipo||[]).map(function(e){return e.puesto;}).filter(function(x,i,a){return x&&a.indexOf(x)===i;}),l=d.semanas.slice(0,8),i=0;
+  (function sig(){if(i>=l.length||S.D!==d)return;var s=l[i++],key=(s.anio||S.anio)+"-"+s.mes+"-"+s.semana;
+    if(S.cal&&S.cal.key===key)return setTimeout(sig,200);
+    api("cargarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,soloPuestos:pu}).then(function(r){guardaJSON(semK(key),{t:Date.now(),r:r});setTimeout(sig,700);}).catch(function(){});})();
+}
+
+// ---------- Portal del colaborador: mis comprobantes, acuse y firma con el dedo (11, 12) ----------
+function vComprobantes(){
+  var v=$("vista");v.innerHTML='<div class="cargando">Cargando tus comprobantes…</div>';
+  api("misComprobantes",{}).then(function(r){S.comp=r.comprobantes||[];pintarComprobantes();})
+  .catch(function(e){v.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function pintarComprobantes(nota){
+  var v=$("vista"),l=S.comp||[];if(S.tab!=="comprobantes")return;
+  if(!l.length){v.innerHTML='<div class="vacio">Todavía no tienes comprobantes.<br>Aquí aparecen cuando tu jefe valida el mes.</div>';return;}
+  var sinF=l.filter(function(c){return!(c.recibido&&c.firmado);}).length;
+  var h=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   '<p class="mini">En cada mes toca <b>Recibido</b> (si no lo hiciste desde el correo) y <b>Firmar</b> con tu dedo. Con los dos queda <b>Completado</b> y tu PDF sale ya firmado.</p>'+
+   (sinF?'<div class="aviso">'+(sinF===1?"Te falta completar 1 comprobante.":"Te faltan completar "+sinF+" comprobantes.")+"</div>":'<div class="aviso verde">✔ Todos tus comprobantes están completos.</div>');
+  l.forEach(function(c,i){
+    var ok=c.recibido&&c.firmado;
+    h+='<div class="card"><h3><span>'+esc(c.periodo)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(c.puesto)+" · "+esc(c.sucursal)+"</span></span><small>"+(ok?"✔ Completado":"Pendiente")+'</small></h3><div class="cuerpo">'+
+     '<div class="compM"><span class="big">'+money(c.neto)+'</span><span class="mini">'+(c.descuento?"Bono "+money(c.monto)+" − descuento "+money(c.descuento):"Bono por KPIs del mes")+"</span>"+(c.estado==="Corregido"?'<span class="tag am">Corregido</span>':"")+"</div>"+
+     '<div class="dosBtn"><button class="bEst'+(c.recibido?" hecho":"")+'" data-rec="'+i+'"'+(c.recibido?" disabled":"")+">"+(c.recibido?"✔ Recibido<small>"+esc(c.recibido)+"</small>":"Recibido<small>Toca para confirmar</small>")+"</button>"+
+     '<button class="bEst'+(c.firmado?" hecho":"")+'" data-fir="'+i+'"'+(c.firmado?" disabled":"")+">"+(c.firmado?"✔ Firmado<small>"+esc(c.firmado)+"</small>":"✍ Firmar<small>Con tu dedo</small>")+"</button></div>"+
+     '<div class="fila2 igual" style="margin-top:8px"><div><button class="btn chico sec" style="width:100%" data-pdf="'+i+'">⬇ Descargar PDF'+(c.firmado?" firmado":"")+"</button></div>"+
+     (c.firmado?'<div><button class="btn chico sec" style="width:100%" data-ref="'+i+'">↺ Reintentar firma</button></div>':"")+'</div><div id="cm'+i+'"></div></div></div>';
+  });
+  v.innerHTML=h;
+  var cada=function(at,fn){Array.prototype.forEach.call(v.querySelectorAll("["+at+"]"),function(b){var i=Number(b.getAttribute(at));b.onclick=function(){fn(b,l[i],i);};});};
+  cada("data-rec",function(b,c,i){b.disabled=true;b.innerHTML="Guardando…";
+    api("marcarRecibido",{clave:c.clave}).then(function(x){c.recibido=x.recibido;pintarComprobantes("✔ Quedó registrado que recibiste tu comprobante de "+esc(c.periodo)+".");})
+    .catch(function(e){pintarComprobantes();msg($("cm"+i),esc(e.message),"err");});});
+  var firmar=function(b,c){abrirFirma(c,function(x){c.firmado=x.firmado;c.veces=x.veces;if(!c.recibido)c.recibido=x.firmado;
+    pintarComprobantes("✔ Listo, firmaste tu comprobante de "+esc(c.periodo)+". Quedó <b>Completado</b> y tu PDF ya sale firmado.");});};
+  cada("data-fir",firmar);cada("data-ref",firmar);
+  cada("data-pdf",function(b,c,i){b.disabled=true;msg($("cm"+i),"Armando tu PDF…");
+    api("descargarMiComprobante",{clave:c.clave}).then(function(x){descargar(x,"application/pdf");msg($("cm"+i),"✔ Listo");b.disabled=false;})
+    .catch(function(e){msg($("cm"+i),esc(e.message),"err");b.disabled=false;});});
+}
+function aparato(){var u=navigator.userAgent||"";
+  var so=/Android/i.test(u)?"Android":/iPhone|iPad|iPod/i.test(u)?"iPhone/iPad":/Windows/i.test(u)?"Windows":/Mac OS/i.test(u)?"Mac":"Otro";
+  var nav=/Edg\//.test(u)?"Edge":/SamsungBrowser/.test(u)?"Samsung":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"Navegador";
+  return so+" · "+nav+" · "+screen.width+"×"+screen.height;}
+// Recuadro para firmar con el dedo (o el mouse). La firma se recorta y se manda como PNG.
+function abrirFirma(c,listo){
+  document.body.classList.remove("g1","g2");   // sin «letra grande» mientras firma, para que el trazo quede justo bajo el dedo
+  modal('<h3><span>'+(c.firmado?"Volver a firmar":"Firmar comprobante")+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(c.periodo)+" · "+money(c.neto)+'</span></span><button class="xBtn" onclick="cerrarModal()" title="Cerrar">✕</button></h3><div class="cuerpo">'+
+   '<p class="mini">Firma con tu dedo dentro del recuadro, sobre la línea. Si no te gustó, toca <b>Borrar</b> y vuelve a firmar.</p>'+
+   '<div class="firmaCaja"><canvas id="fCan" aria-label="Recuadro para firmar"></canvas><span class="ph" id="fPh">Firma aquí</span><span class="x">✕</span><div class="linea"></div></div>'+
+   '<p class="mini">Al guardar confirmas que recibiste tu comprobante del bono por KPIs de <b>'+esc(c.periodo)+"</b> por <b>"+money(c.neto)+"</b>.</p>"+
+   '<div class="fila2 igual"><div><button class="btn sec" style="width:100%" id="fBor">Borrar</button></div><div><button class="btn" style="width:100%" id="fGua" disabled>Guardar firma</button></div></div><div id="fMsg"></div></div>');
+  var can=$("fCan"),ctx=can.getContext("2d"),dpr=Math.max(1,window.devicePixelRatio||1),trazos=[],act=null,largo=0;
+  var estilo=function(x){x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0d1b4c";};
+  var trazo=function(x,t){x.beginPath();x.moveTo(t[0][0],t[0][1]);if(t.length===1)x.lineTo(t[0][0]+0.01,t[0][1]+0.01);else for(var i=1;i<t.length;i++)x.lineTo(t[i][0],t[i][1]);x.stroke();};
+  var medir=function(){if(!document.body.contains(can)){window.removeEventListener("resize",medir);return;}var r=can.getBoundingClientRect();if(!r.width)return;
+    can.width=Math.round(r.width*dpr);can.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);estilo(ctx);trazos.forEach(function(t){trazo(ctx,t);});};
+  var pos=function(e){var r=can.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+  can.onpointerdown=function(e){e.preventDefault();try{can.setPointerCapture(e.pointerId);}catch(x){}act=[pos(e)];trazos.push(act);trazo(ctx,act);$("fPh").style.display="none";};
+  can.onpointermove=function(e){if(!act)return;e.preventDefault();var l=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!l.length)l=[e];
+    l.forEach(function(q){var p=pos(q),u=act[act.length-1];largo+=Math.hypot(p[0]-u[0],p[1]-u[1]);act.push(p);ctx.beginPath();ctx.moveTo(u[0],u[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();});};
+  var fin=function(){if(!act)return;act=null;$("fGua").disabled=largo<60;};
+  can.onpointerup=fin;can.onpointercancel=fin;
+  can.addEventListener("touchmove",function(e){e.preventDefault();},{passive:false});
+  $("fBor").onclick=function(){trazos=[];largo=0;ctx.clearRect(0,0,can.width,can.height);$("fGua").disabled=true;$("fPh").style.display="";msg($("fMsg"),"");};
+  var caja=function(){var b={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};trazos.forEach(function(t){t.forEach(function(p){b.x0=Math.min(b.x0,p[0]);b.y0=Math.min(b.y0,p[1]);b.x1=Math.max(b.x1,p[0]);b.y1=Math.max(b.y1,p[1]);});});return b;};
+  var exportar=function(b){var pad=6,w=b.x1-b.x0+2*pad,h=b.y1-b.y0+2*pad,k=Math.min(2.5,600/w,200/h),W=Math.max(60,Math.round(w*k)),H=Math.max(30,Math.round(h*k));
+    var o=document.createElement("canvas");o.width=W;o.height=H;var x=o.getContext("2d");
+    x.setTransform(k,0,0,k,(W-w*k)/2-(b.x0-pad)*k,(H-h*k)/2-(b.y0-pad)*k);estilo(x);trazos.forEach(function(t){trazo(x,t);});return o.toDataURL("image/png");};
+  $("fGua").onclick=function(){var bt=this,b=caja();
+    if(b.x1-b.x0<40&&b.y1-b.y0<20)return msg($("fMsg"),"Tu firma quedó muy chica. Hazla más grande.","err");
+    bt.disabled=true;msg($("fMsg"),"Guardando tu firma…");
+    api("firmarComprobante",{clave:c.clave,firma:exportar(b),aparato:aparato()}).then(function(x){cerrarModal();listo(x);})
+    .catch(function(e){bt.disabled=false;msg($("fMsg"),esc(e.message),"err");});};
+  window.addEventListener("resize",medir);medir();
+}
+// Mi historial: el mismo historial que ve su jefe, dentro de la página
+function vMiHist(){
+  var y=S.D.yo,v=$("vista");
+  if(!y){v.innerHTML='<div class="vacio">Todavía no encontramos tus calificaciones.</div>';return;}
+  v.innerHTML='<div class="card"><h3><span>'+esc(y.nombre)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">Mi historial</span></span></h3><div class="cuerpo" id="hBody"></div></div>';
+  cargarMiHist(y.anio);
+}
+function cargarMiHist(an){var y=S.D.yo,tok=S.hTok=Date.now();if($("hBody"))$("hBody").innerHTML='<div class="cargando">Cargando…</div>';
+  api("historial",{anio:an,puesto:y.puesto,nombre:y.nombre}).then(function(r){if(S.hTok===tok&&$("hBody")&&S.tab==="mihist")pintarHistorial(r,true);})
+  .catch(function(e){if(S.hTok===tok&&$("hBody"))$("hBody").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+
+// ---------- Mi equipo: contrato por vencer y primer mes sin bono (19) ----------
+function tagsEq(p){return(p.renueva?' <span class="tag am" title="'+esc("Contrato "+p.renueva.contrato+": vence el "+p.renueva.vence)+'">📄 Contrato vence '+esc(String(p.renueva.vence).slice(0,5))+"</span>":"")+
+  (p.sinBono?' <span class="tag am" title="'+esc(p.sinBono)+'">1er mes sin bono</span>':"");}
+
+// ---------- Costo de bonos contra el máximo + Sucursal del mes (25) ----------
+function periodoTxt(de,a){return de===a?MESES[de]+" "+S.anio:MESES[de].slice(0,3)+" a "+MESES[a].slice(0,3)+" "+S.anio;}
+function copaHtml(l,que){return'<div class="copa">🏆 <b>Sucursal del mes</b>'+(que?" · "+esc(que):"")+' <span style="opacity:.85">(mayor cumplimiento promedio)</span><br>'+
+  l.map(function(g){return MESES[g.mes]+": <b>"+esc(g.sucursal)+"</b> "+gPct(g.pct)+" · "+g.n+(g.n===1?" persona":" personas");}).join("<br>")+"</div>";}
+function copaGraf(ms){var pu=valMulti("gPue"),l=[];
+  ms.forEach(function(m){var por={};S.G.personas.forEach(function(p){if(pu.length&&pu.indexOf(p.puesto)===-1)return;var v=p.m[m];if(v==null)return;var s=p.sucursal||"—";(por[s]=por[s]||[]).push(v);});
+    var ks=Object.keys(por);if(ks.length<2)return;ks.sort(function(a,b){return(gMedia(por[b])-gMedia(por[a]))||(por[b].length-por[a].length);});
+    l.push({mes:m,sucursal:ks[0],pct:gMedia(por[ks[0]]),n:por[ks[0]].length});});
+  return l.length?copaHtml(l,pu.join(", ")):"";}
+function cargarCostos(de,a){var el=$("mcost"),tok=S.costTok=Date.now();if(!el)return;el.innerHTML='<div class="cargando">Calculando el costo de bonos…</div>';
+  api("costos",{anio:S.anio,desde:de,hasta:a,sucursales:valMulti("mSuc"),puestos:valMulti("mPue")}).then(function(r){if(S.costTok===tok&&$("mcost"))pintarCostos(r);})
+  .catch(function(e){if(S.costTok===tok&&$("mcost"))$("mcost").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+var COL_COSTO={p:"#2A6E4F",e:"#9CC5AA",n:"#DCE3DE"};
+function pilaCosto(f){var m=f.maximo||0;if(!m)return'<span class="mini">—</span>';var w=function(x){return Math.max(0,x/m*100);},C=COL_COSTO;
+  return'<div class="pila" data-tip="'+esc("<b>"+esc(f.sucursal)+"</b><br>Pagado "+money(f.pagado)+"<br>Por validar "+money(f.estimado)+"<br>No se ganó "+money(f.noPagado))+'">'+
+    (f.pagado?'<i style="width:'+w(f.pagado)+"%;background:"+C.p+'"></i>':"")+(f.estimado?'<i style="width:'+w(f.estimado)+"%;background:"+C.e+'"></i>':"")+(f.noPagado?'<i style="width:'+w(f.noPagado)+"%;background:"+C.n+'"></i>':"")+"</div>";}
+function pintarCostos(r){
+  var el=$("mcost"),T=r.total,C=COL_COSTO;
+  if(!r.filas.length){el.innerHTML="";return;}
+  var fila=function(f,tot){return"<tr"+(tot?' class="tot"':"")+'><td class="izq">'+(tot?"Total":"<b>"+esc(f.sucursal)+"</b>"+(f.sinBono?'<div class="mini">'+f.sinBono+" en 1er mes sin bono</div>":""))+"</td><td>"+f.personas+'</td><td class="num">'+money(f.maximo)+'</td><td class="num">'+money(f.pagado)+
+    '</td><td class="num">'+(f.estimado?money(f.estimado):"—")+'</td><td class="num">'+money(f.noPagado)+"</td><td><b>"+(f.pctPagado==null?"—":pct(f.pctPagado))+"</b></td><td>"+pilaCosto(f)+'</td><td class="'+claseP(f.cumplimiento)+'">'+gPct(f.cumplimiento)+"</td></tr>";};
+  var h=(r.sucursalDelMes.length&&r.filas.length>1?copaHtml(r.sucursalDelMes,""):"")+
+   '<div class="card"><h3>Costo de bonos contra el máximo<small>'+esc(periodoTxt(r.desde,r.hasta))+'</small></h3><div class="cuerpo">'+
+   '<p class="mini">Máximo = lo que se pagaría si todos cumplieran al 100% (no cuenta a quien está en su primer mes sin bono). Pagado = ya validado. Por validar = cálculo de lo que aún no se valida.</p>'+
+   '<div class="tiles">'+tile("Máximo posible",money(T.maximo),T.personas+(T.personas===1?" persona":" personas"))+
+    tile("Pagado + por validar",money(T.pagado+T.estimado),T.pctPagado==null?"":pct(T.pctPagado)+" del máximo")+
+    tile("No se ganó",money(T.noPagado),"Por calificaciones abajo de 1")+
+    tile("Cumplimiento",'<span class="'+claseP(T.cumplimiento)+'">'+gPct(T.cumplimiento)+"</span>",T.pendientes?T.pendientes+" persona-mes sin validar":"Todo validado")+"</div>"+
+   '<div class="ley"><span><i style="height:10px;width:16px;background:'+C.p+'"></i>Pagado</span><span><i style="height:10px;width:16px;background:'+C.e+'"></i>Por validar</span><span><i style="height:10px;width:16px;background:'+C.n+'"></i>No se ganó</span></div>'+
+   '<div class="tabla plana"><table><tr><th class="izq">Sucursal</th><th>Personas</th><th class="num">Máximo</th><th class="num">Pagado</th><th class="num">Por validar</th><th class="num">No se ganó</th><th>% del máximo</th><th style="min-width:120px"></th><th>Cumplimiento</th></tr>'+
+   r.filas.map(function(f){return fila(f,false);}).join("")+(r.filas.length>1?fila({sucursal:"Total",personas:T.personas,maximo:T.maximo,pagado:T.pagado,estimado:T.estimado,noPagado:T.noPagado,pctPagado:T.pctPagado,cumplimiento:T.cumplimiento},true):"")+
+   "</table></div></div></div>";
+  el.innerHTML=h;gTip(el);
+}
+
+// ---------- Administrar › Suplencias (3) ----------
+function aSuplencias(){var l=$("av");l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("adminSuplencias",{}).then(pintarSupl).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+function pintarSupl(r){
+  var l=$("av");if(!l)return;var op=r.evaluadores.map(function(n){return"<option>"+esc(n)+"</option>";}).join("");
+  l.innerHTML='<div class="card"><h3>Evaluador suplente</h3><div class="cuerpo"><p class="mini">Si un evaluador sale de vacaciones o se incapacita, otro califica y valida a su equipo mientras tanto (el titular también puede seguir entrando). A los dos les llega un correo y en la página les sale un aviso.</p>'+
+   '<div class="fila2"><div><label class="l">Titular (quien se ausenta)</label><select id="sTit"><option value="">Elige…</option>'+op+'</select></div><div><label class="l">Suplente (quien lo cubre)</label><select id="sSup"><option value="">Elige…</option>'+op+"</select></div></div>"+
+   '<div class="fila2"><div><label class="l">Desde</label><input type="date" id="sDe" value="'+hoyISO()+'"></div><div><label class="l">Hasta</label><input type="date" id="sA"></div></div>'+
+   '<label class="l">Motivo (opcional)</label><input type="text" id="sMot" placeholder="Vacaciones, incapacidad…" maxlength="120">'+
+   '<button class="btn full" id="sGua">Guardar suplencia</button><div id="sMsg"></div></div></div>'+
+   (r.lista.length?'<div class="tabla"><table><tr><th class="izq">Titular</th><th class="izq">Suplente</th><th>Desde</th><th>Hasta</th><th class="izq">Estado</th><th></th></tr>'+r.lista.map(function(s){
+     return'<tr><td class="izq">'+esc(s.titular)+'</td><td class="izq"><b>'+esc(s.suplente)+"</b></td><td>"+esc(s.desde)+"</td><td>"+esc(s.hasta)+'</td><td class="izq">'+(s.vigente?'<span class="tag">Vigente</span>':'<span class="tag gr">Próxima</span>')+
+       (s.motivo?' <span class="mini">'+esc(s.motivo)+"</span>":"")+'</td><td><button class="btn chico sec" data-q="'+esc(s.fila)+'">Quitar</button></td></tr>';}).join("")+"</table></div>":
+     '<div class="vacio">No hay suplencias vigentes ni próximas.</div>');
+  $("sGua").onclick=function(){var b=this;b.disabled=true;msg($("sMsg"),"Guardando…");
+    api("adminGuardarSuplencia",{titular:$("sTit").value,suplente:$("sSup").value,desde:$("sDe").value,hasta:$("sA").value,motivo:$("sMot").value})
+    .then(function(x){pintarSupl(x);msg($("sMsg"),"✔ Listo. Se les avisó por correo a los dos.");}).catch(function(e){b.disabled=false;msg($("sMsg"),esc(e.message),"err");});};
+  Array.prototype.forEach.call(l.querySelectorAll("[data-q]"),function(b){b.onclick=function(){if(!confirm("¿Quitar esta suplencia? Si ya empezó, termina ayer."))return;b.disabled=true;
+    api("adminQuitarSuplencia",{fila:Number(b.getAttribute("data-q"))}).then(pintarSupl).catch(function(e){alert(e.message);b.disabled=false;});};});
+}
+// ---------- Administrar › Renovaciones (19) ----------
+function aRenovaciones(){var l=$("av");l.innerHTML='<div class="cargando">Cargando…</div>';
+  Promise.all([api("adminRenovaciones",{dias:45}),S.adm?Promise.resolve(S.adm):api("adminResumen",{})]).then(function(z){var r=z[0],c=(z[1]&&z[1].config)||{};S.adm=z[1];
+    var h='<div class="aviso">Contratos de prueba que vencen en los próximos 45 días (vencen a los <b>'+esc(c.contratos||"30, 60, 90")+"</b> días del ingreso). <b>"+esc(c.avisoRenovacion||5)+
+      " días antes</b> les llega por correo a RH y al evaluador cómo ha salido la persona desde que entró, para decidir si se renueva.</div>";
+    h+=r.lista.length?'<div class="tabla"><table><tr><th class="izq">Persona</th><th class="izq">Evaluador</th><th>Ingreso</th><th>Contrato</th><th>Vence</th><th>Faltan</th><th>Aviso</th></tr>'+r.lista.map(function(x){
+      return'<tr><td class="izq"><b>'+hl(x.nombre,x.puesto)+'</b><div class="mini">'+esc(x.puesto)+" · "+esc(x.sucursal)+'</div></td><td class="izq">'+esc(x.evaluador||"—")+"</td><td>"+esc(x.alta)+"</td><td>"+esc(x.contrato)+"</td><td><b>"+esc(x.vence)+"</b></td><td>"+
+        (x.dias===0?'<span class="tag ro">Hoy</span>':x.dias<=7?'<span class="tag am">'+x.dias+(x.dias===1?" día":" días")+"</span>":x.dias+" días")+"</td><td>"+(x.avisado?'<span class="tag">✔ Enviado</span>':'<span class="mini">—</span>')+"</td></tr>";}).join("")+"</table></div>":
+      '<div class="vacio">No hay contratos de prueba por vencer en los próximos 45 días.</div>';
+    l.innerHTML=h;}).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+// ---------- Administrar › Calibración de evaluadores (15, solo informativa) ----------
+function aCalibracion(){
+  var l=$("av"),m=mesDefault();
+  l.innerHTML='<div class="aviso">Solo informativo: compara cómo califica cada evaluador para ver si todos usan el mismo criterio. No cambia ninguna calificación y no cuenta los ceros automáticos (semanas que nadie calificó).</div>'+
+   '<div class="fila2"><div><label class="l">De</label>'+selMeses("kDe",m)+'</div><div><label class="l">A</label>'+selMeses("kA",m)+'</div></div><div id="kres"></div>';
+  ligarPeriodo("kDe","kA",cargarCalib);cargarCalib();
+}
+function cargarCalib(){var el=$("kres");if(!el)return;if($("kDe").value===""){el.innerHTML='<div class="vacio">Aún no hay meses.</div>';return;}
+  el.innerHTML='<div class="cargando">Cargando…</div>';
+  api("adminCalibracion",{anio:S.anio,desde:Number($("kDe").value),hasta:Number($("kA").value)}).then(function(r){
+    if(!$("kres"))return;
+    if(!r.evaluadores.length){el.innerHTML='<div class="vacio">No hay calificaciones en ese periodo.</div>';return;}
+    var barra=function(e){return'<div class="pila" data-tip="'+esc("<b>"+esc(e.evaluador)+"</b><br>Puso 1: "+pct(e.unos)+"<br>Entre 0 y 1: "+pct(e.medios)+"<br>Puso 0: "+pct(e.ceros))+'">'+
+      (e.unos?'<i style="width:'+e.unos*100+'%;background:#2E7D32"></i>':"")+(e.medios?'<i style="width:'+e.medios*100+'%;background:#E0A800"></i>':"")+(e.ceros?'<i style="width:'+e.ceros*100+'%;background:#C62828"></i>':"")+"</div>";};
+    var h='<div class="tiles">'+tile("Promedio de todos",gPct(r.general),r.calificaciones+" calificaciones semanales")+tile("Evaluadores",String(r.evaluadores.length),"Del que califica más bajo al más alto")+"</div>"+
+     '<div class="ley"><span><i style="height:10px;width:16px;background:#2E7D32"></i>Puso 1</span><span><i style="height:10px;width:16px;background:#E0A800"></i>Entre 0 y 1</span><span><i style="height:10px;width:16px;background:#C62828"></i>Puso 0</span></div>'+
+     '<div class="tabla"><table><tr><th class="izq">Evaluador</th><th>Personas</th><th>Promedio</th><th>vs. todos</th><th style="min-width:130px">Cómo califica</th><th>Distingue</th><th class="izq">KPI más bajo</th><th class="izq">Para platicar</th></tr>'+
+     r.evaluadores.map(function(e){var dv=e.vsGeneral==null?"—":(e.vsGeneral>0?"+":"")+Math.round(e.vsGeneral*100)+" pts",k=e.kpis[0];
+       return'<tr><td class="izq"><b>'+esc(e.evaluador)+'</b><div class="mini">'+esc(e.puestos.join(", "))+"</div></td><td>"+e.personas+'</td><td class="'+claseP(e.promedio)+'"><b>'+gPct(e.promedio)+"</b></td><td>"+dv+"</td><td>"+barra(e)+
+        '<div class="mini">1: '+pct(e.unos)+" · 0: "+pct(e.ceros)+"</div></td><td>"+(e.dispersion==null?"—":"±"+Math.round(e.dispersion*100)+" pts")+'</td><td class="izq mini">'+(k?esc(k.kpi)+" "+gPct(k.prom):"—")+
+        '</td><td class="izq">'+(e.notas.length?e.notas.map(function(n){return'<span class="tag am">'+esc(n)+"</span>";}).join(" "):'<span class="mini">—</span>')+"</td></tr>";}).join("")+"</table></div>"+
+     '<p class="mini">«Distingue» = cuánto varían los promedios entre su gente (si todos salen igual, quizá no está distinguiendo). Úsalo para platicar con cada evaluador, no para cambiar calificaciones.</p>';
+    el.innerHTML=h;gTip(el);}).catch(function(e){if($("kres"))el.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+// ---------- Administrar › Portal del colaborador y CONTPAQi (11, 24) ----------
+function aPortal(){var l=$("av");l.innerHTML='<div class="cargando">Cargando…</div>';
+  api("adminPortal",{}).then(pintarPortal).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+function pintarPortal(r){var l=$("av");if(!l)return;
+  l.innerHTML='<div class="card"><h3>Portal del colaborador</h3><div class="cuerpo">'+
+   '<p class="mini">Cada colaborador con correo en la pestaña «Correos de colaboradores» del archivo central entra con su correo y contraseña a ver sus comprobantes y su historial, marcar <b>Recibido</b> y <b>firmar con el dedo</b>. El PDF firmado se guarda solo en su expediente (carpeta «Expedientes KPIs»).</p>'+
+   '<label class="chk"><input type="checkbox" id="pAb"'+(r.abierto?" checked":"")+"> <b>Portal abierto</b></label>"+
+   '<div class="tiles">'+tile("Colaboradores",String(r.total),r.conCorreo+" con correo")+tile("Invitados",String(r.invitados),r.entraron+" ya entraron")+tile("Firmados",String(r.firmados),r.recibidos+" marcados recibidos")+"</div>"+
+   (r.sinCorreo.length?'<details class="mesD"><summary>'+r.sinCorreo.length+' sin correo (no pueden entrar)</summary><p class="mini">'+r.sinCorreo.map(esc).join(", ")+"</p></details>":"")+
+   '<button class="btn full sec" id="pInv"'+(r.abierto?"":" disabled")+'>✉ Mandar invitaciones a quien falta</button><p class="mini">Con el portal abierto, cada mañana se mandan solas a quien tenga correo y aún no la reciba (hasta 20 al día). Este botón manda hasta 40 ahora.</p><div id="pMsg"></div></div></div>'+
+   '<div class="card"><h3>CONTPAQi Nómina</h3><div class="cuerpo"><p class="mini">El Excel de Montos (y el que le llega a Contabilidad) trae la hoja <b>CONTPAQi</b>: código de empleado, nombre e importe del bono en la columna del concepto, para importarlo en CONTPAQi Nómina. Quien no tenga código sale aparte en «Falta código CONTPAQi».</p>'+
+   '<label class="l">Número del concepto del bono KPI en CONTPAQi</label><div class="fila2"><div><input type="text" id="pCon" value="'+esc(r.concepto)+'" placeholder="Ej. P038" maxlength="30"></div><div style="flex:0"><button class="btn" id="pConG">Guardar</button></div></div>'+
+   '<p class="mini">Códigos de empleado capturados: <b>'+r.conCodigoContpaq+" de "+r.total+"</b> (columna E de «Correos de colaboradores»).</p><div id=\"pMsg2\"></div></div></div>";
+  $("pAb").onchange=function(){var c=this,v=c.checked;
+    if(!confirm(v?"¿Abrir el portal? Los colaboradores con correo podrán entrar y cada mañana se mandarán las invitaciones.":"¿Cerrar el portal? Los colaboradores ya no podrán entrar."))return c.checked=!v;
+    c.disabled=true;api("adminConfig",{portal:v}).then(function(){return api("adminPortal",{});}).then(pintarPortal).catch(function(e){c.disabled=false;c.checked=!v;msg($("pMsg"),esc(e.message),"err");});};
+  $("pInv").onclick=function(){if(!confirm("¿Mandar ahora las invitaciones al portal?"))return;var b=this;b.disabled=true;msg($("pMsg"),"Mandando…");
+    api("adminInvitarPortal",{}).then(function(x){pintarPortal(x.portal);msg($("pMsg"),"✔ Se mandaron "+x.enviadas+" invitación(es).");}).catch(function(e){b.disabled=false;msg($("pMsg"),esc(e.message),"err");});};
+  $("pConG").onclick=function(){msg($("pMsg2"),"Guardando…");api("adminConfig",{conceptoContpaq:$("pCon").value.trim()}).then(function(){msg($("pMsg2"),"✔ Guardado");}).catch(function(e){msg($("pMsg2"),esc(e.message),"err");});};
+}
+// ---------- Administrar › Salud del sistema (23) ----------
+function aSalud(){var l=$("av");l.innerHTML='<div class="cargando">Revisando el sistema…</div>';
+  api("adminSalud",{}).then(function(r){
+    var li=function(a,cl,ic){return a.map(function(t){return'<div class="aviso'+cl+'">'+ic+" "+esc(t)+"</div>";}).join("");};
+    l.innerHTML='<div class="card"><h3>Salud del sistema<small>'+esc(r.fecha)+'</small></h3><div class="cuerpo">'+
+     (r.error.length?'<div class="aviso rojo"><b>Hay '+r.error.length+(r.error.length===1?" cosa que necesita":" cosas que necesitan")+" atención.</b></div>":r.aviso.length?'<div class="aviso">Funciona, con '+r.aviso.length+" detalle(s) por revisar.</div>":'<div class="aviso verde"><b>✔ Todo en orden.</b></div>')+
+     li(r.error," rojo","✖")+li(r.aviso,"","⚠")+li(r.ok," verde","✔")+
+     '<p class="mini">Cada lunes te llega un correo solo si algo necesita atención, y si un automático falla te avisa ese mismo día. Versión: '+esc(r.version)+'</p><button class="btn full sec" id="sRev">Revisar otra vez</button></div></div>';
+    $("sRev").onclick=aSalud;}).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+
+// ---------- Recorrido guiado (10) ----------
+var TOUR_TXT={
+ calificar:"Aquí calificas cada semana de 0 a 1 (1 = cumplió). Usa <b>Todo en 1</b> y cambia solo a quien no cumplió; al final toca <b>Guardar semana</b>. Si quieres, adjunta una foto (no es obligatoria). Si se va la señal, lo calificado se queda en el celular y se manda solo cuando regrese.",
+ equipo:function(d){return d.permisos.admin?"Cómo va cada equipo: cumplimiento, quién bajó y en qué KPI. Toca un nombre para ver su historial del año.":"Cómo va tu equipo: quién bajó y en qué KPI, y a quién se le vence pronto el contrato. Toca un nombre para ver su historial del año.";},
+ ver:"Las calificaciones ya guardadas, semana por semana, con sus notas y fotos. Desde aquí descargas las resoluciones en PDF.",
+ validar:"Cuando termines las 4 semanas, valida el mes: tus montos pasan a Contabilidad. Antes te marca en amarillo lo que se ve fuera de lo normal.",
+ graficas:"Gráficas del cumplimiento: ranking, cómo va mes a mes y mapa de calor por KPI. Cuando hay varias sucursales, arriba sale la Sucursal del mes.",
+ montos:"Lo que se paga por persona y sucursal, el costo contra el máximo posible y la Sucursal del mes. Descarga el Excel (trae la hoja para CONTPAQi Nómina).",
+ descuentos:"Descuentos al bono por faltas del reglamento. RH los aprueba.",
+ comprobantes:"Tus comprobantes del bono, mes por mes. En cada uno toca <b>Recibido</b> y <b>Firmar</b> con tu dedo. Con los dos queda <b>Completado</b> y tu PDF sale firmado.",
+ mihist:"Cómo vas mes a mes en cada KPI, con los comentarios de tu jefe.",
+ admin:"Usuarios, avance del mes, correcciones, suplencias, renovaciones de contrato, calibración de evaluadores, portal del colaborador, salud del sistema y configuración."
+};
+function pasosTour(){
+  var d=S.D,l=[{t:"¡Te damos la bienvenida!",x:d.tipo==="Colaborador"?"Aquí ves tus comprobantes del bono por KPIs y cómo vas cada mes. Te enseñamos en unos pasos.":"Te enseñamos la página en unos pasos. Puedes saltarlo y repetirlo cuando quieras con el botón <b>?</b> de arriba."}];
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){var x=TOUR_TXT[b.getAttribute("data-t")];if(x)l.push({el:b,t:esc(b.textContent),x:typeof x==="function"?x(d):x});});
+  if($("anio").style.display!=="none")l.push({el:$("anio"),t:"Año",x:"Cambia el año que estás viendo (por ejemplo, para revisar el año pasado)."});
+  l.push({el:document.querySelector(".top .bLetra"),t:"Letra más grande",x:"<b>A+</b> agranda la letra en este aparato (dos tamaños). Se queda así hasta que la regreses."});
+  l.push({el:$("miClave"),t:"Tu contraseña",x:"Con la llave cambias tu contraseña cuando quieras. Es personal: no la compartas."});
+  l.push({el:$("ayuda"),t:"¿Dudas?",x:"Toca <b>?</b> para ver este recorrido otra vez."});
+  return l;
+}
+function cerrarTour(){["tourAro","tourCaja"].forEach(function(id){var e=$(id);if(e)e.parentNode.removeChild(e);});S.tourPoner=null;aplicarLetra();}
+function iniciarTour(){
+  if(!S.D)return;cerrarTour();guardaLocal("kpiTour_"+S.D.tipo,"1");document.body.classList.remove("g1","g2");
+  var l=pasosTour(),i=0,aro=document.createElement("div"),caja=document.createElement("div");
+  aro.id="tourAro";caja.id="tourCaja";caja.className="tourCaja";caja.setAttribute("role","dialog");document.body.appendChild(aro);document.body.appendChild(caja);
+  var poner=function(){var p=l[i],ult=i===l.length-1;
+    caja.innerHTML='<b class="t">'+p.t+"</b>"+p.x+'<div class="pie2"><span class="mini">'+(i+1)+" de "+l.length+"</span><span>"+(ult?"":'<button class="btn chico sec" id="tSal">Saltar</button> ')+'<button class="btn chico" id="tSig">'+(ult?"¡Listo!":"Siguiente")+"</button></span></div>";
+    var el=p.el&&p.el.offsetParent!==null?p.el:null,W=innerWidth,H=innerHeight,cw=caja.offsetWidth||Math.min(340,W-24);
+    if(el){try{el.scrollIntoView({block:"nearest",inline:"center"});}catch(e){}var r=el.getBoundingClientRect(),m=5;
+      aro.className="tourAro";aro.style.left=(r.left-m)+"px";aro.style.top=(r.top-m)+"px";aro.style.width=(r.width+2*m)+"px";aro.style.height=(r.height+2*m)+"px";
+      caja.style.left=Math.max(12,Math.min(W-cw-12,r.left+r.width/2-cw/2))+"px";var ch=caja.offsetHeight,ab=r.bottom+m+10;caja.style.top=(ab+ch<H-8?ab:Math.max(8,r.top-m-10-ch))+"px";}
+    else{aro.className="tourAro sinAro";aro.style.left=W/2+"px";aro.style.top=H/3+"px";aro.style.width="0";aro.style.height="0";caja.style.left=Math.max(12,(W-cw)/2)+"px";caja.style.top=Math.max(20,H/3-caja.offsetHeight/2)+"px";}
+    if($("tSal"))$("tSal").onclick=cerrarTour;$("tSig").onclick=function(){if(ult)cerrarTour();else{i++;poner();}};$("tSig").focus();};
+  S.tourPoner=poner;poner();
+}
+window.addEventListener("resize",function(){if(S.tourPoner)S.tourPoner();});
+
 // ===================== ARRANQUE =====================
 function pantallaRecibi(t){
   mostrarAcceso(cabezaAcceso("Comprobante")+'<div class="card"><h3>Acuse de recibo</h3><div class="cuerpo" id="rCaja"><div class="cargando">Registrando…</div></div></div>');
   api("recibi",{t:t},true).then(function(r){$("rCaja").innerHTML='<div class="aviso verde">✔ '+(r.ya?"Ya habías confirmado":"Gracias, "+esc(r.nombre.split(" ").slice(-2).join(" "))+". Quedó registrado")+
-    " que recibiste tu comprobante de <b>"+esc(r.periodo)+"</b> ("+esc(r.fecha)+").</div><p class=\"mini\">Ya puedes cerrar esta página.</p>";})
+    " que recibiste tu comprobante de <b>"+esc(r.periodo)+"</b> ("+esc(r.fecha)+").</div>"+(r.portal?'<p>¿Quieres firmarlo con tu dedo? Entra a tu portal:</p><a class="btn full" href="'+esc(location.pathname)+'">✍ Entrar a mi portal</a>':'<p class="mini">Ya puedes cerrar esta página.</p>');})
   .catch(function(e){$("rCaja").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
 }
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
+(function(){var q=new URLSearchParams(location.search),h=q.get("h");if(!h||h.indexOf("|")<1)return;var i=h.indexOf("|");S.irHist={puesto:h.slice(0,i),nombre:h.slice(i+1)};
+  q.delete("h");var t=q.toString();history.replaceState(null,"",location.pathname+(t?"?"+t:""));})();
 S.codigo=leerCodigo();S.sesion=leeLocal("kpiSesion");
 var RECIBI=new URLSearchParams(location.search).get("recibi");
 if(RECIBI)pantallaRecibi(RECIBI);
