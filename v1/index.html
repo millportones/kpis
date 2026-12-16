@@ -164,7 +164,7 @@ a.evid{display:inline-block;font-size:11.5px;font-weight:700;color:#2A6E4F;backg
 <div id="acceso" class="wrap" style="display:none"></div>
 <div id="app" style="display:none">
  <div class="top">
-  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="ayuda" title="Recorrido guiado: cómo se usa">?</button><button class="salir bLetra" onclick="cambiarLetra()" title="Letra más grande">A+</button><button class="salir" id="miClave" title="Cambiar mi contraseña">🔑</button><button class="salir" id="salir">Salir</button></div></div>
+  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="ayuda" title="Recorrido guiado y cómo ponerla como app">?</button><button class="salir bLetra" onclick="cambiarLetra()" title="Letra más grande">A+</button><button class="salir" id="miClave" title="Cambiar mi contraseña">🔑</button><button class="salir" id="salir">Salir</button></div></div>
   <div class="quien" id="quien"></div>
   <div class="tabs" id="tabs"></div>
   <div id="sinRed" class="offline" style="display:none"></div>
@@ -1574,9 +1574,22 @@ function pasosTour(){
   if($("anio").style.display!=="none")l.push({el:$("anio"),t:"Año",x:"Cambia el año que estás viendo (por ejemplo, para revisar el año pasado)."});
   l.push({el:document.querySelector(".top .bLetra"),t:"Letra más grande",x:"<b>A+</b> agranda la letra en este aparato (dos tamaños). Se queda así hasta que la regreses."});
   l.push({el:$("miClave"),t:"Tu contraseña",x:"Con la llave cambias tu contraseña cuando quieras. Es personal: no la compartas."});
-  l.push({el:$("ayuda"),t:"¿Dudas?",x:"Toca <b>?</b> para ver este recorrido otra vez."});
+  if(!esApp())l.push({t:"Ponla como app",x:textoInstalar()});
+  l.push({el:$("ayuda"),t:"¿Dudas?",x:"Toca <b>?</b> para ver este recorrido otra vez. Sale por su cuenta solo la primera vez en cada aparato."});
   return l;
 }
+// ---------- Instalar como app ----------
+var PROMPT_APP=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PROMPT_APP=e;});
+window.addEventListener("appinstalled",function(){PROMPT_APP=null;});
+function esApp(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}}
+function textoInstalar(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u),
+  t="Así la abres con un toque, como cualquier app, sin buscar la liga.";
+  if(PROMPT_APP)return t+'<div style="margin-top:8px"><button class="btn chico" onclick="instalarApp()">📲 Instalar ahora</button></div>';
+  if(ios)return t+"<br><br>En iPhone (Safari): toca <b>Compartir</b> (cuadrito con flecha) › <b>Agregar a inicio</b>.";
+  if(and)return t+"<br><br>En Android (Chrome): toca los <b>⋮</b> de arriba a la derecha › <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.";
+  return t+"<br><br>En la computadora (Chrome o Edge): en la barra de la dirección, a la derecha, toca el ícono de <b>instalar</b> (una pantallita con flecha). Si no sale: menú <b>⋮</b> › <b>Transmitir, guardar y compartir</b> › <b>Instalar página como app</b> (en Edge: <b>…</b> › <b>Aplicaciones</b> › <b>Instalar este sitio como aplicación</b>).";}
+function instalarApp(){if(!PROMPT_APP)return;PROMPT_APP.prompt();PROMPT_APP.userChoice.then(function(){PROMPT_APP=null;cerrarTour();});}
 function cerrarTour(){["tourAro","tourCaja"].forEach(function(id){var e=$(id);if(e)e.parentNode.removeChild(e);});S.tourPoner=null;aplicarLetra();}
 function iniciarTour(){
   if(!S.D)return;cerrarTour();guardaLocal("kpiTour_"+S.D.tipo,"1");document.body.classList.remove("g1","g2");
