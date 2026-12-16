@@ -77,6 +77,23 @@ tr.tot td{font-weight:800;border-top:2px solid #2A6E4F;border-bottom:0}
 .otp{font-size:28px;letter-spacing:10px;text-align:center;font-weight:800}
 .cargando{text-align:center;color:#5c6b60;padding:30px}
 .prog{height:8px;background:#e6ece7;border-radius:5px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:#2A6E4F}
+.gbar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 52px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #eef2ef;font-size:13px}
+.gbar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gbar .n small{display:block;color:#5c6b60;font-size:11px}
+.gbar .t{height:14px;background:#eef2ef;border-radius:0 4px 4px 0;position:relative}
+.gbar .t i{position:absolute;left:0;top:0;bottom:0;background:#2A6E4F;border-radius:0 4px 4px 0}
+.gbar .t b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#16261b}
+.gbar .v{text-align:right;font-weight:700}
+.gbar.prom{font-weight:700;background:#F3F6F3}
+.gbar:hover{background:#F7FAF7}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.gcard{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(11,61,28,.18);padding:12px 14px}
+.gcard .p{font-size:30px;font-weight:800;color:#0B3D1C}
+.st{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px}
+.st.b{background:#E3F3E5;color:#1b5e20}.st.a{background:#FFF1C9;color:#8a5a00}.st.r{background:#fdecea;color:#c62828}.st.n{background:#eceff0;color:#5c6b60}
+table.calor td{font-weight:700;min-width:58px}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#5c6b60;margin:8px 2px}.ley span{display:inline-flex;align-items:center;gap:5px}
+.ley i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.gtip{position:fixed;pointer-events:none;background:#16261b;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;z-index:30;display:none;max-width:260px;line-height:1.4}
 </style></head><body>
 <div id="acceso" class="wrap" style="display:none"></div>
 <div id="app" style="display:none">
@@ -126,8 +143,9 @@ function descargar(d,tipo){
   document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove();},4000);
 }
 function opcionesMes(sel,actual,todos){
-  var ms=(S.D&&S.D.meses)||[];var h=todos?'<option value="">Todo el año</option>':"";
-  ms.forEach(function(m){h+='<option value="'+m.mes+'"'+(m.mes===actual?" selected":"")+">"+m.nombre+"</option>";});
+  var ms=(S.D&&S.D.meses)||[];var h=todos?'<option value="-" selected>Selecciona el mes</option>':"";
+  ms.forEach(function(m){h+='<option value="'+m.mes+'"'+(!todos&&m.mes===actual?" selected":"")+">"+m.nombre+"</option>";});
+  if(todos&&ms.length)h+='<option value="">Todo el año</option>';
   sel.innerHTML=h||'<option value="">Sin meses</option>';
 }
 function msg(el,txt,tipo){el.innerHTML=txt?'<div class="'+(tipo||"ok")+'">'+txt+"</div>":"";}
@@ -202,6 +220,7 @@ var TABS=[
  {id:"calificar",t:"Calificar",si:function(p){return p.calificar;}},
  {id:"ver",t:"Ver calificaciones",si:function(p,d){return d.tipo!=="Contabilidad";}},
  {id:"validar",t:"Validar mes",si:function(p,d){return d.tipo==="Evaluador";}},
+ {id:"graficas",t:"Gráficas",si:function(){return true;}},
  {id:"montos",t:"Montos",si:function(p){return p.montos;}},
  {id:"descuentos",t:"Descuentos",si:function(p){return p.descuentos;}},
  {id:"admin",t:"Administrar",si:function(p){return p.admin;}}
@@ -217,14 +236,13 @@ function armarApp(){
   if(!vis.some(function(t){return t.id===S.tab;}))S.tab=vis[0]&&vis[0].id;
   $("tabs").innerHTML=vis.map(function(t){return'<button data-t="'+t.id+'"'+(t.id===S.tab?' class="on"':"")+">"+t.t+"</button>";}).join("");
   Array.prototype.forEach.call($("tabs").children,function(b){b.onclick=function(){S.tab=b.getAttribute("data-t");armarApp();};});
-  $("vista").className="wrap"+(S.tab==="montos"||S.tab==="admin"?" ancho":"");
-  ({calificar:vCalificar,ver:vVer,validar:vValidar,montos:vMontos,descuentos:vDescuentos,admin:vAdmin})[S.tab]();
+  $("vista").className="wrap"+(S.tab==="montos"||S.tab==="admin"||S.tab==="graficas"?" ancho":"");
+  ({calificar:vCalificar,ver:vVer,validar:vValidar,graficas:vGraf,montos:vMontos,descuentos:vDescuentos,admin:vAdmin})[S.tab]();
 }
 
 // ---------- Calificar ----------
 function vCalificar(){
   var d=S.D,v=$("vista");
-  if(d.anio!==d.anioActual){v.innerHTML='<div class="vacio">Solo se califica el año actual ('+d.anioActual+'). Cambia el año arriba.</div>';return;}
   if(!d.semanas.length){v.innerHTML='<div class="vacio">Hoy no hay semanas abiertas para calificar.<br>Cada semana se califica desde que empieza hasta '+d.diasGracia+' días después de terminar.</div>';return;}
   v.innerHTML='<select id="sem">'+d.semanas.map(function(s,i){return'<option value="'+i+'">'+s.etiqueta+"</option>";}).join("")+"</select>"+
    (d.permisos.admin?'<select id="sucF" style="margin-top:8px"><option value="">Todas las sucursales</option>'+d.sucursales.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+"</select>":"")+
@@ -233,7 +251,7 @@ function vCalificar(){
 }
 function cargarSemana(){
   var s=S.D.semanas[Number($("sem").value)],l=$("lista");l.innerHTML='<div class="cargando">Cargando…</div>';
-  api("cargarSemana",{anio:S.anio,mes:s.mes,semana:s.semana,sucursal:$("sucF")?$("sucF").value:""}).then(function(r){
+  api("cargarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,sucursal:$("sucF")?$("sucF").value:""}).then(function(r){
     if(!r.personas.length){l.innerHTML='<div class="vacio">No tienes personas asignadas en esta semana.</div>';return;}
     l.innerHTML="";r.personas.forEach(function(p,i){l.appendChild(tarjetaPersona(p,s,r.esRH,i));});
   }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
@@ -277,7 +295,7 @@ function tarjetaPersona(p,s,esRH,i){
     if(!kp.length)return msg(m,"No hay nada que guardar.","err");
     if(!esRH&&!confirm("Una vez guardado ya no se puede cambiar (solo con «Pedir corrección»). ¿Guardar?"))return;
     g.disabled=true;msg(m,"Guardando…");
-    api("guardarPersona",{anio:S.anio,mes:s.mes,semana:s.semana,puesto:p.puesto,nombre:p.nombre,kpis:kp,motivo:c.querySelector(".motivo")?c.querySelector(".motivo").value:""})
+    api("guardarPersona",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,puesto:p.puesto,nombre:p.nombre,kpis:kp,motivo:c.querySelector(".motivo")?c.querySelector(".motivo").value:""})
      .then(function(){msg(m,"✔ Guardado");setTimeout(cargarSemana,700);})
      .catch(function(e){g.disabled=false;msg(m,e.message,"err");});
   };
@@ -289,7 +307,7 @@ function pedirCorreccion(p,k,s){
    '<label class="l">¿Por qué se debe corregir?</label><textarea id="cMot" rows="3"></textarea>'+
    '<button class="btn full" id="cEnv">Mandar a RH</button><button class="btn full sec" onclick="cerrarModal()">Cancelar</button><div id="cMsg"></div></div>');
   $("cEnv").onclick=function(){var b=this;b.disabled=true;msg($("cMsg"),"Enviando…");
-    api("pedirCorreccion",{anio:S.anio,mes:s.mes,semana:s.semana,puesto:p.puesto,nombre:p.nombre,kpi:k.kpi,propuesto:$("cProp").value,motivo:$("cMot").value})
+    api("pedirCorreccion",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,puesto:p.puesto,nombre:p.nombre,kpi:k.kpi,propuesto:$("cProp").value,motivo:$("cMot").value})
     .then(function(r){msg($("cMsg"),"Listo, folio "+r.folio+". RH te avisará por correo.");setTimeout(cerrarModal,1800);})
     .catch(function(e){b.disabled=false;msg($("cMsg"),e.message,"err");});};
 }
@@ -300,12 +318,14 @@ function cerrarModal(){$("modal").innerHTML="";}
 function vVer(){
   var d=S.D,v=$("vista");
   var lobby=d.permisos.verTodas&&d.sucursales.length>1;
-  v.innerHTML='<select id="mes"></select>'+
+  var pues=d.puestos.length>1;
+  v.innerHTML='<div class="fila2"><div><select id="mes"></select></div>'+(pues?'<div><select id="vPue"><option value="">Todos los puestos</option>'+
+   d.puestos.map(function(p){return"<option>"+esc(p)+"</option>";}).join("")+"</select></div>":"")+"</div>"+
    (lobby?'<div class="chips" id="sucs"><button data-s="" class="on">'+(d.equipo.length?"Mi equipo":"Todas")+"</button>"+d.sucursales.map(function(s){return'<button data-s="'+esc(s)+'">'+esc(s)+"</button>";}).join("")+"</div>":"")+
    '<button class="btn full sec" id="abrirBajar">⬇ Descargar resoluciones (PDF)</button><div id="panel" style="display:none"></div><div id="vlista"></div>';
   opcionesMes($("mes"),d.mesActual);
   S.verSuc="";S.verMios=d.equipo.length>0;
-  $("mes").onchange=cargarVer;
+  $("mes").onchange=cargarVer;if(pues)$("vPue").onchange=cargarVer;
   if(lobby)Array.prototype.forEach.call($("sucs").children,function(b){b.onclick=function(){
     Array.prototype.forEach.call($("sucs").children,function(o){o.className="";});b.className="on";
     S.verSuc=b.getAttribute("data-s");S.verMios=!S.verSuc&&d.equipo.length>0;cargarVer();};});
@@ -314,7 +334,7 @@ function vVer(){
 function cargarVer(){
   var l=$("vlista");if($("mes").value===""){l.innerHTML='<div class="vacio">Aún no hay meses.</div>';return;}
   l.innerHTML='<div class="cargando">Cargando…</div>';
-  api("verCalificaciones",{anio:S.anio,mes:Number($("mes").value),sucursal:S.verSuc,soloMios:S.verMios}).then(function(r){
+  api("verCalificaciones",{anio:S.anio,mes:Number($("mes").value),sucursal:S.verSuc,soloMios:S.verMios,puesto:$("vPue")?$("vPue").value:""}).then(function(r){
     S.ultVer=r;
     if(!r.personas.length){l.innerHTML='<div class="vacio">No hay calificaciones que mostrar.</div>';return;}
     l.innerHTML='<p class="mini" style="margin:10px 2px 0">Semanas: '+r.etiquetas.map(function(e,i){return"S"+(i+1)+" "+e;}).join(" · ")+"</p>"+r.personas.map(function(p){
@@ -349,13 +369,17 @@ function panelPdf(){
 
 // ---------- Validar mes (evaluador) ----------
 function vValidar(){
-  var v=$("vista");v.innerHTML='<select id="mes"></select><div id="vval"></div>';
-  var d=S.D,m=d.mesActual;var hoy=new Date();if(hoy.getDate()<=d.diaCierre&&m>0&&d.anio===d.anioActual)m=m-1;
-  opcionesMes($("mes"),m);$("mes").onchange=cargarValidar;cargarValidar();
+  var v=$("vista"),d=S.D,ab=d.abiertos||[];
+  if(!ab.length){v.innerHTML='<div class="vacio">No hay meses abiertos para validar.</div>';return;}
+  // por defecto: el mes pasado mientras no llegue el día de cierre; si no, el más reciente
+  var hoy=new Date(),ant=new Date(hoy.getFullYear(),hoy.getMonth()-1,1),sel=ab.length-1;
+  if(hoy.getDate()<=d.diaCierre)ab.forEach(function(o,i){if(o.anio===ant.getFullYear()&&o.mes===ant.getMonth())sel=i;});
+  v.innerHTML='<select id="mes">'+ab.map(function(o,i){return'<option value="'+i+'"'+(i===sel?" selected":"")+">"+o.nombre+"</option>";}).join("")+'</select><div id="vval"></div>';
+  $("mes").onchange=cargarValidar;cargarValidar();
 }
 function cargarValidar(){
-  var l=$("vval");if($("mes").value==="")return;l.innerHTML='<div class="cargando">Cargando…</div>';var mes=Number($("mes").value);
-  api("estadoMes",{anio:S.anio,mes:mes}).then(function(r){
+  var l=$("vval"),o=S.D.abiertos[Number($("mes").value)];if(!o)return;l.innerHTML='<div class="cargando">Cargando…</div>';var mes=o.mes,anioV=o.anio;
+  api("estadoMes",{anio:anioV,mes:mes}).then(function(r){
     if(!r.personas.length){l.innerHTML='<div class="vacio">No tienes personas en '+r.mes+".</div>";return;}
     var h=r.todoValidado?'<div class="aviso verde">✔ '+r.mes+" ya está validado. Tus montos ya están en Contabilidad.</div>":
       '<div class="aviso">Cuando termines de calificar las 4 semanas, valida el mes: tus montos pasan a Contabilidad y ya no se pueden cambiar. Si no lo validas, el día '+r.diaCierre+" del mes siguiente se valida solo con lo que hayas calificado.</div>";
@@ -366,9 +390,100 @@ function cargarValidar(){
     h+='<div id="valMsg"></div>';l.innerHTML=h;
     if($("valBtn"))$("valBtn").onclick=function(){if(!confirm("¿Validar "+r.mes+"? Ya no podrás cambiar calificaciones de este mes."))return;
       var b=this;b.disabled=true;msg($("valMsg"),"Validando…");
-      api("validarMes",{anio:S.anio,mes:mes}).then(function(x){msg($("valMsg"),"✔ Listo: "+x.personas+" persona(s) validadas.");setTimeout(cargarValidar,1200);})
+      api("validarMes",{anio:anioV,mes:mes}).then(function(x){msg($("valMsg"),"✔ Listo: "+x.personas+" persona(s) validadas.");setTimeout(cargarValidar,1200);})
       .catch(function(e){b.disabled=false;msg($("valMsg"),e.message,"err");});};
   }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+
+// ---------- Gráficas ----------
+var ESTILOS=[["barras","Barras: ranking del mes"],["tendencia","Línea: cómo va mes a mes"],["calor","Mapa de calor: persona × KPI"],["tarjetas","Tarjetas tipo semáforo"]];
+function vGraf(){
+  var d=S.D,v=$("vista"),est=leeLocal("kpiEstilo")||"barras";
+  v.innerHTML='<div class="fila2"><div><label class="l">Estilo</label><select id="gEst">'+ESTILOS.map(function(e){return'<option value="'+e[0]+'"'+(e[0]===est?" selected":"")+">"+e[1]+"</option>";}).join("")+"</select></div>"+
+   '<div><label class="l">Mes</label><select id="gMes"></select></div>'+
+   '<div><label class="l">Sucursal</label><select id="gSuc"><option value="">Todas</option></select></div>'+
+   '<div><label class="l">Puesto</label><select id="gPue"><option value="">Todos</option></select></div></div>'+
+   '<div id="gv"><div class="cargando">Cargando…</div></div><div class="gtip" id="gtip"></div>';
+  api("graficas",{anio:S.anio}).then(function(r){
+    S.G=r;
+    if(!r.personas.length||!r.meses.length){$("gv").innerHTML='<div class="vacio">Todavía no hay calificaciones para graficar en '+S.anio+".</div>";return;}
+    var ms=r.meses,def=ms.indexOf(d.mesActual)!==-1?d.mesActual:ms[ms.length-1];
+    $("gMes").innerHTML=ms.map(function(m){return'<option value="'+m+'"'+(m===def?" selected":"")+">"+MESES[m]+"</option>";}).join("");
+    var su={},pu={};r.personas.forEach(function(p){if(p.sucursal)su[p.sucursal]=1;pu[p.puesto]=1;});
+    $("gSuc").innerHTML+=Object.keys(su).sort().map(function(x){return"<option>"+esc(x)+"</option>";}).join("");
+    $("gPue").innerHTML+=Object.keys(pu).sort().map(function(x){return"<option>"+esc(x)+"</option>";}).join("");
+    $("gEst").onchange=function(){guardaLocal("kpiEstilo",this.value);dibujar();};
+    $("gMes").onchange=$("gSuc").onchange=$("gPue").onchange=dibujar;dibujar();
+  }).catch(function(e){$("gv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function gFiltro(){var s=$("gSuc").value,p=$("gPue").value;return S.G.personas.filter(function(x){return(!s||x.sucursal===s)&&(!p||x.puesto===p);});}
+function gPct(v){return v==null?"—":Math.round(v*100)+"%";}
+// verde de un solo tono: claro = bajo, oscuro = alto
+function gColor(v){if(v==null)return"#eceff0";var a=[227,243,229],b=[11,61,28],t=Math.max(0,Math.min(1,v));
+  return"rgb("+a.map(function(x,i){return Math.round(x+(b[i]-x)*t);}).join(",")+")";}
+function gTinta(v){return v!=null&&v>0.55?"#fff":"#16261b";}
+function gEstado(v){return v==null?["n","Sin calificar"]:v>=0.9?["b","Bien"]:v>=0.7?["a","Atención"]:["r","Bajo"];}
+function gProm(lista,mes){var s=0,n=0;lista.forEach(function(p){var v=p.m[mes];if(v!=null){s+=v;n++;}});return n?s/n:null;}
+function gTip(el){var t=$("gtip");
+  el.addEventListener("mousemove",function(e){var x=e.target.closest("[data-tip]");if(!x){t.style.display="none";return;}
+    t.innerHTML=x.getAttribute("data-tip");t.style.display="block";t.style.left=Math.min(e.clientX+12,innerWidth-270)+"px";t.style.top=(e.clientY+14)+"px";});
+  el.addEventListener("mouseleave",function(){t.style.display="none";});}
+function dibujar(){
+  var est=$("gEst").value,mes=Number($("gMes").value),g=$("gv"),gente=gFiltro();
+  $("gMes").parentNode.style.display=est==="tendencia"?"none":"";
+  if(!gente.length){g.innerHTML='<div class="vacio">No hay personas con esos filtros.</div>';return;}
+  ({barras:gBarras,tendencia:gTendencia,calor:gCalor,tarjetas:gTarjetas})[est](g,gente,mes);gTip(g);
+}
+function gBarras(g,gente,mes){
+  var con=gente.filter(function(p){return p.m[mes]!==undefined;}),pr=gProm(con,mes);
+  if(!con.length){g.innerHTML='<div class="vacio">Nadie tiene calificaciones en '+MESES[mes]+".</div>";return;}
+  con.sort(function(a,b){return(b.m[mes]==null?-1:b.m[mes])-(a.m[mes]==null?-1:a.m[mes]);});
+  var fila=function(n,sub,v,cls,tip){return'<div class="gbar'+(cls||"")+'" data-tip="'+esc(tip)+'"><div class="n">'+esc(n)+(sub?"<small>"+esc(sub)+"</small>":"")+'</div><div class="t">'+
+    (v!=null?'<i style="width:'+Math.max(1,v*100)+'%"></i>':"")+(pr!=null&&!cls?'<b style="left:calc('+pr*100+'% - 1px)"></b>':"")+'</div><div class="v">'+gPct(v)+"</div></div>";};
+  g.innerHTML='<div class="card"><h3>Cumplimiento de '+MESES[mes]+" "+S.anio+"<small>"+con.length+' persona(s)</small></h3><div class="cuerpo">'+
+    '<p class="mini">Promedio de las semanas ya calificadas, ponderado por el peso de cada KPI. La rayita negra es el promedio del grupo.</p>'+
+    fila("Promedio del grupo","",pr," prom","Promedio de las "+con.length+" personas: "+gPct(pr))+
+    con.map(function(p){var k=p.k[mes]||{};return fila(p.nombre,p.puesto+" · "+p.sucursal,p.m[mes],"",
+      "<b>"+esc(p.nombre)+"</b><br>"+Object.keys(k).map(function(x){return esc(x)+": "+gPct(k[x]);}).join("<br>"));}).join("")+"</div></div>";
+}
+function gTendencia(g,gente){
+  var ms=S.G.meses,sel=S.gPer||"";
+  if(sel&&!gente.some(function(p){return p.puesto+"|"+p.nombre===sel;}))sel="";
+  var per=gente.filter(function(p){return p.puesto+"|"+p.nombre===sel;})[0];
+  var W=Math.max(320,Math.min(1000,g.clientWidth||700)),H=280,L=44,R=110,T=16,B=34,w=W-L-R,h=H-T-B;
+  var X=function(i){return L+(ms.length===1?w/2:i*w/(ms.length-1));},Y=function(v){return T+h-(v*h);};
+  var serie=function(vals,col,nom,dash){var pts=[],out="";vals.forEach(function(v,i){if(v!=null)pts.push([X(i),Y(v),v,i]);});
+    if(pts.length>1)out+='<polyline fill="none" stroke="'+col+'" stroke-width="2"'+(dash?' stroke-dasharray="6 4"':"")+' points="'+pts.map(function(q){return q[0]+","+q[1];}).join(" ")+'"/>';
+    pts.forEach(function(q){out+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5" fill="'+col+'" stroke="#fff" stroke-width="2"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="14" fill="transparent" data-tip="<b>'+esc(nom)+"</b><br>"+MESES[ms[q[3]]]+": "+gPct(q[2])+'"/>';});
+    var u=pts[pts.length-1];if(u)out+='<text x="'+(u[0]+10)+'" y="'+(u[1]+4)+'" font-size="12" font-weight="700" fill="#16261b">'+esc(nom.length>14?nom.slice(0,13)+"…":nom)+" "+gPct(u[2])+"</text>";return out;};
+  var grid="";[0,0.25,0.5,0.75,1].forEach(function(v){grid+='<line x1="'+L+'" x2="'+(L+w)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e6ece7"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#5c6b60">'+v*100+"%</text>";});
+  ms.forEach(function(m,i){grid+='<text x="'+X(i)+'" y="'+(H-12)+'" font-size="11" text-anchor="middle" fill="#5c6b60">'+MESES[m].slice(0,3)+"</text>";});
+  var prom=ms.map(function(m){return gProm(gente,m);});
+  var svg='<svg width="100%" viewBox="0 0 '+W+" "+H+'" style="display:block">'+grid+serie(prom,"#7d8a80","Promedio",!!per)+(per?serie(ms.map(function(m){return per.m[m]==null?null:per.m[m];}),"#0B3D1C",per.nombre):"")+"</svg>";
+  g.innerHTML='<div class="card"><h3>Cómo va mes a mes · '+S.anio+'</h3><div class="cuerpo"><label class="l">Comparar a una persona contra el promedio</label><select id="gPer"><option value="">Solo el promedio del grupo</option>'+
+    gente.map(function(p){var k=p.puesto+"|"+p.nombre;return'<option value="'+esc(k)+'"'+(k===sel?" selected":"")+">"+esc(p.nombre)+" · "+esc(p.sucursal)+"</option>";}).join("")+"</select>"+
+    (per?'<div class="ley"><span><i style="background:#7d8a80"></i>Promedio del grupo</span><span><i style="background:#0B3D1C"></i>'+esc(per.nombre)+"</span></div>":"")+svg+
+    '<details style="margin-top:8px"><summary class="mini" style="cursor:pointer">Ver como tabla</summary><div class="tabla"><table><tr><th class="izq">Mes</th><th>Promedio</th>'+(per?"<th>"+esc(per.nombre)+"</th>":"")+"</tr>"+
+    ms.map(function(m,i){return'<tr><td class="izq">'+MESES[m]+"</td><td>"+gPct(prom[i])+"</td>"+(per?"<td>"+gPct(per.m[m])+"</td>":"")+"</tr>";}).join("")+"</table></div></details></div></div>";
+  $("gPer").onchange=function(){S.gPer=this.value;dibujar();};
+}
+function gCalor(g,gente,mes){
+  var por={};gente.forEach(function(p){if(p.k[mes])(por[p.puesto]=por[p.puesto]||[]).push(p);});
+  var ps=Object.keys(por).sort();if(!ps.length){g.innerHTML='<div class="vacio">Nadie tiene calificaciones en '+MESES[mes]+".</div>";return;}
+  g.innerHTML='<div class="ley"><span>Bajo</span>'+[0,0.25,0.5,0.75,1].map(function(v){return'<span><i style="height:12px;width:24px;background:'+gColor(v)+'"></i>'+v*100+"%</span>";}).join("")+"<span>Alto · gris = sin calificar</span></div>"+
+   ps.map(function(pu){var kp=[];por[pu].forEach(function(p){Object.keys(p.k[mes]).forEach(function(k){if(kp.indexOf(k)===-1)kp.push(k);});});
+    return'<div class="tabla"><table class="calor"><tr><th class="izq">'+esc(pu)+" · "+MESES[mes]+"</th>"+kp.map(function(k){return"<th>"+esc(k)+"</th>";}).join("")+"<th>Total</th></tr>"+
+     por[pu].map(function(p){return'<tr><td class="izq" style="font-weight:600">'+esc(p.nombre)+'<div class="mini">'+esc(p.sucursal)+"</div></td>"+kp.map(function(k){var v=p.k[mes][k];
+       return'<td style="background:'+gColor(v)+";color:"+gTinta(v)+'" data-tip="<b>'+esc(p.nombre)+"</b><br>"+esc(k)+": "+gPct(v)+'">'+gPct(v)+"</td>";}).join("")+
+       '<td style="background:'+gColor(p.m[mes])+";color:"+gTinta(p.m[mes])+'">'+gPct(p.m[mes])+"</td></tr>";}).join("")+"</table></div>";}).join("");
+}
+function gTarjetas(g,gente,mes){
+  var ms=S.G.meses;
+  g.innerHTML='<p class="mini" style="margin:10px 2px 0">Bien = 90% o más · Atención = 70 a 89% · Bajo = menos de 70%. La línea chica es su historia del año.</p><div class="gcards">'+gente.map(function(p){
+    var v=p.m[mes],e=gEstado(v===undefined?null:v),pts=[];ms.forEach(function(m,i){if(p.m[m]!=null)pts.push([6+i*(108/Math.max(1,ms.length-1)),34-p.m[m]*30,m,p.m[m]]);});
+    var sp='<svg width="120" height="38" viewBox="0 0 120 38">'+(pts.length>1?'<polyline fill="none" stroke="#2A6E4F" stroke-width="2" points="'+pts.map(function(q){return q[0]+","+q[1];}).join(" ")+'"/>':"")+
+      pts.map(function(q){return'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(q[2]===mes?4:2.5)+'" fill="'+(q[2]===mes?"#0B3D1C":"#2A6E4F")+'" data-tip="'+MESES[q[2]]+": "+gPct(q[3])+'"/>';}).join("")+"</svg>";
+    return'<div class="gcard"><div style="font-weight:700">'+esc(p.nombre)+'</div><div class="mini">'+esc(p.puesto)+" · "+esc(p.sucursal)+'</div><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="p">'+gPct(v)+'</div><span class="st '+e[0]+'">'+e[1]+"</span></div>"+sp+"</div>";}).join("")+"</div>";
 }
 
 // ---------- Montos (Contabilidad / Ver Montos) ----------
@@ -379,15 +494,19 @@ function vMontos(){
    d.puestos.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+'</select></div></div><div id="mres"></div>'+
    '<div class="card"><h3>Descargar Excel</h3><div class="cuerpo"><div class="fila2"><div>De<select id="xD"></select></div><div>A<select id="xH"></select></div></div>'+
    '<button class="btn full" id="xBtn">⬇ Descargar Excel</button><div id="xMsg"></div></div></div>';
-  var m=d.mesActual;opcionesMes($("mes"),m>0&&new Date().getDate()<=d.diaCierre&&d.anio===d.anioActual?m-1:m,true);opcionesMes($("xD"),$("mes").value===""?0:Number($("mes").value));opcionesMes($("xH"),$("mes").value===""?11:Number($("mes").value));
-  $("mes").onchange=$("mSuc").onchange=$("mPue").onchange=cargarMontos;cargarMontos();
+  var m=d.mesActual;if(m>0&&new Date().getDate()<=d.diaCierre&&new Date().getFullYear()===d.anio)m=m-1;
+  opcionesMes($("mes"),m,true);opcionesMes($("xD"),m);opcionesMes($("xH"),m);
+  $("mes").onchange=function(){var x=$("mes").value;if(x!=="-"&&x!==""){$("xD").value=x;$("xH").value=x;}cargarMontos();};
+  $("mSuc").onchange=$("mPue").onchange=cargarMontos;cargarMontos();
   $("xBtn").onclick=function(){var b=this;b.disabled=true;msg($("xMsg"),"Armando el Excel…");
     api("descargarMontos",{anio:S.anio,desde:Number($("xD").value),hasta:Number($("xH").value),sucursal:$("mSuc").value,puesto:$("mPue").value})
     .then(function(r){descargar(r,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");msg($("xMsg"),"✔ Listo");b.disabled=false;})
     .catch(function(e){msg($("xMsg"),e.message,"err");b.disabled=false;});};
 }
 function cargarMontos(){
-  var l=$("mres");l.innerHTML='<div class="cargando">Cargando…</div>';
+  var l=$("mres");
+  if($("mes").value==="-"){l.innerHTML='<div class="vacio">Elige arriba el mes que quieres ver (o «Todo el año»).<br>Abajo puedes descargar el Excel del periodo que necesites.</div>';return;}
+  l.innerHTML='<div class="cargando">Cargando…</div>';
   api("montos",{anio:S.anio,mes:$("mes").value,sucursal:$("mSuc").value,puesto:$("mPue").value}).then(function(r){
     var h="";
     if($("mes").value!==""){h+=r.completo?'<div class="aviso verde">✔ Mes completo: todos validados'+(r.enviado?" y enviado a Contabilidad por correo.":".")+"</div>":
@@ -399,8 +518,34 @@ function cargarMontos(){
       return"<tr>"+($("mes").value===""?"<td class=izq>"+f.mes+"</td>":"")+'<td class="izq">'+esc(f.sucursal)+'</td><td class="izq">'+esc(f.nombre)+'</td><td class="izq">'+esc(f.puesto)+'</td><td class="num">'+money(f.monto)+'</td><td class="num">'+(f.descuento?"-"+money(f.descuento):"")+'</td><td class="num"><b>'+money(f.neto)+"</b></td><td>"+
        (f.estado==="Corregido"?'<span class="tag am">Corregido</span><div class="mini">antes '+money(f.anterior)+"</div>":'<span class="tag">'+f.estado+"</span>")+"</td></tr>";}).join("")+
      '<tr class="tot"><td class="izq" colspan="'+($("mes").value===""?4:3)+'">Total ('+r.filas.length+')</td><td class="num">'+money(t.m)+'</td><td class="num">'+(t.d?"-"+money(t.d):"")+'</td><td class="num">'+money(t.n)+"</td><td></td></tr></table></div>";
-    l.innerHTML=h;
+    l.innerHTML=h+tarjetaComprobantes(r);ligarComprobantes(r);
   }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function tarjetaComprobantes(r){
+  var c=r.comprobantes;if(!c||!S.D.permisos.comprobantes)return"";
+  var mes=MESES[Number($("mes").value)]+" "+S.anio;
+  var a={Evaluador:"a cada jefe (un PDF con su equipo)",Colaborador:"a cada colaborador",Ambos:"a cada colaborador y a su jefe"}[c.modo];
+  return'<div class="card"><h3>Comprobantes de '+mes+"<small>"+c.enviados+" de "+c.validados+' enviados</small></h3><div class="cuerpo">'+
+   '<p class="mini">Manda por correo la resolución en PDF de cada persona validada, '+a+". Se manda solo lo que falta; lo ya enviado no se repite.</p>"+
+   (c.ultimo?'<p class="mini">Último envío: '+esc(c.ultimo)+"</p>":"")+
+   (c.validados?'<button class="btn full" id="compBtn"'+(c.enviados>=c.validados?" disabled":"")+'>✉ Enviar comprobantes de '+mes+"</button>"+
+    (c.enviados?'<button class="btn full sec" id="compRe">Volver a mandar todos</button>':""):'<div class="aviso">Todavía no hay personas validadas en este mes.</div>')+
+   '<div id="compMsg"></div></div></div>';
+}
+function ligarComprobantes(r){
+  var mes=Number($("mes").value);
+  function go(re){
+    if(!confirm(re?"¿Volver a mandar TODOS los comprobantes de "+MESES[mes]+"?":"¿Mandar los comprobantes de "+MESES[mes]+"?"))return;
+    ["compBtn","compRe"].forEach(function(i){if($(i))$(i).disabled=true;});msg($("compMsg"),"Mandando… arma un PDF por correo, puede tardar unos minutos.");
+    api("enviarComprobantes",{anio:S.anio,mes:mes,reenviar:!!re}).then(function(x){
+      var t=x.mensaje||("✔ Listo: "+x.enviados+" persona(s), "+x.correos+" correo(s).");
+      if(x.cortado)t+=" Se pausó por tiempo: presiona otra vez para mandar los "+x.faltan+" que faltan.";
+      if(x.sinCorreo&&x.sinCorreo.length)t+="<br>Sin correo: "+x.sinCorreo.map(esc).join(", ");
+      msg($("compMsg"),t);setTimeout(cargarMontos,2500);
+    }).catch(function(e){msg($("compMsg"),e.message,"err");["compBtn","compRe"].forEach(function(i){if($(i))$(i).disabled=false;});});
+  }
+  if($("compBtn"))$("compBtn").onclick=function(){go(false);};
+  if($("compRe"))$("compRe").onclick=function(){go(true);};
 }
 
 // ---------- Descuentos ----------
