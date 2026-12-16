@@ -1,0 +1,16 @@
+{
+  "name": "KPIs Mill Portones",
+  "short_name": "KPIs Mill",
+  "description": "Calificación de KPIs y bonos de Mill Portones",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B3D1C",
+  "theme_color": "#0B3D1C",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
