@@ -314,12 +314,14 @@ function armarApp(){
 }
 
 // ---------- Calificar ----------
+// Abre la semana pendiente más antigua (se acostumbra calificar a fin de mes); si no hay, la más reciente
+function semDefault(l){var i=-1;l.forEach(function(s,j){if(s.faltan>0)i=j;});return i>=0?i:0;}
 function vCalificar(){
   var d=S.D,v=$("vista");
-  if(!d.semanas.length){v.innerHTML='<div class="vacio">Hoy no hay semanas abiertas para calificar.<br>Cada semana se califica desde que empieza hasta '+d.diasGracia+' días después de terminar.</div>';return;}
+  if(!d.semanas.length){v.innerHTML='<div class="vacio">Hoy no hay semanas abiertas para calificar.<br>Cada semana se puede calificar desde que empieza hasta el día '+(d.diaLimite||5)+' del mes siguiente.</div>';return;}
   var uni=function(l){return l.filter(function(x,i){return x&&l.indexOf(x)===i;}).sort();};
   var pu=d.permisos.admin?d.puestos:uni(d.equipo.map(function(e){return e.puesto;})),su=d.permisos.admin?d.sucursales:uni(d.equipo.map(function(e){return e.sucursal;}));
-  v.innerHTML='<label class="l">Semana</label><select id="sem">'+d.semanas.map(function(s,i){return'<option value="'+i+'">'+s.etiqueta+"</option>";}).join("")+"</select>"+
+  v.innerHTML='<label class="l">Semana</label><select id="sem">'+d.semanas.map(function(s,i){return'<option value="'+i+'"'+(i===semDefault(d.semanas)?" selected":"")+">"+s.etiqueta+(s.faltan>0?" · faltan "+s.faltan:s.faltan===0?" · ✔ completa":"")+"</option>";}).join("")+"</select>"+
    ((pu.length>1||su.length>1)?'<div class="fila2">'+(pu.length>1?'<div><label class="l">Puestos</label>'+multi("cPue",pu,"Todos los puestos")+"</div>":"")+
      (su.length>1?'<div><label class="l">Sucursales</label>'+multi("cSuc",su,"Todas las sucursales")+"</div>":"")+"</div>":"")+
    '<p class="mini">Marca a todos y al final toca <b>Guardar semana</b>. Lo que marques se queda guardado en este aparato hasta que lo guardes.</p>'+
@@ -965,7 +967,7 @@ function aConfig(){
     l.innerHTML='<div class="card"><div class="cuerpo"><label class="chk"><input type="checkbox" id="kReg"'+(c.registroAbierto?" checked":"")+"> <b>Registro abierto</b> (cualquiera puede registrarse; tú apruebas)</label>"+
      '<label class="l">Límite de usuarios de Consulta <span class="mini">(vacío = sin límite)</span></label><input type="number" id="kLim" value="'+esc(c.limiteConsulta)+'">'+
      '<label class="l">Correo de Contabilidad <span class="mini">(a donde llega el Excel cuando el mes se completa)</span></label><input type="email" id="kCon" value="'+esc(c.correoConta)+'">'+
-     '<p class="mini">Días de gracia para calificar: '+c.diasGracia+" · Cierre automático: día "+c.diaCierre+" (se cambian en el archivo central)</p>"+
+     '<p class="mini">Se califica hasta el día '+(c.diaLimite||5)+" del mes siguiente · Cierre automático: día "+c.diaCierre+" (se cambian en el archivo central)</p>"+
      '<button class="btn full" id="kGua">Guardar</button><div id="kMsg"></div></div></div>'+
      '<div class="card"><h3>Altas y bajas</h3><div class="cuerpo"><p class="mini">Se actualizan solas cada mañana desde la Relación de Empleados. Si acabas de dar de alta a alguien y lo necesitas ya, actualiza ahora.</p><button class="btn full sec" id="kAct">Actualizar ahora</button><div id="kMsg2"></div></div></div>';
     $("kGua").onclick=function(){msg($("kMsg"),"Guardando…");api("adminConfig",{registroAbierto:$("kReg").checked,limiteConsulta:$("kLim").value,correoConta:$("kCon").value}).then(function(){msg($("kMsg"),"✔ Guardado");}).catch(function(e){msg($("kMsg"),e.message,"err");});};
