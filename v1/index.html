@@ -20,7 +20,7 @@ body{font-family:Montserrat,Arial,sans-serif;margin:0;background:#F3F6F3;color:#
 .tabs .badge{background:#c62828;color:#fff;border-radius:9px;padding:1px 6px;font-size:11px;margin-left:4px}
 .wrap{padding:12px;max-width:760px;margin:0 auto}
 .ancho{max-width:1100px}
-select,textarea,input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=file]{width:100%;font:500 15px Montserrat,Arial,sans-serif;padding:10px;border:1px solid #c9d6cc;border-radius:8px;background:#fff;color:#16261b}
+select,textarea,input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=file]{width:100%;font:500 15px Montserrat,Arial,sans-serif;padding:10px;border:1px solid #c9d6cc;border-radius:8px;background:#fff;color:#16261b}
 label.l{display:block;font-size:12.5px;font-weight:700;color:#2A6E4F;margin:12px 0 4px}
 .card{background:#fff;border-radius:12px;margin:14px 0;box-shadow:0 1px 4px rgba(11,61,28,.18);overflow:hidden}
 .card h3{margin:0;padding:12px 14px;background:#2A6E4F;color:#fff;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -101,7 +101,7 @@ h3.mesT{margin:18px 2px 0;color:#0B3D1C;font-size:17px;border-bottom:2px solid #
 <div id="acceso" class="wrap" style="display:none"></div>
 <div id="app" style="display:none">
  <div class="top">
-  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="salir">Salir</button></div></div>
+  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="miClave" title="Cambiar mi contraseña">🔑</button><button class="salir" id="salir">Salir</button></div></div>
   <div class="quien" id="quien"></div>
   <div class="tabs" id="tabs"></div>
  </div>
@@ -154,28 +154,87 @@ function opcionesMes(sel,actual,todos){
 function msg(el,txt,tipo){el.innerHTML=txt?'<div class="'+(tipo||"ok")+'">'+txt+"</div>":"";}
 
 // ===================== ACCESO =====================
+// Liga personal (?codigo=) → primera vez: código por correo + crear contraseña.
+// Después: correo + contraseña; en un celular nuevo (y siempre RH) pide un código por correo.
 function leerCodigo(){
   var p=new URLSearchParams(location.search),c=p.get("codigo")||"";
   if(!c){var k=Array.from(p.keys()).filter(function(x){return /^[0-9a-f]{8}$/i.test(x);})[0];if(k)c=k;}
   if(c){guardaLocal("kpiCodigo",c.trim());history.replaceState(null,"",location.pathname+(p.get("api")?"?api="+encodeURIComponent(p.get("api")):""));}
   return (c||leeLocal("kpiCodigo")).trim();
 }
-function pantallaAcceso(error){
-  $("app").style.display="none";$("acceso").style.display="";
-  $("acceso").innerHTML='<div class="top" style="margin:-12px -12px 0;padding-bottom:14px"><div class="marca"><b>MILL</b><span>KPIs</span></div></div>'+
-  (error?'<div class="aviso rojo">'+esc(error)+"</div>":"")+
-  '<div class="card"><h3>Entrar con tu código</h3><div class="cuerpo"><p class="mini">Tu código viene en la liga que te llegó por correo.</p>'+
-  '<input type="text" id="cod" placeholder="Ej. a1b2c3d4" autocomplete="off"><button class="btn full" id="entrarBtn">Entrar</button></div></div>'+
-  '<div class="card"><h3>¿No tienes tu liga?</h3><div class="cuerpo"><p class="mini">Escribe tu correo. Si estás registrado, te la mandamos en este momento.</p>'+
-  '<input type="email" id="correo" placeholder="tu correo"><button class="btn full sec" id="mandar">Mandarme mi liga</button><div id="msgL"></div></div></div>'+
-  '<div id="regCaja"></div>';
-  $("entrarBtn").onclick=function(){var c=$("cod").value.trim();if(!c)return;S.codigo=c;guardaLocal("kpiCodigo",c);entrar();};
-  $("mandar").onclick=function(){var v=$("correo").value.trim();if(!v)return msg($("msgL"),"Escribe tu correo.","err");
-    msg($("msgL"),"Enviando…");api("reenviarLiga",{correo:v},true).then(function(){msg($("msgL"),"Si tu correo está registrado, ya te llegó tu liga. Revisa también correo no deseado.");})
-    .catch(function(e){msg($("msgL"),e.message,"err");});};
-  api("opcionesRegistro",{},true).then(function(o){if(!o.abierto)return;
+function cabezaAcceso(t){return'<div class="top" style="margin:-12px -12px 0;padding-bottom:14px"><div class="marca"><b>MILL</b><span>'+(t||"KPIs")+"</span></div></div>";}
+function mostrarAcceso(h){$("app").style.display="none";$("acceso").style.display="";$("acceso").innerHTML=h;}
+function guardarAcceso(r){S.codigo=r.codigo;S.sesion=r.sesion;guardaLocal("kpiCodigo",r.codigo);guardaLocal("kpiSesion",r.sesion);if(r.dispositivo)guardaLocal("kpiDisp",r.dispositivo);entrar();}
+function ojo(id){return'<label class="chk" style="border:0;font-size:12.5px"><input type="checkbox" onclick="document.getElementById(\''+id+'\').type=this.checked?\'text\':\'password\'"> Ver contraseña</label>';}
+function pantallaAcceso(error,correo){
+  mostrarAcceso(cabezaAcceso()+(error?'<div class="aviso rojo">'+esc(error)+"</div>":"")+
+  '<div class="card"><h3>Entrar</h3><div class="cuerpo">'+
+  '<label class="l">Tu correo</label><input type="email" id="lCorreo" autocomplete="username" value="'+esc(correo||leeLocal("kpiCorreo"))+'">'+
+  '<label class="l">Tu contraseña</label><input type="password" id="lClave" autocomplete="current-password">'+ojo("lClave")+
+  '<button class="btn full" id="lBtn">Entrar</button><div id="lMsg"></div></div></div>'+
+  '<div class="card"><h3>¿Es tu primera vez u olvidaste tu contraseña?</h3><div class="cuerpo"><p class="mini">Te mandamos un código de 6 números a tu correo y con él creas tu contraseña nueva.</p>'+
+  '<button class="btn full sec" id="oBtn">Crear o cambiar mi contraseña</button></div></div><div id="regCaja"></div>');
+  $("lClave").onkeydown=function(e){if(e.key==="Enter")$("lBtn").click();};
+  $("lBtn").onclick=function(){var c=$("lCorreo").value.trim(),k=$("lClave").value;if(!c||!k)return msg($("lMsg"),"Escribe tu correo y tu contraseña.","err");
+    var b=this;b.disabled=true;msg($("lMsg"),"Revisando…");guardaLocal("kpiCorreo",c);
+    api("login",{correo:c,clave:k,dispositivo:leeLocal("kpiDisp")},true).then(function(r){b.disabled=false;
+      if(r.otp)return pantallaCodigo(r,function(otp){return api("login",{correo:c,clave:k,dispositivo:leeLocal("kpiDisp"),otp:otp},true);});
+      guardarAcceso(r);}).catch(function(e){b.disabled=false;msg($("lMsg"),e.message,"err");});};
+  $("oBtn").onclick=function(){pantallaOlvide($("lCorreo").value.trim());};
+  api("opcionesRegistro",{},true).then(function(o){if(!o.abierto||!$("regCaja"))return;
     $("regCaja").innerHTML='<div class="card"><h3>¿Eres nuevo?</h3><div class="cuerpo"><p class="mini">Regístrate y RH aprobará tu acceso.</p><button class="btn full sec" id="regBtn">Registrarme</button></div></div>';
     $("regBtn").onclick=function(){formRegistro(o);};}).catch(function(){});
+}
+// Código de verificación (2 pasos) al entrar
+function pantallaCodigo(d,verificar){
+  mostrarAcceso(cabezaAcceso("Verificación")+'<div class="card"><h3>Confirma que eres tú</h3><div class="cuerpo"><p>Te mandamos un código de 6 números a <b>'+esc(d.correo)+"</b>"+(d.mandada===false?" (el que te llegó hace un momento sigue sirviendo)":"")+". Vence en 10 minutos. Revisa también «no deseado».</p>"+
+  '<input type="text" inputmode="numeric" maxlength="6" class="otp" id="otp" autocomplete="one-time-code"><button class="btn full" id="otpBtn">Entrar</button>'+
+  '<button class="btn full sec" id="otpVolver">Volver</button><div id="otpMsg"></div></div></div>');
+  $("otpBtn").onclick=function(){var v=$("otp").value.trim();if(!/^\d{6}$/.test(v))return msg($("otpMsg"),"Son 6 números.","err");
+    msg($("otpMsg"),"Revisando…");verificar(v).then(function(r){guardarAcceso(r);}).catch(function(e){msg($("otpMsg"),e.message,"err");});};
+  $("otpVolver").onclick=function(){pantallaAcceso("");};
+}
+// Olvidé / primera vez desde la pantalla de entrada
+function pantallaOlvide(correo){
+  mostrarAcceso(cabezaAcceso()+'<div class="card"><h3>Crear o cambiar mi contraseña</h3><div class="cuerpo" id="oCaja">'+
+  '<label class="l">Tu correo (el que registró RH)</label><input type="email" id="oCorreo" value="'+esc(correo||leeLocal("kpiCorreo"))+'">'+
+  '<button class="btn full" id="oMandar">Mandarme el código</button><button class="btn full sec" id="oVolver">Volver</button><div id="oMsg"></div></div></div>');
+  $("oVolver").onclick=function(){pantallaAcceso("");};
+  $("oMandar").onclick=function(){var c=$("oCorreo").value.trim();if(!c)return msg($("oMsg"),"Escribe tu correo.","err");
+    var b=this;b.disabled=true;msg($("oMsg"),"Enviando…");guardaLocal("kpiCorreo",c);
+    api("olvide",{correo:c},true).then(function(){formClaveNueva("Si tu correo está registrado, ya te llegó un código de 6 números (revisa también «no deseado»).",
+      function(otp,clave){return api("restablecer",{correo:c,otp:otp,clave:clave},true);},function(){$("oMandar").disabled=false;pantallaOlvide(c);});})
+    .catch(function(e){b.disabled=false;msg($("oMsg"),e.message,"err");});};
+}
+// Primera vez con la liga personal
+function pantallaPrimeraVez(d){
+  mostrarAcceso(cabezaAcceso("Bienvenida")+'<div class="card"><h3>Crea tu contraseña</h3><div class="cuerpo" id="oCaja"></div></div>');
+  formClaveNueva("Es tu primera vez. Te mandamos un código de 6 números a <b>"+esc(d.correo)+"</b>. Escríbelo y crea tu contraseña; con ella y tu correo entrarás de aquí en adelante.",
+    function(otp,clave){return api("crearClave",{otp:otp,clave:clave});},function(){entrar();});
+}
+function formClaveNueva(texto,enviar,otroCodigo){
+  var c=$("oCaja")||$("acceso");
+  c.innerHTML='<p>'+texto+'</p><label class="l">Código de 6 números</label><input type="text" inputmode="numeric" maxlength="6" class="otp" id="nOtp" autocomplete="one-time-code">'+
+  '<label class="l">Tu contraseña nueva (mínimo 6 caracteres)</label><input type="password" id="nClave" autocomplete="new-password">'+
+  '<label class="l">Escríbela otra vez</label><input type="password" id="nClave2" autocomplete="new-password">'+ojo("nClave")+
+  '<button class="btn full" id="nBtn">Guardar y entrar</button><button class="btn full sec" id="nOtro">Mandarme otro código</button><button class="btn full sec" id="nVolver">Volver</button><div id="nMsg"></div>';
+  $("nVolver").onclick=function(){pantallaAcceso("");};
+  $("nOtro").onclick=otroCodigo;
+  $("nBtn").onclick=function(){var o=$("nOtp").value.trim(),k=$("nClave").value,k2=$("nClave2").value;
+    if(!/^\d{6}$/.test(o))return msg($("nMsg"),"El código son 6 números.","err");
+    if(k.length<6)return msg($("nMsg"),"La contraseña debe tener al menos 6 caracteres.","err");
+    if(k!==k2)return msg($("nMsg"),"Las dos contraseñas no coinciden.","err");
+    var b=this;b.disabled=true;msg($("nMsg"),"Guardando…");
+    enviar(o,k).then(function(r){guardarAcceso(r);}).catch(function(e){b.disabled=false;msg($("nMsg"),e.message,"err");});};
+}
+// Cambiar contraseña ya adentro
+function miClave(){
+  modal('<h3>Cambiar mi contraseña<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+  '<label class="l">Contraseña actual</label><input type="password" id="cAct"><label class="l">Contraseña nueva (mínimo 6)</label><input type="password" id="cNue">'+
+  '<label class="l">Escríbela otra vez</label><input type="password" id="cNue2">'+ojo("cNue")+'<button class="btn full" id="cBtn">Guardar</button><div id="cMsg"></div>'+
+  '<p class="mini">Al cambiarla se cierra tu sesión en los demás celulares.</p></div>');
+  $("cBtn").onclick=function(){var n=$("cNue").value;if(n.length<6)return msg($("cMsg"),"Mínimo 6 caracteres.","err");if(n!==$("cNue2").value)return msg($("cMsg"),"No coinciden.","err");
+    msg($("cMsg"),"Guardando…");api("cambiarClave",{actual:$("cAct").value,nueva:n}).then(function(){msg($("cMsg"),"✔ Listo, tu contraseña cambió.");setTimeout(cerrarModal,1500);}).catch(function(e){msg($("cMsg"),e.message,"err");});};
 }
 function formRegistro(o){
   var s=o.sucursales.map(function(x){return"<option>"+esc(x)+"</option>";}).join("");
@@ -188,31 +247,25 @@ function formRegistro(o){
   '<button class="btn full" id="rEnviar">Enviar registro</button><div id="rMsg"></div></div></div>';
   $("rEnviar").onclick=function(){var b=this;b.disabled=true;msg($("rMsg"),"Enviando…");
     api("registrarme",{nombre:$("rNombre").value,correo:$("rCorreo").value,cel:$("rCel").value,tipo:$("rTipo").value,sucursal:$("rSuc").value,puesto:$("rPuesto").value,comentario:$("rCom").value},true)
-    .then(function(){$("regCaja").innerHTML='<div class="aviso verde">Listo. RH revisará tu registro; cuando lo apruebe te llegará tu liga por correo.</div>';})
+    .then(function(){$("regCaja").innerHTML='<div class="aviso verde">Listo. RH revisará tu registro; cuando lo apruebe te llegará un correo para crear tu contraseña.</div>';})
     .catch(function(e){b.disabled=false;msg($("rMsg"),e.message,"err");});};
 }
-function pantallaOtp(d){
-  $("app").style.display="none";$("acceso").style.display="";
-  $("acceso").innerHTML='<div class="top" style="margin:-12px -12px 0;padding-bottom:14px"><div class="marca"><b>MILL</b><span>KPIs · RH</span></div></div>'+
-  '<div class="card"><h3>Confirma que eres tú</h3><div class="cuerpo"><p>Te mandamos una clave de 6 números a <b>'+esc(d.correo)+'</b>'+(d.mandada?"":" (la que te llegó hace un momento sigue sirviendo)")+'. Vence en 10 minutos.</p>'+
-  '<input type="text" inputmode="numeric" maxlength="6" class="otp" id="otp"><button class="btn full" id="otpBtn">Entrar</button>'+
-  '<button class="btn full sec" id="otpOtra">Mandarme otra clave</button><div id="otpMsg"></div></div></div>';
-  $("otpBtn").onclick=function(){var v=$("otp").value.trim();if(v.length!==6)return msg($("otpMsg"),"Son 6 números.","err");
-    msg($("otpMsg"),"Revisando…");api("entrar",{otp:v}).then(function(r){S.sesion=r.sesion;guardaLocal("kpiSesion",r.sesion);entrar();})
-    .catch(function(e){msg($("otpMsg"),e.message,"err");});};
-  $("otpOtra").onclick=function(){msg($("otpMsg"),"Enviando…");api("entrar",{}).then(function(r){msg($("otpMsg"),r.mandada?"Listo, revisa tu correo.":"Espera un minuto para pedir otra.");}).catch(function(e){msg($("otpMsg"),e.message,"err");});};
+function pantallaOtp(d){   // compatibilidad con el script anterior (RH con código)
+  pantallaCodigo(d,function(otp){return api("entrar",{otp:otp}).then(function(r){return{codigo:S.codigo,sesion:r.sesion};});});
 }
 function entrar(){
   if(!S.codigo)return pantallaAcceso("");
   $("acceso").style.display="";$("acceso").innerHTML='<div class="cargando">Cargando…</div>';
   api("entrar",{anio:S.anio}).then(function(d){
+    if(d.primeraVez)return pantallaPrimeraVez(d);
+    if(d.pedirClave){guardaLocal("kpiCorreo",d.correo);return pantallaAcceso("",d.correo);}
     if(d.otp)return pantallaOtp(d);
     S.D=d;S.anio=d.anio;armarApp();
   }).catch(function(e){
     var m=e.message;
-    if(m==="CODIGO_INVALIDO"){guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Ese código no es válido. Revisa tu liga o pide que te la reenviemos.");}
-    if(m==="PENDIENTE")return pantallaAcceso("Tu registro está en revisión. Cuando RH lo apruebe te llegará tu liga por correo.");
-    if(m==="INACTIVO"){guardaLocal("kpiCodigo","");return pantallaAcceso("Tu acceso está desactivado. Habla con RH.");}
+    if(m==="CODIGO_INVALIDO"){guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Tu liga ya no es válida. Entra con tu correo y contraseña.");}
+    if(m==="PENDIENTE")return pantallaAcceso("Tu registro está en revisión. Cuando RH lo apruebe te llegará un correo.");
+    if(m==="INACTIVO"){guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";return pantallaAcceso("Tu acceso está desactivado. Habla con RH.");}
     if(m==="SESION")return;
     pantallaAcceso(m);
   });
@@ -234,7 +287,8 @@ function armarApp(){
   $("anio").innerHTML=d.anios.map(function(a){return'<option'+(a===d.anio?" selected":"")+">"+a+"</option>";}).join("");
   $("anio").style.display=d.anios.length>1?"":"none";
   $("anio").onchange=function(){S.anio=Number(this.value);entrar();};
-  $("salir").onclick=function(){if(!confirm("¿Salir? En este celular se borrará tu acceso guardado."))return;guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";S.sesion="";pantallaAcceso("");};
+  $("salir").onclick=function(){if(!confirm("¿Cerrar sesión? Para volver a entrar usarás tu correo y contraseña."))return;guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";S.sesion="";pantallaAcceso("");};
+  $("miClave").onclick=miClave;
   var vis=TABS.filter(function(t){return t.si(d.permisos,d);});
   if(!vis.some(function(t){return t.id===S.tab;}))S.tab=vis[0]&&vis[0].id;
   $("tabs").innerHTML=vis.map(function(t){return'<button data-t="'+t.id+'"'+(t.id===S.tab?' class="on"':"")+">"+t.t+"</button>";}).join("");
@@ -247,15 +301,18 @@ function armarApp(){
 function vCalificar(){
   var d=S.D,v=$("vista");
   if(!d.semanas.length){v.innerHTML='<div class="vacio">Hoy no hay semanas abiertas para calificar.<br>Cada semana se califica desde que empieza hasta '+d.diasGracia+' días después de terminar.</div>';return;}
-  v.innerHTML='<select id="sem">'+d.semanas.map(function(s,i){return'<option value="'+i+'">'+s.etiqueta+"</option>";}).join("")+"</select>"+
-   (d.permisos.admin?'<select id="sucF" style="margin-top:8px"><option value="">Todas las sucursales</option>'+d.sucursales.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+"</select>":"")+
+  var uni=function(l){return l.filter(function(x,i){return x&&l.indexOf(x)===i;}).sort();};
+  var pu=d.permisos.admin?d.puestos:uni(d.equipo.map(function(e){return e.puesto;})),su=d.permisos.admin?d.sucursales:uni(d.equipo.map(function(e){return e.sucursal;}));
+  v.innerHTML='<label class="l">Semana</label><select id="sem">'+d.semanas.map(function(s,i){return'<option value="'+i+'">'+s.etiqueta+"</option>";}).join("")+"</select>"+
+   ((pu.length>1||su.length>1)?'<div class="fila2">'+(pu.length>1?'<div><label class="l">Puestos</label>'+multi("cPue",pu,"Todos los puestos")+"</div>":"")+
+     (su.length>1?'<div><label class="l">Sucursales</label>'+multi("cSuc",su,"Todas las sucursales")+"</div>":"")+"</div>":"")+
    '<div id="lista"><div class="cargando">Cargando…</div></div>';
-  $("sem").onchange=cargarSemana;if($("sucF"))$("sucF").onchange=cargarSemana;cargarSemana();
+  $("sem").onchange=cargarSemana;ligarMulti("cPue",cargarSemana,"Todos los puestos");ligarMulti("cSuc",cargarSemana,"Todas las sucursales");cargarSemana();
 }
 function cargarSemana(){
   var s=S.D.semanas[Number($("sem").value)],l=$("lista");l.innerHTML='<div class="cargando">Cargando…</div>';
-  api("cargarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,sucursal:$("sucF")?$("sucF").value:""}).then(function(r){
-    if(!r.personas.length){l.innerHTML='<div class="vacio">No tienes personas asignadas en esta semana.</div>';return;}
+  api("cargarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,puestos:valMulti("cPue"),sucursales:valMulti("cSuc")}).then(function(r){
+    if(!r.personas.length){l.innerHTML='<div class="vacio">No hay personas para calificar con esos filtros en esta semana.</div>';return;}
     l.innerHTML="";r.personas.forEach(function(p,i){l.appendChild(tarjetaPersona(p,s,r.esRH,i));});
   }).catch(function(e){l.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
 }
