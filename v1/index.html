@@ -172,7 +172,7 @@ a.evid{display:inline-block;font-size:11.5px;font-weight:700;color:#2A6E4F;backg
  <div class="wrap" id="avisosApp"></div>
  <div class="wrap" id="vista"></div>
 </div>
-<div class="pie">Mill Portones · Gestión del Talento Humano<br><span id="ver"></span></div>
+<div class="pie">© <span id="anioPie">2026</span> Mill Portones · Gestión del Talento Humano<br><span id="ver"></span></div><script>document.getElementById("anioPie").textContent=new Date().getFullYear();</script>
 <div id="modal"></div>
 <div id="capa"></div>
 <div class="gtip" id="gtip"></div>
@@ -316,11 +316,12 @@ function formRegistro(o){
   '<label class="l">Nombre completo (apellidos y nombres, como en tu contrato)</label><input type="text" id="rNombre">'+
   '<label class="l">Correo</label><input type="email" id="rCorreo"><label class="l">Celular</label><input type="tel" id="rCel">'+
   '<label class="l">¿Para qué entras?</label><select id="rTipo"><option value="Evaluador">Califico a personal (evaluador)</option><option value="Consulta">Solo consultar (directivos)</option></select>'+
-  '<label class="l">Sucursal</label><select id="rSuc"><option value="">Elige…</option>'+s+'</select>'+
+  '<label class="l">Sucursal(es) <span class="mini">(marca todas las que te tocan)</span></label>'+multi("rSuc",o.sucursales,"Elige…")+
   '<label class="l">Puesto</label><input type="text" id="rPuesto"><label class="l">Comentario (opcional)</label><textarea id="rCom" rows="2"></textarea>'+
   '<button class="btn full" id="rEnviar">Enviar registro</button><div id="rMsg"></div></div></div>';
+  ligarMulti("rSuc",function(){},"Elige…");
   $("rEnviar").onclick=function(){var b=this;b.disabled=true;msg($("rMsg"),"Enviando…");
-    api("registrarme",{nombre:$("rNombre").value,correo:$("rCorreo").value,cel:$("rCel").value,tipo:$("rTipo").value,sucursal:$("rSuc").value,puesto:$("rPuesto").value,comentario:$("rCom").value},true)
+    api("registrarme",{nombre:$("rNombre").value,correo:$("rCorreo").value,cel:$("rCel").value,tipo:$("rTipo").value,sucursal:valMulti("rSuc").join(", "),puesto:$("rPuesto").value,comentario:$("rCom").value},true)
     .then(function(){$("regCaja").innerHTML='<div class="aviso verde">Listo. RH revisará tu registro; cuando lo apruebe te llegará un correo para crear tu contraseña.</div>';})
     .catch(function(e){b.disabled=false;msg($("rMsg"),e.message,"err");});};
 }
@@ -608,10 +609,13 @@ function ligarPeriodo(de,a,onch){
   $(de).onchange=function(){if($(de).value!=="-"&&(!tocado||Number($(a).value)<Number($(de).value)))$(a).value=$(de).value;onch();};
   $(a).onchange=function(){tocado=true;if($(de).value==="-")$(de).value=$(a).value;else if(Number($(a).value)<Number($(de).value))$(de).value=$(a).value;onch();};
 }
-function multi(id,opciones,todos){
-  return'<div class="ms" id="'+id+'"><button type="button" class="msb">'+(todos||"Todos")+'</button><div class="msp">'+
-    '<label class="chk"><b><input type="checkbox" class="msTodos" checked> '+(todos||"Todos")+"</b></label>"+
-    opciones.map(function(o){return'<label class="chk"><input type="checkbox" class="msOp" value="'+esc(o)+'"> '+esc(o)+"</label>";}).join("")+
+function multi(id,opciones,todos,sel){
+  sel=(sel||[]).filter(function(x){return x;});
+  var ops=opciones.slice();sel.forEach(function(x){if(ops.indexOf(x)<0)ops.push(x);});   // lo ya guardado siempre sale
+  var rot=!sel.length?(todos||"Todos"):sel.length<=2?sel.join(", "):sel.length+" elegidos";
+  return'<div class="ms" id="'+id+'"><button type="button" class="msb">'+esc(rot)+'</button><div class="msp">'+
+    '<label class="chk"><b><input type="checkbox" class="msTodos"'+(sel.length?"":" checked")+"> "+(todos||"Todos")+"</b></label>"+
+    ops.map(function(o){return'<label class="chk"><input type="checkbox" class="msOp" value="'+esc(o)+'"'+(sel.indexOf(o)>=0?" checked":"")+"> "+esc(o)+"</label>";}).join("")+
     '<button class="btn chico full" type="button">Listo</button></div></div>';
 }
 function valMulti(id){var el=$(id);if(!el)return[];return Array.prototype.filter.call(el.querySelectorAll(".msOp"),function(c){return c.checked;}).map(function(c){return c.value;});}
@@ -1119,12 +1123,13 @@ function aUsuarios(){
 function editarUsuario(u){
   var n=!u;u=u||{tipo:"Evaluador",estado:"Activo",puestos:"",sucursales:""};var r=S.adm;
   var op=function(lista,val){return lista.map(function(x){return"<option"+(x===val?" selected":"")+">"+x+"</option>";}).join("");};
+  var lista=function(t){return String(t||"").split(",").map(function(x){return x.trim();}).filter(function(x){return x;});};
   modal("<h3>"+(n?"Nuevo usuario":"Editar usuario")+'</h3><div class="cuerpo">'+
    '<label class="l">Nombre (si es evaluador, tal cual en la Relación de Empleados)</label><input type="text" id="eNom" value="'+esc(u.nombre||"")+'">'+
    '<div class="fila2"><div><label class="l">Correo</label><input type="email" id="eCor" value="'+esc(u.correo||"")+'"></div><div><label class="l">Celular</label><input type="tel" id="eCel" value="'+esc(u.cel||"")+'"></div></div>'+
    '<div class="fila2"><div><label class="l">Tipo</label><select id="eTip">'+op(["Evaluador","Consulta","Contabilidad","RH"],u.tipo)+'</select></div><div><label class="l">Estado</label><select id="eEst">'+op(["Activo","Pendiente","Inactivo"],u.estado)+"</select></div></div>"+
-   '<label class="l">Sucursales que ve <span class="mini">(separadas por coma; vacío = todas las que le tocan)</span></label><input type="text" id="eSuc" value="'+esc(u.sucursales||"")+'" list="lsuc"><datalist id="lsuc">'+r.sucursales.map(function(s){return"<option>"+esc(s)+"</option>";}).join("")+"</datalist>"+
-   '<label class="l">Puestos que ve <span class="mini">(vacío = todos)</span></label><input type="text" id="ePue" value="'+esc(u.puestos||"")+'" placeholder="'+esc(r.puestos.join(", "))+'">'+
+   '<div class="fila2"><div><label class="l">Sucursales que ve</label>'+multi("uSuc",r.sucursales,"Todas las que le tocan",lista(u.sucursales))+"</div>"+
+   '<div><label class="l">Puestos que ve</label>'+multi("uPue",r.puestos,"Todos los puestos",lista(u.puestos))+"</div></div>"+
    '<label class="l">Permisos extra (solo lectura)</label>'+
    '<label class="chk"><input type="checkbox" id="eM"'+(u.verMontos?" checked":"")+"> Ver Montos</label>"+
    '<label class="chk"><input type="checkbox" id="eT"'+(u.verTodas?" checked":"")+"> Ver todas las sucursales</label>"+
@@ -1134,10 +1139,11 @@ function editarUsuario(u){
    (n?"":'<p class="mini">Liga personal:<br><input type="text" readonly value="'+esc(u.liga)+'" onclick="this.select()"></p><div class="fila2"><button class="btn chico sec" id="eLiga">Reenviar liga por correo</button><button class="btn chico sec" id="eCod">Cambiar código</button></div>')+
    '<button class="btn full" id="eGua">Guardar</button><button class="btn full sec" onclick="cerrarModal()">Cancelar</button><div id="eMsg"></div></div>');
   $("eGua").onclick=function(){var b=this;b.disabled=true;msg($("eMsg"),"Guardando…");
-    api("adminGuardarUsuario",{fila:u.fila,nombre:$("eNom").value,correo:$("eCor").value,cel:$("eCel").value,tipo:$("eTip").value,estado:$("eEst").value,sucursales:$("eSuc").value,puestos:$("ePue").value,
+    api("adminGuardarUsuario",{fila:u.fila,nombre:$("eNom").value,correo:$("eCor").value,cel:$("eCel").value,tipo:$("eTip").value,estado:$("eEst").value,sucursales:valMulti("uSuc").join(", "),puestos:valMulti("uPue").join(", "),
       verMontos:$("eM").checked,verTodas:$("eT").checked,descuentos:$("eD").checked,resumen:$("eR").checked,notas:$("eNot").value})
     .then(function(x){msg($("eMsg"),"✔ Guardado"+(x.bienvenida?" y se le mandó su bienvenida.":"."));setTimeout(function(){cerrarModal();aUsuarios();},1200);})
     .catch(function(e){b.disabled=false;msg($("eMsg"),e.message,"err");});};
+  ligarMulti("uSuc",function(){},"Todas las que le tocan");ligarMulti("uPue",function(){},"Todos los puestos");
   if($("eLiga"))$("eLiga").onclick=function(){api("adminAccionUsuario",{fila:u.fila,accion:"reenviarLiga"}).then(function(){msg($("eMsg"),"✔ Liga enviada.");}).catch(function(e){msg($("eMsg"),e.message,"err");});};
   if($("eCod"))$("eCod").onclick=function(){if(!confirm("La liga anterior dejará de servir. ¿Cambiar código?"))return;
     api("adminAccionUsuario",{fila:u.fila,accion:"nuevoCodigo"}).then(function(){msg($("eMsg"),"✔ Código cambiado. Reenvíale su liga.");}).catch(function(e){msg($("eMsg"),e.message,"err");});};
