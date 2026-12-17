@@ -330,14 +330,21 @@ function pantallaOtp(d){   // compatibilidad con el script anterior (RH con cód
 }
 function entrar(){
   if(!S.codigo)return pantallaAcceso("");
-  $("acceso").style.display="";$("acceso").innerHTML='<div class="cargando">Cargando…</div>';
+  // Arranque rápido: con sesión guardada se muestra al instante lo de la última vez y se actualiza por detrás
+  var c0=S.sesion&&!S.D?leeJSON("kpiD_"+S.codigo):null,rapido=!!(c0&&c0.nombre&&(!S.anio||c0.anio===S.anio));
+  if(rapido){S.D=c0;S.anio=c0.anio;S.interactuo=false;armarApp();}
+  else{$("acceso").style.display="";$("acceso").innerHTML='<div class="cargando">Cargando…</div>';}
   api("entrar",{anio:S.anio}).then(function(d){
     if(d.primeraVez)return pantallaPrimeraVez(d);
     if(d.pedirClave){guardaLocal("kpiCorreo",d.correo);return pantallaAcceso("",d.correo);}
     if(d.otp)return pantallaOtp(d);
-    S.D=d;S.anio=d.anio;S.offline=false;guardaJSON("kpiD_"+S.codigo,d);armarApp();despuesDeEntrar();
+    var igual=rapido&&JSON.stringify(d)===JSON.stringify(S.D);
+    S.D=d;S.anio=d.anio;S.offline=false;guardaJSON("kpiD_"+S.codigo,d);
+    if(!rapido||(!igual&&!S.interactuo))armarApp();else if(!igual){pintarAvisos();pintarRed();}
+    despuesDeEntrar();
   }).catch(function(e){
     var m=e.message;
+    if(rapido&&e.red){S.offline=true;pintarRed();setTimeout(mandarCola,1500);return;}
     if(e.red&&S.sesion){var c=leeJSON("kpiD_"+S.codigo);if(c&&c.nombre){S.D=c;S.anio=c.anio;S.offline=true;armarApp();setTimeout(mandarCola,1500);return;}}
     if(m==="CODIGO_INVALIDO"){guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Tu liga ya no es válida. Entra con tu correo y contraseña.");}
     if(m==="PENDIENTE")return pantallaAcceso("Tu registro está en revisión. Cuando RH lo apruebe te llegará un correo.");
@@ -360,6 +367,8 @@ var TABS=[
  {id:"mihist",t:"Mi historial",si:function(p,d){return!!p.portal&&!!d.yo;}},
  {id:"admin",t:"Administrar",si:function(p){return p.admin;}}
 ];
+document.addEventListener("pointerdown",function(e){if($("app")&&$("app").contains(e.target))S.interactuo=true;},true);
+document.addEventListener("keydown",function(){S.interactuo=true;},true);
 function armarApp(){
   var d=S.D;$("acceso").style.display="none";$("app").style.display="";
   $("quien").textContent=d.nombre+" · "+d.tipo;$("ver").textContent=d.version||"";
@@ -401,11 +410,15 @@ function cargarSemana(){
   if(S.cal.key===key&&S.cal.r&&Date.now()-S.cal.t<300000){pintarSemana();return;}
   l.innerHTML='<div class="cargando">Cargando…</div>';$("barraSem").innerHTML="";
   var uni=function(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;});};
-  var deCache=function(){var c=leeJSON(semK(key));if(!c||!c.r)return false;S.cal={key:key,s:s,r:c.r,t:0,borr:leeBorr(key),cache:c.t};pintarSemana();return true;};
+  var deCache=function(enLinea){var c=leeJSON(semK(key));if(!c||!c.r)return false;S.cal={key:key,s:s,r:c.r,t:0,borr:leeBorr(key),cache:enLinea?0:c.t};pintarSemana();return true;};
   if((navigator.onLine===false||S.offline)&&deCache())return;
+  var previo=deCache(true);   // se ve al instante lo de la última vez; abajo se actualiza
+  var tok=S.calTok=(S.calTok||0)+1;
   api("cargarSemana",{anio:s.anio||S.anio,mes:s.mes,semana:s.semana,soloPuestos:uni((S.D.equipo||[]).map(function(e){return e.puesto;}))}).then(function(r){
-    S.cal={key:key,s:s,r:r,t:Date.now(),borr:leeBorr(key)};guardaJSON(semK(key),{t:Date.now(),r:r});pintarSemana();
-  }).catch(function(e){if(e.red&&deCache())return;
+    if(tok!==S.calTok)return;                             // ya cambió de semana
+    var igual=previo&&S.cal&&S.cal.key===key&&JSON.stringify(r)===JSON.stringify(S.cal.r);
+    S.cal={key:key,s:s,r:r,t:Date.now(),borr:previo&&S.cal&&S.cal.key===key?S.cal.borr:leeBorr(key)};guardaJSON(semK(key),{t:Date.now(),r:r});if(!igual)pintarSemana();
+  }).catch(function(e){if(previo)return;if(e.red&&deCache())return;
     l.innerHTML='<div class="aviso rojo">'+esc(e.red?"Sin señal, y esta semana no se ha abierto antes en este aparato. Ábrela una vez con señal para poder calificarla sin señal.":e.message)+"</div>";});
 }
 // Borrador: lo que el evaluador va marcando antes de «Guardar semana» (se queda en el celular)
