@@ -1247,7 +1247,7 @@ function cuantosEnCola(){var n=0;leeCola().forEach(function(x){n+=x.personas.len
 function dos(n){return("0"+n).slice(-2);}
 function fechaCorta(t){var d=new Date(t);return dos(d.getDate())+"/"+dos(d.getMonth()+1)+" a las "+dos(d.getHours())+":"+dos(d.getMinutes());}
 function hoyISO(){var d=new Date();return d.getFullYear()+"-"+dos(d.getMonth()+1)+"-"+dos(d.getDate());}
-function borrarCaches(){try{var pre=["kpiLoMio_"+S.codigo,"kpiIni_"+S.codigo,"kpiFotosEq_"+S.codigo,"kpiD_"+S.codigo,"kpiSem_"+S.codigo+"_","kpiPre_"+S.codigo];
+function borrarCaches(){try{var pre=["kpiVac_"+S.codigo,"kpiLoMio_"+S.codigo,"kpiIni_"+S.codigo,"kpiFotosEq_"+S.codigo,"kpiD_"+S.codigo,"kpiSem_"+S.codigo+"_","kpiPre_"+S.codigo];
   for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&pre.some(function(p){return k.indexOf(p)===0;}))localStorage.removeItem(k);}}catch(e){}}
 
 // ---------- Después de entrar: avisos, pendientes sin señal, recorrido, liga al historial ----------
@@ -1584,7 +1584,7 @@ function aSalud(){var l=$("av");l.innerHTML='<div class="cargando">Revisando el 
 
 // ---------- Recorrido guiado (10) ----------
 var TOUR_TXT={
- lomio:"Tus datos (puesto, sucursal, ingreso), cómo vas este mes y tus comprobantes. Si algo está mal, avísale a RH desde aquí.",
+ lomio:"Tus datos (puesto, sucursal, ingreso), cómo vas este mes, tus comprobantes y tus vacaciones y permisos. Si algo está mal, avísale a RH desde aquí.",
  inicio:"Avisos de la empresa y tu foto de perfil. Si un aviso pide <b>Enterado</b>, tócalo para que RH sepa que ya lo leíste.",
  calificar:"Aquí calificas cada semana de 0 a 1 (1 = cumplió). Usa <b>Todo en 1</b> y cambia solo a quien no cumplió; al final toca <b>Guardar semana</b>. Si quieres, adjunta una foto (no es obligatoria). Si se va la señal, lo calificado se queda en el celular y se manda solo cuando regrese.",
  equipo:function(d){return d.permisos.admin?"Cómo va cada equipo: cumplimiento, quién bajó y en qué KPI. Toca un nombre para ver su historial del año.":"Cómo va tu equipo: quién bajó y en qué KPI, y a quién se le vence pronto el contrato. Toca un nombre para ver su historial del año.";},
@@ -1759,9 +1759,10 @@ function elegirFoto(file){
 // ---------- Administrar › Mi Mill ----------
 function aMiMill(){
   var l=$("av");S.mmSub=S.mmSub||"avisos";
-  l.innerHTML='<div class="sub" id="mmsub">'+[["avisos","Avisos"],["fotos","Fotos por revisar"],["ligas","Ligas y NIP"]].concat(S.D.permisos.loMio!==undefined?[["privacidad","Aviso de privacidad"],["datos","Datos por corregir"]]:[]).concat(S.D.permisos.calendario?[["calendario","Calendario"],["accesos","Manuales y ligas"]]:[]).map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="mmv"><div class="cargando">Cargando…</div></div>';
+  l.innerHTML='<div class="sub" id="mmsub">'+[["avisos","Avisos"],["fotos","Fotos por revisar"],["ligas","Ligas y NIP"]].concat(S.D.permisos.loMio!==undefined?[["privacidad","Aviso de privacidad"],["datos","Datos por corregir"]]:[]).concat(S.D.permisos.vacaciones?[["vacaciones","Vacaciones"]]:[]).concat(S.D.permisos.calendario?[["calendario","Calendario"],["accesos","Manuales y ligas"]]:[]).map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="mmv"><div class="cargando">Cargando…</div></div>';
   Array.prototype.forEach.call($("mmsub").children,function(b){b.onclick=function(){S.mmSub=b.getAttribute("data-m");aMiMill();};});
   var fallo=function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";};
+  if(S.mmSub==="vacaciones")return api("adminVacaciones",{}).then(function(r){pintarVacAdm(r);}).catch(fallo);
   if(S.mmSub==="calendario")return cargarCalAdm(new Date().getFullYear());
   if(S.mmSub==="accesos")return api("adminAccesos",{}).then(function(r){pintarAccAdm(r);}).catch(fallo);
   if(S.mmSub==="privacidad")return api("adminPrivacidad",{}).then(function(r){pintarPrivAdm(r);}).catch(fallo);
@@ -1909,6 +1910,7 @@ function pintarLoMio(nota){
   if(r.privacidad)h+='<div class="card"><h3>Aviso de privacidad</h3><div class="cuerpo"><p class="mini">'+
     (r.privacidad.aceptado?"Aceptaste la versión "+esc(String(r.privacidad.version))+" el "+esc(r.privacidad.aceptado)+".":"Versión "+esc(String(r.privacidad.version))+".")+
     '</p><button class="btn chico sec" id="lmPriv">Leerlo</button></div></div>';
+  if(d.permisos.vacaciones)h+='<div id="lmVac"></div>';
   h+='<div class="card"><h3>¿Algo está mal?</h3><div class="cuerpo"><p class="mini">Estos datos los lleva RH y desde aquí no se cambian. Si algo está mal, avísale a RH y lo revisa.</p>'+
    '<label class="l">¿Qué dato?</label><select id="lmDato"><option value="">Elige…</option>'+(r.opciones||[]).map(function(o){return"<option>"+esc(o)+"</option>";}).join("")+"</select>"+
    '<label class="l">¿Qué está mal o cuál es el dato correcto?</label><textarea id="lmTxt" class="ver" rows="3" maxlength="300"></textarea>'+
@@ -1925,6 +1927,7 @@ function pintarLoMio(nota){
     b.disabled=true;msg($("lmMsg"),"Enviando…");
     api("reportarDato",{dato:dt,texto:tx}).then(function(x){S.mio.datos=x.datos;guardaJSON("kpiLoMio_"+S.codigo,{t:Date.now(),r:S.mio});pintarLoMio("✔ Listo. RH revisará tu aviso.");})
     .catch(function(e){b.disabled=false;msg($("lmMsg"),esc(e.message),"err");});};
+  if(d.permisos.vacaciones)cargarMisVac();
 }
 
 // ---------- Administrar › Mi Mill › Aviso de privacidad ----------
@@ -2065,6 +2068,71 @@ function formAcceso(a){
   $("acG").onclick=function(){var b=this;b.disabled=true;msg($("acM"),"Guardando…");
     api("adminGuardarAcceso",{id:a.id||"",titulo:$("acT").value,liga:$("acL").value.trim(),categoria:$("acC").value,orden:$("acO").value,para:$("acP").value,sucursales:$("acS").value})
     .then(function(x){cerrarModal();pintarAccAdm(x,n?"✔ Liga agregada.":"✔ Cambios guardados.");}).catch(function(e){b.disabled=false;msg($("acM"),esc(e.message),"err");});};
+}
+
+// =====================================================================
+//  MI MILL v1.11 (21 dic 2026): vacaciones y permisos (hoja «Control de vacaciones y permisos»).
+//  Se enciende con permisos.vacaciones (archivo «16 Mi Mill» v1.11).
+// =====================================================================
+function tagEstado(e){return'<span class="tag'+(e==="Pendiente"?" am":e==="Rechazada"||e==="Cancelada"?" gr":"")+'">'+esc(e)+"</span>";}
+function cargarMisVac(){var c=leeJSON("kpiVac_"+S.codigo);if(c&&c.r){S.vac=c.r;pintarMisVac();}else if($("lmVac"))$("lmVac").innerHTML='<div class="card"><h3>Mis vacaciones y permisos</h3><div class="cuerpo"><div class="cargando">Cargando…</div></div></div>';
+  api("misVacaciones",{}).then(function(r){S.vac=r;guardaJSON("kpiVac_"+S.codigo,{t:Date.now(),r:r});pintarMisVac();})
+  .catch(function(e){if($("lmVac")&&!S.vac)$("lmVac").innerHTML='<div class="card"><h3>Mis vacaciones y permisos</h3><div class="cuerpo"><div class="aviso rojo">'+esc(e.message)+"</div></div></div>";});}
+function pintarMisVac(nota){
+  var el=$("lmVac"),r=S.vac;if(!el||!r)return;var s=r.saldo;
+  el.innerHTML='<div class="card"><h3>Mis vacaciones y permisos</h3><div class="cuerpo">'+(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   (!r.enLista?'<div class="aviso">No encontramos tu nombre en la lista de vacaciones. Avísale a RH desde «¿Algo está mal?».</div>':
+    s?'<p>Te quedan <b>'+esc(String(s.saldo))+"</b> días de vacaciones"+(s.vence?", puedes tomarlos hasta el "+esc(s.vence):"")+".</p>"+(s.proxAniv?'<p class="mini">En tu aniversario ('+esc(s.proxAniv)+") te tocarán "+esc(String(s.diasProx))+" días.</p>":""):
+    '<p class="mini">Tu saldo de días lo está confirmando RH y pronto lo verás aquí.</p>')+
+   (r.enLista?'<button class="btn" id="vPedir">Pedir vacaciones o permiso</button>':"")+
+   (r.solicitudes.length?'<h4 class="secIni" style="font-size:14px">Mis solicitudes</h4>'+r.solicitudes.map(function(o){
+     return'<div class="mini" style="padding:7px 0;border-bottom:1px solid #eef2ef">'+tagEstado(o.estado)+" <b>"+esc(o.tipo)+"</b> · "+esc(o.desde)+(o.hasta&&o.hasta!==o.desde?" al "+esc(o.hasta):"")+(o.dias!==""&&o.dias!=null?" · "+esc(String(o.dias))+" día(s) hábil(es)":"")+
+      '<br>Pedida el '+esc(o.solicitada)+(o.respuesta&&o.estado!=="Pendiente"?" · respuesta el "+esc(o.respuesta):"")+(o.nota?'<br><span style="color:#0B3D1C">RH: '+esc(o.nota)+"</span>":"")+
+      (o.estado==="Pendiente"?' <a href="#" data-vc="'+o.fila+'" style="color:#9b2c2c">Cancelar</a>':"")+"</div>";}).join(""):"")+"</div></div>";
+  if($("vPedir"))$("vPedir").onclick=formVacaciones;
+  Array.prototype.forEach.call(el.querySelectorAll("[data-vc]"),function(a){a.onclick=function(e){e.preventDefault();if(!confirm("¿Cancelar esta solicitud?"))return;
+    api("cancelarVacaciones",{fila:Number(a.getAttribute("data-vc"))}).then(function(x){S.vac=x;guardaJSON("kpiVac_"+S.codigo,{t:Date.now(),r:x});pintarMisVac("Solicitud cancelada.");}).catch(function(er){alert(er.message);});};});
+}
+function formVacaciones(){
+  var r=S.vac,h=new Date(),hoy=h.getFullYear()+"-"+("0"+(h.getMonth()+1)).slice(-2)+"-"+("0"+h.getDate()).slice(-2);
+  modal('<h3>Pedir vacaciones o permiso<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+   '<label class="l">¿Qué pides?</label><select id="vT">'+r.tipos.map(function(x){return"<option>"+esc(x)+"</option>";}).join("")+"</select>"+
+   '<div class="fila2"><div><label class="l">Desde</label><input type="date" id="vD" min="'+hoy+'"></div><div><label class="l">Hasta</label><input type="date" id="vH" min="'+hoy+'"></div></div>'+
+   '<label class="l">Motivo <span class="mini" id="vMo">(opcional en vacaciones)</span></label><input type="text" id="vM" maxlength="300">'+
+   '<label class="l">¿Quién te cubre? (opcional)</label><input type="text" id="vC" maxlength="120">'+
+   '<p class="mini">RH revisa que no se cruce con tu equipo y te responde aquí mismo. Para vacaciones, pídelas con al menos un mes de anticipación.</p>'+
+   '<button class="btn full" id="vG">Mandar solicitud</button><div id="vMsg"></div></div>');
+  $("vT").onchange=function(){$("vMo").textContent=this.value==="Vacaciones"?"(opcional en vacaciones)":"(obligatorio)";};
+  $("vD").onchange=function(){if(!$("vH").value||$("vH").value<this.value)$("vH").value=this.value;};
+  $("vG").onclick=function(){var b=this;if(!$("vD").value||!$("vH").value)return msg($("vMsg"),"Elige las fechas.","err");
+    b.disabled=true;msg($("vMsg"),"Mandando…");
+    api("pedirVacaciones",{tipo:$("vT").value,desde:$("vD").value,hasta:$("vH").value,motivo:$("vM").value,cubre:$("vC").value})
+    .then(function(x){cerrarModal();S.vac=x;guardaJSON("kpiVac_"+S.codigo,{t:Date.now(),r:x});pintarMisVac("✔ Listo. RH revisará tu solicitud"+(x.nueva&&x.nueva.dias!==""&&x.nueva.dias!=null?" ("+x.nueva.dias+" día(s) hábil(es))":"")+".");})
+    .catch(function(e){b.disabled=false;msg($("vMsg"),esc(e.message),"err");});};
+}
+
+// ---------- Administrar › Mi Mill › Vacaciones ----------
+function pintarVacAdm(r,nota){
+  var l=$("mmv");if(!l)return;
+  var card=function(o){return'<div class="card"><div class="cuerpo"><b>'+esc(o.nombre)+'</b> <span class="mini">'+esc([o.puesto,o.sucursal].filter(Boolean).join(" · "))+"</span><br>"+
+    esc(o.tipo)+": <b>"+esc(o.desde)+(o.hasta!==o.desde?" al "+esc(o.hasta):"")+"</b>"+(o.dias!==""&&o.dias!=null?" · "+esc(String(o.dias))+" día(s) hábil(es)":"")+
+    (o.motivo?'<div class="mini">Motivo: '+esc(o.motivo)+"</div>":"")+(o.cubre?'<div class="mini">Cubre: '+esc(o.cubre)+"</div>":"")+
+    '<div class="mini">Pedida el '+esc(o.solicitada)+(o.origen?" · "+esc(o.origen):"")+"</div>"+
+    (o.avisos?'<div class="aviso" style="margin:6px 0">⚠ '+esc(o.avisos)+"</div>":"")+
+    '<div style="margin-top:6px"><button class="btn chico" data-va="'+o.fila+'">Aprobar</button> <button class="btn chico rojo" data-vr="'+o.fila+'">Rechazar</button></div></div></div>';};
+  l.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   '<p class="mini">Las solicitudes llegan a la pestaña Solicitudes de tu hoja de vacaciones; ahí se calculan los días hábiles y los avisos. <a href="'+esc(ligaSegura(r.liga))+'" target="_blank" rel="noopener">Abrir la hoja</a></p>'+
+   '<label class="chk" style="border:0"><input type="checkbox" id="vSal"'+(r.mostrarSaldo?" checked":"")+"> Que cada colaborador vea su saldo de días en «Lo mío»</label>"+
+   (r.saldosPorRevisar&&!r.mostrarSaldo?'<p class="mini">Antes de prenderlo, RH debe confirmar '+r.saldosPorRevisar+" saldo(s) marcados en amarillo en la pestaña Saldos.</p>":"")+
+   '<h4 class="secIni">Pendientes ('+r.pendientes.length+")</h4>"+(r.pendientes.length?r.pendientes.map(card).join(""):'<div class="vacio">No hay solicitudes pendientes.</div>')+
+   (r.respondidas.length?'<details style="margin-top:10px"><summary>Respondidas recientemente</summary><div class="mini">'+r.respondidas.map(function(o){
+     return tagEstado(o.estado)+" "+esc(o.nombre)+" · "+esc(o.tipo)+" "+esc(o.desde)+(o.hasta!==o.desde?" al "+esc(o.hasta):"")+(o.aprobo?" · "+esc(o.aprobo):"")+(o.nota?" · "+esc(o.nota):"");}).join("<br>")+"</div></details>":"");
+  $("vSal").onchange=function(){var c=this,v=c.checked;if(v&&!confirm("¿Mostrar a cada colaborador su saldo de vacaciones? Hazlo cuando RH ya haya confirmado los saldos."))return c.checked=false;
+    c.disabled=true;api("adminMostrarSaldo",{mostrar:v}).then(function(x){pintarVacAdm(x,v?"✔ Los colaboradores ya ven su saldo.":"Saldo oculto para los colaboradores.");}).catch(function(e){c.disabled=false;c.checked=!v;alert(e.message);});};
+  Array.prototype.forEach.call(l.querySelectorAll("[data-va]"),function(b){b.onclick=function(){if(!confirm("¿Aprobar esta solicitud?"))return;b.disabled=true;
+    api("adminResponderVacaciones",{fila:Number(b.getAttribute("data-va")),aprobar:true}).then(function(x){pintarVacAdm(x,"✔ Aprobada.");}).catch(function(e){b.disabled=false;alert(e.message);});};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-vr]"),function(b){b.onclick=function(){var m=prompt("¿Por qué se rechaza? (la persona lo verá)","");if(m===null)return;b.disabled=true;
+    api("adminResponderVacaciones",{fila:Number(b.getAttribute("data-vr")),aprobar:false,nota:m}).then(function(x){pintarVacAdm(x,"Solicitud rechazada.");}).catch(function(e){b.disabled=false;alert(e.message);});};});
 }
 
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
