@@ -169,6 +169,8 @@ a.evid{display:inline-block;font-size:11.5px;font-weight:700;color:#2A6E4F;backg
 .hola{font-size:18px;font-weight:800;color:#0B3D1C}
 .secIni{margin:18px 2px 4px;color:#0B3D1C;font-size:15px}
 .aviCard.fij h3{background:#0F4A24}
+.fFila{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #eef2ef;font-size:14px}.fDia{flex:0 0 74px;font-weight:700;color:#0B3D1C;font-size:13px}
+.accFila{display:block;padding:8px 2px;border-bottom:1px solid #eef2ef;color:#0B3D1C;text-decoration:none;font-weight:600}
 .privTxt{max-height:46vh;overflow:auto;border:1px solid #d5e0d8;border-radius:8px;padding:2px 12px;margin:8px 0;font-size:13.5px;line-height:1.5;background:#fbfdfb}.aviTxt{line-height:1.5;margin:8px 0;font-size:14.5px}
 </style></head><body>
 <div id="acceso" class="wrap" style="display:none"></div>
@@ -1719,7 +1721,8 @@ function pintarInicio(nota){
      (a.enterado?(a.leido?'<span class="tag">✔ Enterado · '+esc(a.leido)+"</span>":'<button class="btn chico" data-ent="'+esc(a.id)+'">Enterado</button>'):"")+
      '<div class="mini" style="margin-top:6px">'+esc(a.autor)+(a.hasta?" · hasta el "+esc(a.hasta):"")+"</div></div></div>";}).join(""):
     '<div class="vacio">No hay avisos por ahora.</div>');
-  v.innerHTML=h;
+  h+=extrasInicio(r);
+  v.innerHTML=h;ligarExtrasInicio();
   if($("iCal"))$("iCal").onclick=function(e){e.preventDefault();S.tab="calificar";armarApp();};
   $("fotoIn").onchange=function(){var fi=this.files&&this.files[0];if(fi)elegirFoto(fi);this.value="";};
   Array.prototype.forEach.call(v.querySelectorAll("[data-ent]"),function(b){b.onclick=function(){b.disabled=true;
@@ -1756,9 +1759,11 @@ function elegirFoto(file){
 // ---------- Administrar › Mi Mill ----------
 function aMiMill(){
   var l=$("av");S.mmSub=S.mmSub||"avisos";
-  l.innerHTML='<div class="sub" id="mmsub">'+[["avisos","Avisos"],["fotos","Fotos por revisar"],["ligas","Ligas y NIP"]].concat(S.D.permisos.loMio!==undefined?[["privacidad","Aviso de privacidad"],["datos","Datos por corregir"]]:[]).map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="mmv"><div class="cargando">Cargando…</div></div>';
+  l.innerHTML='<div class="sub" id="mmsub">'+[["avisos","Avisos"],["fotos","Fotos por revisar"],["ligas","Ligas y NIP"]].concat(S.D.permisos.loMio!==undefined?[["privacidad","Aviso de privacidad"],["datos","Datos por corregir"]]:[]).concat(S.D.permisos.calendario?[["calendario","Calendario"],["accesos","Manuales y ligas"]]:[]).map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="mmv"><div class="cargando">Cargando…</div></div>';
   Array.prototype.forEach.call($("mmsub").children,function(b){b.onclick=function(){S.mmSub=b.getAttribute("data-m");aMiMill();};});
   var fallo=function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";};
+  if(S.mmSub==="calendario")return cargarCalAdm(new Date().getFullYear());
+  if(S.mmSub==="accesos")return api("adminAccesos",{}).then(function(r){pintarAccAdm(r);}).catch(fallo);
   if(S.mmSub==="privacidad")return api("adminPrivacidad",{}).then(function(r){pintarPrivAdm(r);}).catch(fallo);
   if(S.mmSub==="datos")return api("adminDatosCorregir",{}).then(function(r){pintarDatosAdm(r);}).catch(fallo);
   if(S.mmSub==="ligas")return api("adminLigasPortal",{}).then(pintarLigas).catch(function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
@@ -1967,6 +1972,99 @@ function pintarDatosAdm(r,nota){
   Array.prototype.forEach.call(l.querySelectorAll("[data-de]"),function(b){b.onclick=function(){var es=b.getAttribute("data-de"),nt="";
     if(es!=="Pendiente"){nt=prompt(es==="Corregido"?"Nota para la persona (opcional):":"¿Por qué se descarta? (la persona lo verá)",es==="Corregido"?"Ya quedó corregido.":"");if(nt===null)return;}
     b.disabled=true;api("adminDatoEstado",{fila:Number(b.getAttribute("data-f")),estado:es,nota:nt}).then(function(x){pintarDatosAdm(x,"✔ Guardado.");}).catch(function(e){b.disabled=false;alert(e.message);});};});
+}
+
+// =====================================================================
+//  MI MILL v1.10 (21 dic 2026): calendario y accesos rápidos a manuales y formatos.
+//  Se enciende con r.fechas / r.accesos en Inicio y permisos.calendario (archivo «16 Mi Mill» v1.10).
+// =====================================================================
+var DIAS_C=["dom","lun","mar","mié","jue","vie","sáb"],MES_C=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function fechaCorta(s){var p=String(s||"").split("-");if(p.length!==3)return esc(s);var d=new Date(+p[0],+p[1]-1,+p[2]);return DIAS_C[d.getDay()]+" "+(+p[2])+" "+MES_C[+p[1]-1];}
+function iconoFecha(t){return{"Descanso obligatorio":"🟢","KPIs":"📊","Inventario":"📦","Junta":"👥","Capacitación":"🎓","Pago":"💵","Cierre":"🔒"}[t]||"📌";}
+function filaFecha(f){return'<div class="fFila"><div class="fDia">'+fechaCorta(f.fecha)+(f.hasta?'<div class="mini">al '+fechaCorta(f.hasta)+"</div>":"")+'</div><div style="flex:1">'+iconoFecha(f.tipo)+" <b>"+esc(f.titulo)+"</b>"+
+  (f.sucursales?'<div class="mini">'+esc(f.sucursales)+"</div>":"")+(f.nota?'<div class="mini">'+esc(f.nota)+"</div>":"")+"</div></div>";}
+function extrasInicio(r){var h="";
+  if(r.fechas)h+='<h4 class="secIni">Próximas fechas</h4><div class="card"><div class="cuerpo">'+(r.fechas.length?r.fechas.map(filaFecha).join(""):'<p class="mini">No hay fechas en los próximos 30 días.</p>')+
+    '<button class="btn chico sec" id="iCalend" style="margin-top:8px">Ver calendario</button></div></div>';
+  if(r.accesos&&r.accesos.length){var g={};r.accesos.forEach(function(a){(g[a.categoria]=g[a.categoria]||[]).push(a);});
+    h+='<h4 class="secIni">Manuales y formatos</h4><div class="card"><div class="cuerpo">'+Object.keys(g).map(function(c){return'<div class="mini" style="margin-top:6px;font-weight:700">'+esc(c)+"</div>"+
+      g[c].map(function(a){var l=ligaSegura(a.liga);return l?'<a class="accFila" href="'+esc(l)+'" target="_blank" rel="noopener">📄 '+esc(a.titulo)+"</a>":"";}).join("");}).join("")+"</div></div>";}
+  return h;}
+function ligarExtrasInicio(){if($("iCalend"))$("iCalend").onclick=function(){var h=new Date();verCalendario(h.getFullYear(),h.getMonth());};}
+function verCalendario(an,me){
+  capa('<h3><span id="calT">Calendario</span><button class="xBtn" onclick="cerrarCapa()" title="Cerrar">✕</button></h3><div class="cuerpo"><div class="fila2" style="align-items:center"><button class="btn chico sec" id="calA">‹ Anterior</button>'+
+    '<div style="text-align:center;font-weight:700" id="calN"></div><button class="btn chico sec" id="calS">Siguiente ›</button></div><div id="calL"><div class="cargando">Cargando…</div></div></div>');
+  var ir=function(a,m){$("calL").innerHTML='<div class="cargando">Cargando…</div>';$("calN").textContent=MESES[m]+" "+a;
+    $("calA").onclick=function(){ir(m===0?a-1:a,m===0?11:m-1);};$("calS").onclick=function(){ir(m===11?a+1:a,m===11?0:m+1);};
+    api("calendario",{anio:a,mes:m}).then(function(r){if(!$("calL"))return;$("calL").innerHTML=r.fechas.length?r.fechas.map(filaFecha).join(""):'<div class="vacio">No hay fechas este mes.</div>';})
+    .catch(function(e){if($("calL"))$("calL").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});};
+  ir(an,me);
+}
+
+// ---------- Administrar › Mi Mill › Calendario ----------
+function pintarCalAdm(r,nota){
+  var l=$("mmv");if(!l)return;S.calAdm=r;
+  l.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   '<p class="mini">Los descansos obligatorios de la ley y el día límite para calificar (día '+r.diaLimite+', solo jefes y RH) salen solos. Aquí agregas lo demás: inventarios, juntas, capacitaciones, cierres o pagos, para todos o por sucursal.</p>'+
+   '<div class="fila2" style="align-items:center"><button class="btn chico sec" id="caA">‹ '+(r.anio-1)+'</button><div style="text-align:center;font-weight:700">'+r.anio+'</div><button class="btn chico sec" id="caS">'+(r.anio+1)+' ›</button></div>'+
+   '<button class="btn" id="caNueva" style="margin:8px 0">+ Agregar fecha</button>'+
+   (r.fechas.length?'<div class="tabla"><table><tr><th class="izq">Fecha</th><th class="izq">Qué</th><th class="izq">Para</th><th></th></tr>'+r.fechas.map(function(f){
+     return'<tr><td class="izq">'+fechaCorta(f.fecha)+(f.hasta?" al "+fechaCorta(f.hasta):"")+'</td><td class="izq">'+iconoFecha(f.tipo)+" <b>"+esc(f.titulo)+'</b><div class="mini">'+esc(f.tipo)+(f.nota?" · "+esc(f.nota):"")+"</div></td>"+
+      '<td class="izq">'+esc(f.para)+'<div class="mini">'+esc(f.sucursales||"Todas")+"</div></td>"+
+      '<td style="white-space:nowrap">'+(f.estado==="Activo"?"":'<span class="tag gr">Quitada</span> ')+'<button class="btn chico sec" data-cf="'+esc(f.id)+'">Editar</button> <button class="btn chico sec" data-ce="'+esc(f.id)+'" data-v="'+(f.estado==="Activo"?"Archivado":"Activo")+'">'+(f.estado==="Activo"?"Quitar":"Volver a poner")+"</button></td></tr>";}).join("")+"</table></div>":
+    '<div class="vacio">Todavía no agregas fechas de '+r.anio+".</div>")+
+   '<details style="margin-top:10px"><summary>Descansos obligatorios '+r.anio+' (ley)</summary><p class="mini">'+r.ley.map(function(x){return fechaCorta(x.fecha)+" · "+esc(x.titulo.replace(" · descanso obligatorio",""));}).join("<br>")+"</p></details>";
+  $("caA").onclick=function(){cargarCalAdm(r.anio-1);};$("caS").onclick=function(){cargarCalAdm(r.anio+1);};
+  $("caNueva").onclick=function(){formFecha(null);};
+  Array.prototype.forEach.call(l.querySelectorAll("[data-cf]"),function(b){b.onclick=function(){formFecha(r.fechas.filter(function(f){return f.id===b.getAttribute("data-cf");})[0]);};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-ce]"),function(b){b.onclick=function(){var v=b.getAttribute("data-v");if(!confirm(v==="Archivado"?"¿Quitar esta fecha del calendario?":"¿Volver a poner esta fecha?"))return;b.disabled=true;
+    api("adminEstadoFecha",{id:b.getAttribute("data-ce"),estado:v}).then(function(x){pintarCalAdm(x);}).catch(function(e){b.disabled=false;alert(e.message);});};});
+}
+function cargarCalAdm(an){$("mmv").innerHTML='<div class="cargando">Cargando…</div>';api("adminCalendario",{anio:an}).then(function(r){pintarCalAdm(r);}).catch(function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+function formFecha(f){
+  var n=!f,r=S.calAdm;f=f||{fecha:"",hasta:"",titulo:"",tipo:"Junta",para:"Todos",sucursales:"",nota:""};
+  modal('<h3>'+(n?"Agregar fecha":"Editar fecha")+'<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+   '<div class="fila2"><div><label class="l">Fecha</label><input type="date" id="cfF" value="'+esc(f.fecha)+'"></div><div><label class="l">Hasta (opcional)</label><input type="date" id="cfH" value="'+esc(f.hasta)+'"></div></div>'+
+   '<label class="l">Título</label><input type="text" id="cfT" maxlength="120" value="'+esc(f.titulo)+'">'+
+   '<div class="fila2"><div><label class="l">Tipo</label><select id="cfTi">'+r.tipos.map(function(x){return"<option"+(x===f.tipo?" selected":"")+">"+x+"</option>";}).join("")+"</select></div>"+
+   '<div><label class="l">Para</label><select id="cfP">'+r.paras.map(function(x){return"<option"+(x===f.para?" selected":"")+">"+x+"</option>";}).join("")+"</select></div></div>"+
+   '<label class="l">Sucursales</label><input type="text" id="cfS" value="'+esc(f.sucursales)+'" placeholder="Vacío = todas" list="cfSl"><datalist id="cfSl">'+(r.sucursales||[]).map(function(s){return'<option value="'+esc(s)+'">';}).join("")+"</datalist>"+
+   '<label class="l">Nota (opcional)</label><input type="text" id="cfN" maxlength="300" value="'+esc(f.nota)+'">'+
+   '<button class="btn full" id="cfG">'+(n?"Agregar":"Guardar cambios")+'</button><div id="cfM"></div></div>');
+  $("cfG").onclick=function(){var b=this;b.disabled=true;msg($("cfM"),"Guardando…");
+    api("adminGuardarFecha",{id:f.id||"",fecha:$("cfF").value,hasta:$("cfH").value,titulo:$("cfT").value,tipo:$("cfTi").value,para:$("cfP").value,sucursales:$("cfS").value,nota:$("cfN").value})
+    .then(function(x){cerrarModal();pintarCalAdm(x,n?"✔ Fecha agregada.":"✔ Cambios guardados.");}).catch(function(e){b.disabled=false;msg($("cfM"),esc(e.message),"err");});};
+}
+
+// ---------- Administrar › Mi Mill › Manuales y ligas ----------
+function pintarAccAdm(r,nota){
+  var l=$("mmv");if(!l)return;S.accAdm=r;
+  l.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   '<p class="mini">Lo que agregues aquí sale en Inicio, en «Manuales y formatos». Pon solo la versión vigente de cada documento. Para que puedan abrirlo, compártelo en Drive como «Cualquier persona con el vínculo» y «Lector», y pega aquí ese vínculo.</p>'+
+   '<button class="btn" id="acNuevo" style="margin-bottom:8px">+ Agregar liga</button>'+
+   (r.accesos.length?'<div class="tabla"><table><tr><th class="izq">Documento</th><th class="izq">Para</th><th></th></tr>'+r.accesos.map(function(a){
+     return'<tr><td class="izq"><b>'+esc(a.titulo)+'</b><div class="mini">'+esc(a.categoria)+" · orden "+a.orden+' · <a href="'+esc(ligaSegura(a.liga))+'" target="_blank" rel="noopener">abrir</a></div></td>'+
+      '<td class="izq">'+esc(a.para)+'<div class="mini">'+esc(a.sucursales||"Todas")+"</div></td>"+
+      '<td style="white-space:nowrap">'+(a.estado==="Activo"?"":'<span class="tag gr">Oculto</span> ')+'<button class="btn chico sec" data-af="'+esc(a.id)+'">Editar</button> <button class="btn chico sec" data-ae="'+esc(a.id)+'" data-v="'+(a.estado==="Activo"?"Oculto":"Activo")+'">'+(a.estado==="Activo"?"Ocultar":"Mostrar")+"</button></td></tr>";}).join("")+"</table></div>":
+    '<div class="vacio">Todavía no hay ligas.</div>');
+  $("acNuevo").onclick=function(){formAcceso(null);};
+  Array.prototype.forEach.call(l.querySelectorAll("[data-af]"),function(b){b.onclick=function(){formAcceso(r.accesos.filter(function(a){return a.id===b.getAttribute("data-af");})[0]);};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-ae]"),function(b){b.onclick=function(){b.disabled=true;
+    api("adminEstadoAcceso",{id:b.getAttribute("data-ae"),estado:b.getAttribute("data-v")}).then(function(x){pintarAccAdm(x);}).catch(function(e){b.disabled=false;alert(e.message);});};});
+}
+function formAcceso(a){
+  var n=!a,r=S.accAdm;a=a||{titulo:"",categoria:"Manuales",liga:"",para:"Todos",sucursales:"",orden:0};
+  modal('<h3>'+(n?"Agregar liga":"Editar liga")+'<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+   '<label class="l">Nombre que verán</label><input type="text" id="acT" maxlength="120" value="'+esc(a.titulo)+'">'+
+   '<label class="l">Vínculo (https://…)</label><input type="text" id="acL" value="'+esc(a.liga)+'" placeholder="https://docs.google.com/…">'+
+   '<div class="fila2"><div><label class="l">Categoría</label><select id="acC">'+r.categorias.map(function(x){return"<option"+(x===a.categoria?" selected":"")+">"+x+"</option>";}).join("")+"</select></div>"+
+   '<div><label class="l">Orden</label><input type="number" id="acO" min="0" max="999" value="'+(a.orden||0)+'"></div></div>'+
+   '<div class="fila2"><div><label class="l">Para</label><select id="acP">'+r.paras.map(function(x){return"<option"+(x===a.para?" selected":"")+">"+x+"</option>";}).join("")+"</select></div>"+
+   '<div><label class="l">Sucursales</label><input type="text" id="acS" value="'+esc(a.sucursales)+'" placeholder="Vacío = todas" list="acSl"><datalist id="acSl">'+(r.sucursales||[]).map(function(s){return'<option value="'+esc(s)+'">';}).join("")+"</datalist></div></div>"+
+   '<button class="btn full" id="acG">'+(n?"Agregar":"Guardar cambios")+'</button><div id="acM"></div></div>');
+  $("acG").onclick=function(){var b=this;b.disabled=true;msg($("acM"),"Guardando…");
+    api("adminGuardarAcceso",{id:a.id||"",titulo:$("acT").value,liga:$("acL").value.trim(),categoria:$("acC").value,orden:$("acO").value,para:$("acP").value,sucursales:$("acS").value})
+    .then(function(x){cerrarModal();pintarAccAdm(x,n?"✔ Liga agregada.":"✔ Cambios guardados.");}).catch(function(e){b.disabled=false;msg($("acM"),esc(e.message),"err");});};
 }
 
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
