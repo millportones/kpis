@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>KPIs Mill Portones</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Mill Portones</title>
 <meta name="theme-color" content="#0B3D1C"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
@@ -160,11 +160,20 @@ a.evid{display:inline-block;font-size:11.5px;font-weight:700;color:#2A6E4F;backg
 .copa{background:linear-gradient(90deg,#0B3D1C,#2A6E4F);color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13.5px;line-height:1.55}
 .copa b{color:#F4C04A}
 .pila{display:flex;gap:2px;height:12px;min-width:110px}.pila i{display:block;height:100%}.pila i:last-child{border-radius:0 4px 4px 0}
+/* Mi Mill v1.8 */
+.avatar{border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;background:#cfe3d5;border:2px solid #F4C04A;flex:0 0 auto}
+.avatar.ini{display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#0B3D1C}
+.cab>.avatar{width:30px;height:30px;margin-right:8px}.cab>.avatar+span{flex:1}
+.perfilIni{display:flex;gap:14px;align-items:center;padding-top:14px}
+.fotoCaja{position:relative;flex:0 0 auto}.fotoMas{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#F4C04A;color:#0A3A18;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.hola{font-size:18px;font-weight:800;color:#0B3D1C}
+.secIni{margin:18px 2px 4px;color:#0B3D1C;font-size:15px}
+.aviCard.fij h3{background:#0F4A24}.aviTxt{line-height:1.5;margin:8px 0;font-size:14.5px}
 </style></head><body>
 <div id="acceso" class="wrap" style="display:none"></div>
 <div id="app" style="display:none">
  <div class="top">
-  <div class="marca"><b>MILL</b><span>KPIs</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="ayuda" title="Recorrido guiado y cómo ponerla como app">?</button><button class="salir bLetra" onclick="cambiarLetra()" title="Letra más grande">A+</button><button class="salir" id="miClave" title="Cambiar mi contraseña">🔑</button><button class="salir" id="salir">Salir</button></div></div>
+  <div class="marca"><b>MILL</b><span>PORTONES</span><div class="der"><select id="anio" title="Año"></select><button class="salir" id="ayuda" title="Recorrido guiado y cómo ponerla como app">?</button><button class="salir bLetra" onclick="cambiarLetra()" title="Letra más grande">A+</button><button class="salir" id="miClave" title="Cambiar mi contraseña">🔑</button><button class="salir" id="salir">Salir</button></div></div>
   <div class="quien" id="quien"></div>
   <div class="tabs" id="tabs"></div>
   <div id="sinRed" class="offline" style="display:none"></div>
@@ -230,7 +239,7 @@ function leerCodigo(){
   if(c){guardaLocal("kpiCodigo",c.trim());history.replaceState(null,"",location.pathname+(p.get("api")?"?api="+encodeURIComponent(p.get("api")):""));}
   return (c||leeLocal("kpiCodigo")).trim();
 }
-function cabezaAcceso(t){return'<div class="top" style="margin:-12px -12px 0;padding-bottom:14px"><div class="marca"><b>MILL</b><span>'+(t||"KPIs")+'</span><div class="der">'+botonLetra()+"</div></div></div>";}
+function cabezaAcceso(t){return'<div class="top" style="margin:-12px -12px 0;padding-bottom:14px"><div class="marca"><b>MILL</b><span>'+(t||"PORTONES")+'</span><div class="der">'+botonLetra()+"</div></div></div>";}
 // ---------- Letra grande: A+ agranda la página en 2 pasos y se queda guardado en este aparato ----------
 function nivelLetra(){return Number(leeLocal("kpiLetra"))||0;}
 function botonLetra(){var n=nivelLetra();return'<button class="salir bLetra" onclick="cambiarLetra()" title="'+(n>=2?"Letra normal":"Letra más grande")+'">'+(n>=2?"A−":"A+")+"</button>";}
@@ -247,7 +256,7 @@ function pantallaAcceso(error,correo){
   '<label class="l">Tu contraseña</label><input type="password" id="lClave" autocomplete="current-password">'+ojo("lClave")+
   '<button class="btn full" id="lBtn">Entrar</button><div id="lMsg"></div></div></div>'+
   '<div class="card"><h3>¿Es tu primera vez u olvidaste tu contraseña?</h3><div class="cuerpo"><p class="mini">Te mandamos un código de 6 números a tu correo y con él creas tu contraseña nueva.</p>'+
-  '<button class="btn full sec" id="oBtn">Crear o cambiar mi contraseña</button></div></div><div id="regCaja"></div>');
+  '<button class="btn full sec" id="oBtn">Crear o cambiar mi contraseña</button></div></div><div id="regCaja"></div><p class="mini" style="text-align:center">¿Eres colaborador? Entra con la liga personal que te dio RH.</p>');
   $("lClave").onkeydown=function(e){if(e.key==="Enter")$("lBtn").click();};
   $("lBtn").onclick=function(){var c=$("lCorreo").value.trim(),k=$("lClave").value;if(!c||!k)return msg($("lMsg"),"Escribe tu correo y tu contraseña.","err");
     var b=this;b.disabled=true;msg($("lMsg"),"Revisando…");guardaLocal("kpiCorreo",c);
@@ -335,7 +344,7 @@ function entrar(){
   if(rapido){S.D=c0;S.anio=c0.anio;S.interactuo=false;armarApp();}
   else{$("acceso").style.display="";$("acceso").innerHTML='<div class="cargando">Cargando…</div>';}
   api("entrar",{anio:S.anio}).then(function(d){
-    if(d.primeraVez)return pantallaPrimeraVez(d);
+    if(d.nip)return pantallaNip(d);if(d.primeraVez)return pantallaPrimeraVez(d);
     if(d.pedirClave){guardaLocal("kpiCorreo",d.correo);return pantallaAcceso("",d.correo);}
     if(d.otp)return pantallaOtp(d);
     var igual=rapido&&JSON.stringify(d)===JSON.stringify(S.D);
@@ -356,6 +365,7 @@ function entrar(){
 
 // ===================== APP =====================
 var TABS=[
+ {id:"inicio",t:"Inicio",si:function(p){return!!p.inicio;}},
  {id:"calificar",t:"Calificar",si:function(p){return p.calificar;}},
  {id:"equipo",t:function(d){return d.permisos.admin?"Equipos":"Mi equipo";},si:function(p){return p.equipo;}},
  {id:"ver",t:"Ver calificaciones",si:function(p,d){return d.tipo!=="Contabilidad"&&d.tipo!=="Colaborador";}},
@@ -375,9 +385,9 @@ function armarApp(){
   $("anio").innerHTML=(d.anios||[]).map(function(a){return'<option'+(a===d.anio?" selected":"")+">"+a+"</option>";}).join("");
   $("anio").style.display=(d.anios||[]).length>1?"":"none";
   $("anio").onchange=function(){S.anio=Number(this.value);entrar();};
-  $("salir").onclick=function(){var n=cuantosEnCola();if(!confirm((n?"Ojo: "+n+(n===1?" persona calificada sin señal espera":" personas calificadas sin señal esperan")+" mandarse desde este aparato. Se mandarán cuando vuelvas a entrar aquí.\n\n":"")+"¿Cerrar sesión? Para volver a entrar usarás tu correo y contraseña."))return;
-    borrarCaches();guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";S.sesion="";S.D=null;S.cal=null;S.offline=false;pantallaAcceso("");};
-  $("miClave").onclick=miClave;$("ayuda").onclick=function(){iniciarTour();};
+  $("salir").onclick=function(){var n=cuantosEnCola();if(!confirm((n?"Ojo: "+n+(n===1?" persona calificada sin señal espera":" personas calificadas sin señal esperan")+" mandarse desde este aparato. Se mandarán cuando vuelvas a entrar aquí.\n\n":"")+(d.conNip?"¿Cerrar sesión? Para volver a entrar abres tu liga y escribes tu NIP.":"¿Cerrar sesión? Para volver a entrar usarás tu correo y contraseña.")))return;
+    var esNip=!!d.conNip;borrarCaches();if(!esNip){guardaLocal("kpiCodigo","");S.codigo="";}guardaLocal("kpiSesion","");S.sesion="";S.D=null;S.cal=null;S.offline=false;if(esNip)pantallaNip({});else pantallaAcceso("");};
+  $("miClave").onclick=d.conNip?miNip:miClave;$("miClave").title=d.conNip?"Cambiar mi NIP":"Cambiar mi contraseña";$("ayuda").onclick=function(){iniciarTour();};
   var vis=TABS.filter(function(t){return t.si(d.permisos,d);});
   if(!vis.some(function(t){return t.id===S.tab;}))S.tab=vis[0]&&vis[0].id;
   $("tabs").innerHTML=vis.map(function(t){return'<button data-t="'+t.id+'"'+(t.id===S.tab?' class="on"':"")+">"+(typeof t.t==="function"?t.t(d):t.t)+"</button>";}).join("");
@@ -385,7 +395,7 @@ function armarApp(){
   $("vista").className="wrap"+(["montos","admin","graficas","equipo","validar","mihist"].indexOf(S.tab)!==-1||(S.tab==="calificar"&&vistaCal()==="tabla")?" ancho":"");
   pintarAvisos();pintarRed();
   if(!S.tab){$("vista").innerHTML='<div class="vacio">Tu usuario todavía no tiene pantallas. Habla con RH.</div>';return;}
-  ({calificar:vCalificar,equipo:vEquipo,ver:vVer,validar:vValidar,graficas:vGraf,montos:vMontos,descuentos:vDescuentos,comprobantes:vComprobantes,mihist:vMiHist,admin:vAdmin})[S.tab]();
+  ({inicio:vInicio,calificar:vCalificar,equipo:vEquipo,ver:vVer,validar:vValidar,graficas:vGraf,montos:vMontos,descuentos:vDescuentos,comprobantes:vComprobantes,mihist:vMiHist,admin:vAdmin})[S.tab]();
   aplicarLetra();
 }
 
@@ -551,7 +561,7 @@ function tarjetaPersona(p){
   var c=document.createElement("div"),esRH=S.cal.r.esRH,s=S.cal.s;c.className="card";c.setAttribute("data-p",idP(p));
   var todoFijo=p.kpis.every(function(k){return k.fijo;}),q=cuenta(p);
   if(todoFijo&&!p._err)c.classList.add("cerrada");
-  var h='<h3 class="cab'+(p.validado||!p.aplica?" gris":"")+'"><span>'+esc(p.nombre)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(p.puesto)+" · "+esc(p.sucursal)+(todoFijo?" · ✔ guardado":"")+'</span></span><small class="cnt">'+q.hechos+"/"+q.total+" · "+money(q.monto)+"</small></h3><div class='cuerpo'>";
+  var h='<h3 class="cab'+(p.validado||!p.aplica?" gris":"")+'">'+avatarMini(p.nombre)+'<span>'+esc(p.nombre)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(p.puesto)+" · "+esc(p.sucursal)+(todoFijo?" · ✔ guardado":"")+'</span></span><small class="cnt">'+q.hechos+"/"+q.total+" · "+money(q.monto)+"</small></h3><div class='cuerpo'>";
   if(p._err)h+='<div class="aviso rojo">'+esc(p._err)+"</div>";
   if(p.validado)h+='<div class="aviso">Este mes ya está validado. '+(esRH?"Como RH puedes cambiarlo (con motivo).":"Si algo está mal, usa «Pedir corrección».")+"</div>";
   if(!p.aplica)h+='<div class="aviso">Esta semana no le toca (entró después o ya había salido). Déjala vacía.</div>';
@@ -1106,7 +1116,7 @@ function historial(soloPend){
 // ---------- Administrar (RH) ----------
 function vAdmin(){
   var v=$("vista"),subs=[["usuarios","Usuarios"],["avance","Avance del mes"],["correcciones","Correcciones"],["desc","Descuentos"],["supl","Suplencias"],["renov","Renovaciones"],["calib","Calibración"],["portal","Portal y CONTPAQi"],["salud","Salud del sistema"],["config","Configuración"],["bitacora","Bitácora"]];
-  var fn={usuarios:aUsuarios,avance:aAvance,correcciones:aCorrecciones,desc:function(){historial(true);},supl:aSuplencias,renov:aRenovaciones,calib:aCalibracion,portal:aPortal,salud:aSalud,config:aConfig,bitacora:aBitacora};
+  if(S.D.permisos.miMill)subs.splice(1,0,["mimill","Mi Mill"]);var fn={mimill:aMiMill,usuarios:aUsuarios,avance:aAvance,correcciones:aCorrecciones,desc:function(){historial(true);},supl:aSuplencias,renov:aRenovaciones,calib:aCalibracion,portal:aPortal,salud:aSalud,config:aConfig,bitacora:aBitacora};
   var s=S.aSub&&fn[S.aSub]?S.aSub:"usuarios";
   v.innerHTML='<div class="sub" id="asub">'+subs.map(function(x){return'<button data-s="'+x[0]+'"'+(x[0]===s?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="av"></div>';
   Array.prototype.forEach.call($("asub").children,function(b){b.onclick=function(){
@@ -1233,7 +1243,7 @@ function cuantosEnCola(){var n=0;leeCola().forEach(function(x){n+=x.personas.len
 function dos(n){return("0"+n).slice(-2);}
 function fechaCorta(t){var d=new Date(t);return dos(d.getDate())+"/"+dos(d.getMonth()+1)+" a las "+dos(d.getHours())+":"+dos(d.getMinutes());}
 function hoyISO(){var d=new Date();return d.getFullYear()+"-"+dos(d.getMonth()+1)+"-"+dos(d.getDate());}
-function borrarCaches(){try{var pre=["kpiD_"+S.codigo,"kpiSem_"+S.codigo+"_","kpiPre_"+S.codigo];
+function borrarCaches(){try{var pre=["kpiIni_"+S.codigo,"kpiFotosEq_"+S.codigo,"kpiD_"+S.codigo,"kpiSem_"+S.codigo+"_","kpiPre_"+S.codigo];
   for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&pre.some(function(p){return k.indexOf(p)===0;}))localStorage.removeItem(k);}}catch(e){}}
 
 // ---------- Después de entrar: avisos, pendientes sin señal, recorrido, liga al historial ----------
@@ -1241,7 +1251,7 @@ function despuesDeEntrar(){
   pintarRed();setTimeout(mandarCola,1500);
   if(S.irHist&&S.D.tipo!=="Colaborador"){var x=S.irHist;S.irHist=null;setTimeout(function(){verHistorial(x.puesto,x.nombre);},300);}
   else if(!leeLocal("kpiTour_"+S.D.tipo))setTimeout(function(){if(S.D&&!$("modal").innerHTML&&$("app").style.display!=="none")iniciarTour();},900);
-  setTimeout(precargarSemanas,6000);
+  setTimeout(precargarSemanas,6000);setTimeout(cargarFotosEquipo,2500);
 }
 function pintarAvisos(){var el=$("avisosApp");if(!el)return;var l=(S.D&&S.D.avisos)||[];
   el.innerHTML=l.length&&!S.avisosOcultos?l.map(function(a){return'<div class="aviso'+(/^⚠️/.test(a)?" rojo":"")+'">'+esc(a)+"</div>";}).join("")+
@@ -1570,6 +1580,7 @@ function aSalud(){var l=$("av");l.innerHTML='<div class="cargando">Revisando el 
 
 // ---------- Recorrido guiado (10) ----------
 var TOUR_TXT={
+ inicio:"Avisos de la empresa y tu foto de perfil. Si un aviso pide <b>Enterado</b>, tócalo para que RH sepa que ya lo leíste.",
  calificar:"Aquí calificas cada semana de 0 a 1 (1 = cumplió). Usa <b>Todo en 1</b> y cambia solo a quien no cumplió; al final toca <b>Guardar semana</b>. Si quieres, adjunta una foto (no es obligatoria). Si se va la señal, lo calificado se queda en el celular y se manda solo cuando regrese.",
  equipo:function(d){return d.permisos.admin?"Cómo va cada equipo: cumplimiento, quién bajó y en qué KPI. Toca un nombre para ver su historial del año.":"Cómo va tu equipo: quién bajó y en qué KPI, y a quién se le vence pronto el contrato. Toca un nombre para ver su historial del año.";},
  ver:"Las calificaciones ya guardadas, semana por semana, con sus notas y fotos. Desde aquí descargas las resoluciones en PDF.",
@@ -1582,11 +1593,11 @@ var TOUR_TXT={
  admin:"Usuarios, avance del mes, correcciones, suplencias, renovaciones de contrato, calibración de evaluadores, portal del colaborador, salud del sistema y configuración."
 };
 function pasosTour(){
-  var d=S.D,l=[{t:"¡Te damos la bienvenida!",x:d.tipo==="Colaborador"?"Aquí ves tus comprobantes del bono por KPIs y cómo vas cada mes. Te enseñamos en unos pasos.":"Te enseñamos la página en unos pasos. Puedes saltarlo y repetirlo cuando quieras con el botón <b>?</b> de arriba."}];
+  var d=S.D,l=[{t:"¡Te damos la bienvenida!",x:d.tipo==="Colaborador"?(d.permisos.inicio?"Aquí ves los avisos de la empresa, tus comprobantes del bono y cómo vas cada mes. Te enseñamos en unos pasos.":"Aquí ves tus comprobantes del bono por KPIs y cómo vas cada mes. Te enseñamos en unos pasos."):"Te enseñamos la página en unos pasos. Puedes saltarlo y repetirlo cuando quieras con el botón <b>?</b> de arriba."}];
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){var x=TOUR_TXT[b.getAttribute("data-t")];if(x)l.push({el:b,t:esc(b.textContent),x:typeof x==="function"?x(d):x});});
   if($("anio").style.display!=="none")l.push({el:$("anio"),t:"Año",x:"Cambia el año que estás viendo (por ejemplo, para revisar el año pasado)."});
   l.push({el:document.querySelector(".top .bLetra"),t:"Letra más grande",x:"<b>A+</b> agranda la letra en este aparato (dos tamaños). Se queda así hasta que la regreses."});
-  l.push({el:$("miClave"),t:"Tu contraseña",x:"Con la llave cambias tu contraseña cuando quieras. Es personal: no la compartas."});
+  l.push({el:$("miClave"),t:d.conNip?"Tu NIP":"Tu contraseña",x:d.conNip?"Con la llave cambias tu NIP cuando quieras. Es personal: no lo compartas.":"Con la llave cambias tu contraseña cuando quieras. Es personal: no la compartas."});
   if(!esApp())l.push({t:"Ponla como app",x:textoInstalar()});
   l.push({el:$("ayuda"),t:"¿Dudas?",x:"Toca <b>?</b> para ver este recorrido otra vez. Sale por su cuenta solo la primera vez en cada aparato."});
   return l;
@@ -1627,6 +1638,206 @@ function pantallaRecibi(t){
     " que recibiste tu comprobante de <b>"+esc(r.periodo)+"</b> ("+esc(r.fecha)+").</div>"+(r.portal?'<p>¿Quieres firmarlo con tu dedo? Entra a tu portal:</p><a class="btn full" href="'+esc(location.pathname)+'">✍ Entrar a mi portal</a>':'<p class="mini">Ya puedes cerrar esta página.</p>');})
   .catch(function(e){$("rCaja").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
 }
+// =====================================================================
+//  MI MILL v1.8 (21 dic 2026): Inicio con avisos, foto de perfil, entrada con NIP
+//  y Administrar › Mi Mill. Todo se enciende solo cuando el script trae
+//  permisos.inicio (archivo «16 Mi Mill»): sin él, la página funciona igual que la v1.7.
+// =====================================================================
+var FOTOS_EQ={};
+function nn(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();}
+function avatar(src,tam,ini){tam=tam||40;
+  return src?'<img class="avatar" src="data:image/jpeg;base64,'+esc(src)+'" style="width:'+tam+'px;height:'+tam+'px" alt="">':
+    '<span class="avatar ini" style="width:'+tam+'px;height:'+tam+'px;font-size:'+Math.round(tam*0.38)+'px">'+esc(ini||"")+'</span>';}
+function nombrePila(n){var p=String(n||"").trim().split(/\s+/);return p.length>=4?p.slice(-2).join(" "):p.length===3?p[2]:p[p.length-1]||"";}
+function iniciales(n){var p=String(n||"").trim().split(/\s+/);return((p.length>2?p[2]:p[0]||"").charAt(0)+(p.length>2?p[0]:p[1]||"").charAt(0)).toUpperCase();}
+function avatarMini(nombre){var f=FOTOS_EQ[nn(nombre)];return f?avatar(f,30)+" ":"";}
+function cargarFotosEquipo(){var d=S.D;if(!d||!d.permisos||!d.permisos.inicio||d.tipo==="Colaborador"||!(d.permisos.calificar||d.permisos.equipo))return;
+  var k="kpiFotosEq_"+S.codigo,c=leeJSON(k);if(c&&c.f){FOTOS_EQ=c.f;}
+  if(c&&Date.now()-c.t<3600000)return;
+  api("fotosEquipo",{}).then(function(r){FOTOS_EQ=r.fotos||{};guardaJSON(k,{t:Date.now(),f:FOTOS_EQ});}).catch(function(){});}
+
+// ---------- Entrar con liga + NIP (colaboradores) ----------
+function pantallaNip(d){
+  var primera=!!d.primeraVez;
+  mostrarAcceso(cabezaAcceso(primera?"Bienvenida":"Entrar")+'<div class="card"><h3>'+(primera?"Crea tu NIP":"Escribe tu NIP")+'</h3><div class="cuerpo">'+
+   (d.nombre?'<p>Hola, <b>'+esc(d.nombre)+'</b>.</p>':"")+
+   (primera?'<p>Es tu primera vez. Inventa un <b>NIP de 6 números</b> que puedas recordar. Con esta liga y tu NIP entrarás de aquí en adelante.</p>'+
+     '<label class="l">Tu NIP nuevo</label><input type="password" inputmode="numeric" maxlength="6" class="otp" id="nip1" autocomplete="new-password">'+
+     '<label class="l">Escríbelo otra vez</label><input type="password" inputmode="numeric" maxlength="6" class="otp" id="nip2" autocomplete="new-password">':
+     '<label class="l">Tu NIP de 6 números</label><input type="password" inputmode="numeric" maxlength="6" class="otp" id="nip1" autocomplete="current-password">')+
+   ojo("nip1")+'<button class="btn full" id="nipBtn">'+(primera?"Guardar y entrar":"Entrar")+'</button><div id="nipMsg"></div>'+
+   '<p class="mini">'+(primera?"No uses números seguidos ni repetidos (como 123456 o 111111). Es personal: no lo compartas.":"¿Lo olvidaste? Pide a RH que lo restablezca; después creas uno nuevo con esta misma liga.")+'</p></div></div>');
+  var ir=function(){var a=$("nip1").value.trim();if(!/^\d{6}$/.test(a))return msg($("nipMsg"),"Son 6 números.","err");
+    if(primera&&a!==$("nip2").value.trim())return msg($("nipMsg"),"Los dos NIP no coinciden.","err");
+    var b=$("nipBtn");b.disabled=true;msg($("nipMsg"),primera?"Guardando…":"Revisando…");
+    api(primera?"nipCrear":"nipEntrar",{codigo:S.codigo,nip:a,dispositivo:leeLocal("kpiDisp")},true).then(function(r){
+      if(r.primeraVez)return pantallaNip({primeraVez:true,nombre:d.nombre});guardarAcceso(r);})
+    .catch(function(e){b.disabled=false;if(e.message==="CODIGO_INVALIDO"){guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Tu liga ya no es válida. Pide a RH tu liga nueva.");}
+      msg($("nipMsg"),e.message,"err");});};
+  $("nipBtn").onclick=ir;
+  $(primera?"nip2":"nip1").onkeydown=function(e){if(e.key==="Enter")ir();};
+  setTimeout(function(){try{$("nip1").focus();}catch(e){}},50);
+}
+function miNip(){
+  modal('<h3>Cambiar mi NIP<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+  '<label class="l">NIP actual</label><input type="password" inputmode="numeric" maxlength="6" class="otp" id="cAct"><label class="l">NIP nuevo (6 números)</label><input type="password" inputmode="numeric" maxlength="6" class="otp" id="cNue">'+
+  '<label class="l">Escríbelo otra vez</label><input type="password" inputmode="numeric" maxlength="6" class="otp" id="cNue2"><button class="btn full" id="cBtn">Guardar</button><div id="cMsg"></div></div>');
+  $("cBtn").onclick=function(){var n=$("cNue").value.trim();if(!/^\d{6}$/.test(n))return msg($("cMsg"),"Son 6 números.","err");if(n!==$("cNue2").value.trim())return msg($("cMsg"),"No coinciden.","err");
+    msg($("cMsg"),"Guardando…");api("cambiarNip",{actual:$("cAct").value.trim(),nueva:n}).then(function(){msg($("cMsg"),"✔ Listo, tu NIP cambió.");setTimeout(cerrarModal,1500);}).catch(function(e){msg($("cMsg"),e.message,"err");});};
+}
+
+// ---------- Inicio ----------
+function vInicio(){
+  var v=$("vista"),c=leeJSON("kpiIni_"+S.codigo);
+  if(c&&c.r){S.ini=c.r;pintarInicio();}else v.innerHTML='<div class="cargando">Cargando…</div>';
+  api("inicio",{}).then(function(r){S.ini=r;guardaJSON("kpiIni_"+S.codigo,{t:Date.now(),r:r});pintarInicio();})
+  .catch(function(e){if(!S.ini)v.innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function pintarInicio(nota){
+  var v=$("vista"),r=S.ini,d=S.D;if(S.tab!=="inicio"||!r)return;
+  var f=r.foto||{},primer=nombrePila(d.nombre);
+  var h=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   '<div class="card"><div class="cuerpo perfilIni"><div class="fotoCaja">'+avatar(f.mini,76,iniciales(d.nombre))+
+     '<label class="fotoMas" title="Cambiar mi foto">+<input type="file" accept="image/*" id="fotoIn" style="display:none"></label></div>'+
+   '<div><div class="hola">Hola, '+esc(primer)+'</div><div class="mini">'+esc(r.yo?[r.yo.puesto,r.yo.sucursal].filter(Boolean).join(" · "):d.tipo)+"</div>"+
+   (f.estado==="Por revisar"?'<div class="mini" style="margin-top:4px">Tu foto nueva está en revisión con RH.</div>':
+    f.estado==="Rechazada"?'<div class="mini rojo" style="margin-top:4px">RH no aprobó tu foto: '+esc(f.motivo)+". Puedes subir otra.</div>":
+    f.estado==="Sin foto"?'<div class="mini" style="margin-top:4px"><label for="fotoIn" style="text-decoration:underline;cursor:pointer">Agrega tu foto de perfil</label></div>':"")+
+   "</div></div></div>";
+  // Pendientes de quien califica (sale de lo que ya trajo «entrar»)
+  if(d.permisos.calificar&&d.tipo!=="RH"){var fal=(d.semanas||[]).filter(function(s){return s.faltan>0;});
+    h+=fal.length?'<div class="aviso">Tienes <b>'+fal.length+"</b> semana(s) con personas por calificar. Tienes hasta el día "+(d.diaLimite||5)+' del mes siguiente. <a href="#" id="iCal">Ir a Calificar</a></div>':
+      (d.semanas||[]).length?'<div class="aviso verde">✔ Vas al día con tus calificaciones.</div>':"";}
+  var av=r.avisos||[];
+  h+='<h4 class="secIni">Avisos</h4>'+(av.length?av.map(function(a){
+    return'<div class="card aviCard'+(a.fijado?" fij":"")+'"><h3><span>'+(a.fijado?"📌 ":"")+esc(a.titulo)+'</span><small>'+esc(a.fecha)+'</small></h3><div class="cuerpo">'+
+     (a.texto?'<div class="aviTxt">'+esc(a.texto).replace(/\n/g,"<br>")+"</div>":"")+
+     (a.imagen?'<button class="btn chico sec" data-img="'+esc(a.id)+'">🖼 Ver imagen</button> ':"")+
+     (a.enterado?(a.leido?'<span class="tag">✔ Enterado · '+esc(a.leido)+"</span>":'<button class="btn chico" data-ent="'+esc(a.id)+'">Enterado</button>'):"")+
+     '<div class="mini" style="margin-top:6px">'+esc(a.autor)+(a.hasta?" · hasta el "+esc(a.hasta):"")+"</div></div></div>";}).join(""):
+    '<div class="vacio">No hay avisos por ahora.</div>');
+  v.innerHTML=h;
+  if($("iCal"))$("iCal").onclick=function(e){e.preventDefault();S.tab="calificar";armarApp();};
+  $("fotoIn").onchange=function(){var fi=this.files&&this.files[0];if(fi)elegirFoto(fi);this.value="";};
+  Array.prototype.forEach.call(v.querySelectorAll("[data-ent]"),function(b){b.onclick=function(){b.disabled=true;
+    api("avisoEnterado",{id:b.getAttribute("data-ent")}).then(function(x){S.ini.avisos.forEach(function(a){if(a.id===b.getAttribute("data-ent"))a.leido=x.leido;});pintarInicio();})
+    .catch(function(e){b.disabled=false;alert(e.message);});};});
+  Array.prototype.forEach.call(v.querySelectorAll("[data-img]"),function(b){b.onclick=function(){b.disabled=true;
+    api("avisoImagen",{id:b.getAttribute("data-img")}).then(function(x){b.disabled=false;verFotoLocal("data:"+x.tipo+";base64,"+x.datos,x.titulo);})
+    .catch(function(e){b.disabled=false;alert(e.message);});};});
+}
+// Foto de perfil: se recorta en cuadro en el celular (400 px y miniatura de 128 px)
+function recortarCuadro(file,cb){
+  if(!file||(file.type&&!/^image\//.test(file.type)))return cb(new Error("Eso no es una foto."));
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){var w=img.naturalWidth,hh=img.naturalHeight,s=Math.min(w,hh),sx=(w-s)/2,sy=Math.max(0,(hh-s)/2-(hh>w?s*0.12:0));
+    var out=function(t,q){var c=document.createElement("canvas");c.width=c.height=t;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,t,t);x.drawImage(img,sx,sy,s,s,0,0,t,t);return c.toDataURL("image/jpeg",q);};
+    URL.revokeObjectURL(url);cb(null,{foto:out(400,0.84),mini:out(128,0.78)});};
+  img.onerror=function(){URL.revokeObjectURL(url);cb(new Error("No se pudo leer la foto. Prueba con otra."));};
+  img.src=url;
+}
+function elegirFoto(file){
+  recortarCuadro(file,function(err,f){if(err)return alert(err.message);
+    var dir=S.ini&&S.ini.foto?S.ini.foto.directorio!==false:true;
+    modal('<h3>Tu foto de perfil<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cancelar</a></small></h3><div class="cuerpo" style="text-align:center">'+
+      '<img src="'+f.foto+'" class="avatar" style="width:160px;height:160px;margin:8px auto"><p class="mini">Así se verá. Usa una foto tuya, de frente y con buena luz.</p>'+
+      '<label class="chk" style="text-align:left"><input type="checkbox" id="fDir"'+(dir?" checked":"")+'> Que mis compañeros vean mi foto en el directorio</label>'+
+      '<p class="mini" style="text-align:left">Tu foto la ven RH y tu jefe. Antes de que aparezca, RH la revisa. Se usa solo dentro de la app de Mill Portones.</p>'+
+      '<button class="btn full" id="fOk">Mandar a revisión</button><div id="fMsg"></div></div>');
+    $("fOk").onclick=function(){var b=this;b.disabled=true;msg($("fMsg"),"Subiendo…");
+      api("subirFoto",{foto:f.foto,mini:f.mini,directorio:$("fDir").checked}).then(function(x){cerrarModal();if(S.ini)S.ini.foto=x;pintarInicio("✔ Listo. RH revisará tu foto y te aparecerá cuando la apruebe.");})
+      .catch(function(e){b.disabled=false;msg($("fMsg"),e.message,"err");});};
+  });
+}
+
+// ---------- Administrar › Mi Mill ----------
+function aMiMill(){
+  var l=$("av");S.mmSub=S.mmSub||"avisos";
+  l.innerHTML='<div class="sub" id="mmsub">'+[["avisos","Avisos"],["fotos","Fotos por revisar"],["ligas","Ligas y NIP"]].map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="mmv"><div class="cargando">Cargando…</div></div>';
+  Array.prototype.forEach.call($("mmsub").children,function(b){b.onclick=function(){S.mmSub=b.getAttribute("data-m");aMiMill();};});
+  if(S.mmSub==="ligas")return api("adminLigasPortal",{}).then(pintarLigas).catch(function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+  api("adminMiMill",{}).then(function(r){S.mm=r;S.mmSub==="fotos"?pintarFotosRev():pintarAvisosAdm();}).catch(function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});
+}
+function pintarAvisosAdm(nota){
+  var r=S.mm,l=$("mmv");if(!l)return;
+  l.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   '<p class="mini">Lo que publiques aquí sale en la pestaña <b>Inicio</b> de quien le toque, por sucursal y por tipo. Para que los colaboradores lo vean, el portal debe estar abierto (Portal y CONTPAQi).</p>'+
+   '<button class="btn" id="avNuevo">+ Nuevo aviso</button>'+
+   (r.avisos.length?'<div class="tabla" style="margin-top:10px"><table><tr><th class="izq">Aviso</th><th class="izq">Para</th><th>Leído por</th><th>Estado</th><th></th></tr>'+r.avisos.map(function(a){
+     return'<tr><td class="izq"><b>'+(a.fijado?"📌 ":"")+esc(a.titulo)+'</b><div class="mini">'+esc(a.creado)+(a.hasta?" · hasta "+esc(a.hasta.split("-").reverse().join("/")):"")+(a.imagen?" · 🖼":"")+(a.enterado?" · pide Enterado":"")+'</div></td>'+
+      '<td class="izq">'+esc(a.para)+'<div class="mini">'+esc(a.sucursales||"Todas las sucursales")+'</div></td><td><a href="#" data-lec="'+esc(a.id)+'">'+a.leidos+'</a></td>'+
+      '<td><span class="tag '+(a.estado!=="Activo"?"gr":a.vigente?"":"am")+'">'+(a.estado!=="Activo"?"Archivado":a.vigente?"Visible":"Programado o vencido")+'</span></td>'+
+      '<td><button class="btn chico sec" data-ed="'+esc(a.id)+'">Editar</button> <button class="btn chico sec" data-es="'+esc(a.id)+'" data-v="'+(a.estado==="Activo"?"Archivado":"Activo")+'">'+(a.estado==="Activo"?"Archivar":"Reactivar")+"</button></td></tr>";}).join("")+"</table></div>":
+    '<div class="vacio">Todavía no hay avisos.</div>');
+  $("avNuevo").onclick=function(){formAviso(null);};
+  Array.prototype.forEach.call(l.querySelectorAll("[data-ed]"),function(b){b.onclick=function(){formAviso(r.avisos.filter(function(a){return a.id===b.getAttribute("data-ed");})[0]);};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-es]"),function(b){b.onclick=function(){if(!confirm(b.getAttribute("data-v")==="Archivado"?"¿Archivar este aviso? Deja de verse en Inicio.":"¿Reactivar este aviso?"))return;b.disabled=true;
+    api("adminEstadoAviso",{id:b.getAttribute("data-es"),estado:b.getAttribute("data-v")}).then(function(x){S.mm=x;pintarAvisosAdm();}).catch(function(e){b.disabled=false;alert(e.message);});};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-lec]"),function(b){b.onclick=function(e){e.preventDefault();
+    capa('<h3><span>Lecturas</span><button class="xBtn" onclick="cerrarCapa()" title="Cerrar">✕</button></h3><div class="cuerpo" id="lecC"><div class="cargando">Cargando…</div></div>');
+    api("adminLecturasAviso",{id:b.getAttribute("data-lec")}).then(function(x){$("lecC").innerHTML='<p><b>'+esc(x.titulo)+'</b></p><p class="mini">Ya lo vieron '+x.leyeron.length+" · faltan "+x.faltan.length+"</p>"+
+      (x.leyeron.length?'<details open><summary>Ya lo vieron</summary><p class="mini">'+x.leyeron.map(function(p){return esc(p.nombre)+" ("+esc(p.fecha)+")";}).join("<br>")+"</p></details>":"")+
+      (x.faltan.length?'<details><summary>Faltan</summary><p class="mini">'+x.faltan.map(function(p){return esc(p.nombre)+(p.sucursal?" · "+esc(p.sucursal):"");}).join("<br>")+"</p></details>":"");})
+    .catch(function(e){$("lecC").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});};});
+}
+function formAviso(a){
+  var n=!a;a=a||{titulo:"",texto:"",sucursales:"",para:"Todos",desde:"",hasta:"",fijado:false,enterado:false,imagen:false};var img=null,quitar=false,r=S.mm;
+  modal('<h3>'+(n?"Nuevo aviso":"Editar aviso")+'<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+   '<label class="l">Título</label><input type="text" id="aT" maxlength="120" value="'+esc(a.titulo)+'">'+
+   '<label class="l">Texto</label><textarea id="aX" class="ver" rows="5" maxlength="3000">'+esc(a.texto)+'</textarea>'+
+   '<label class="l">Imagen o foto (opcional)</label><div id="aImg"></div>'+
+   '<div class="fila2"><div><label class="l">Para</label><select id="aP">'+["Todos","Colaboradores","Jefes y RH"].map(function(x){return"<option"+(x===a.para?" selected":"")+">"+x+"</option>";}).join("")+'</select></div>'+
+   '<div><label class="l">Sucursales</label><input type="text" id="aS" value="'+esc(a.sucursales)+'" placeholder="Vacío = todas" list="aSl"><datalist id="aSl">'+(r.sucursales||[]).map(function(s){return'<option value="'+esc(s)+'">';}).join("")+"</datalist></div></div>"+
+   '<p class="mini">Varias sucursales: sepáralas con coma (por ejemplo: Cedros, Pomas).</p>'+
+   '<div class="fila2"><div><label class="l">Se ve desde</label><input type="date" id="aD" value="'+esc(a.desde)+'"></div><div><label class="l">Se quita el</label><input type="date" id="aH" value="'+esc(a.hasta)+'"></div></div>'+
+   '<label class="chk"><input type="checkbox" id="aF"'+(a.fijado?" checked":"")+'> Fijar arriba</label><label class="chk"><input type="checkbox" id="aE"'+(a.enterado?" checked":"")+'> Pedir «Enterado» (ves quién ya lo leyó)</label>'+
+   '<button class="btn full" id="aG">'+(n?"Publicar":"Guardar cambios")+'</button><div id="aM"></div></div>');
+  var pintaImg=function(){$("aImg").innerHTML=img?'<img src="'+img+'" style="max-width:100%;max-height:160px;border-radius:8px;display:block;margin:4px 0"><a class="mini rojo" id="aQ" style="cursor:pointer;text-decoration:underline">Quitar</a>':
+    (a.imagen&&!quitar?'<span class="mini">Tiene imagen.</span> <a class="mini rojo" id="aQ" style="cursor:pointer;text-decoration:underline">Quitar</a> · ':"")+
+    '<label class="fotoB"><span>📎 '+(a.imagen&&!quitar?"Cambiar":"Agregar")+' imagen</span><input type="file" accept="image/*" id="aIn" style="display:none"></label>';
+    if($("aQ"))$("aQ").onclick=function(){if(img)img=null;else quitar=true;pintaImg();};
+    if($("aIn"))$("aIn").onchange=function(){var fi=this.files&&this.files[0];if(!fi)return;comprimirFoto(fi,function(e,dd){if(e)return alert(e.message);img=dd;pintaImg();});};};
+  pintaImg();
+  $("aG").onclick=function(){var b=this;b.disabled=true;msg($("aM"),"Guardando…");
+    api("adminGuardarAviso",{id:a.id||"",titulo:$("aT").value,texto:$("aX").value,para:$("aP").value,sucursales:$("aS").value,desde:$("aD").value,hasta:$("aH").value,
+      fijado:$("aF").checked,enterado:$("aE").checked,imagen:img||"",conservarImagen:!img&&!!a.imagen&&!quitar})
+    .then(function(x){cerrarModal();S.mm=x;pintarAvisosAdm(n?"✔ Aviso publicado.":"✔ Cambios guardados.");}).catch(function(e){b.disabled=false;msg($("aM"),e.message,"err");});};
+}
+function pintarFotosRev(nota){
+  var r=S.mm,l=$("mmv");if(!l)return;
+  l.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<p class="mini">Las fotos nuevas no se ven en ningún lado hasta que las apruebas. Si la rechazas, la persona ve tu motivo y puede subir otra.</p>'+
+   (r.fotos.length?r.fotos.map(function(f){return'<div class="card"><div class="cuerpo perfilIni">'+avatar(f.mini,76)+'<div style="flex:1"><b>'+esc(f.nombre)+'</b><div class="mini">'+esc(f.tipo)+" · subida "+esc(f.subida)+(f.tieneAprobada?" · reemplaza a la que ya tiene":"")+'</div>'+
+     '<div style="margin-top:8px"><button class="btn chico sec" data-ver="'+f.fila+'">Ver grande</button> <button class="btn chico" data-ok="'+f.fila+'">Aprobar</button> <button class="btn chico rojo" data-no="'+f.fila+'">Rechazar</button></div></div></div></div>';}).join(""):
+    '<div class="vacio">No hay fotos por revisar.</div>');
+  Array.prototype.forEach.call(l.querySelectorAll("[data-ver]"),function(b){b.onclick=function(){b.disabled=true;api("adminVerFoto",{fila:Number(b.getAttribute("data-ver"))}).then(function(x){b.disabled=false;verFotoLocal("data:image/jpeg;base64,"+x.datos,x.nombre);}).catch(function(e){b.disabled=false;alert(e.message);});};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-ok]"),function(b){b.onclick=function(){b.disabled=true;api("adminRevisarFoto",{fila:Number(b.getAttribute("data-ok")),aprobar:true}).then(function(x){S.mm=x;pintarFotosRev("✔ Foto aprobada.");}).catch(function(e){b.disabled=false;alert(e.message);});};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-no]"),function(b){b.onclick=function(){var m=prompt("¿Por qué no se aprueba? (la persona lo verá)","La foto no se ve bien. Sube una de frente y con buena luz.");if(m===null)return;b.disabled=true;
+    api("adminRevisarFoto",{fila:Number(b.getAttribute("data-no")),aprobar:false,motivo:m}).then(function(x){S.mm=x;pintarFotosRev("Foto rechazada.");}).catch(function(e){b.disabled=false;alert(e.message);});};});
+}
+function pintarLigas(r,nota){
+  var l=$("mmv");if(!l)return;S.ligas=r;
+  var conNip=r.lista.filter(function(c){return c.nip;}).length;
+  l.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   (!r.abierto?'<div class="aviso">El portal está cerrado. Ábrelo en <b>Portal y CONTPAQi</b> cuando quieras que los colaboradores entren.</div>':"")+
+   '<div class="card"><h3>Piloto por sucursal</h3><div class="cuerpo"><p class="mini">Escribe las sucursales que ya pueden entrar, separadas por coma. Vacío = todas.</p>'+
+   '<div class="fila2"><div><input type="text" id="lPil" value="'+esc(r.piloto)+'" placeholder="Todas"></div><div style="flex:0"><button class="btn" id="lPilG">Guardar</button></div></div></div></div>'+
+   '<p class="mini">Cada colaborador entra con <b>su liga</b> y un <b>NIP de 6 números</b> que crea la primera vez. Entrégale su liga en persona o por WhatsApp. '+conNip+" de "+r.lista.length+" ya crearon su NIP.</p>"+
+   '<input type="text" id="lBus" placeholder="Buscar"><div id="lLista"></div>';
+  var pinta=function(){var q=nn($("lBus").value);
+    $("lLista").innerHTML='<div class="tabla"><table><tr><th class="izq">Colaborador</th><th>NIP</th><th>Último acceso</th><th></th></tr>'+r.lista.filter(function(c){return!q||nn(c.nombre+" "+c.sucursal+" "+c.puesto).indexOf(q)!==-1;}).map(function(c){
+      return'<tr><td class="izq"><b>'+esc(c.nombre)+'</b><div class="mini">'+esc(c.puesto)+" · "+esc(c.sucursal)+(!c.portal?" · portal desactivado":!c.abierta?" · fuera del piloto":"")+'</div></td>'+
+       '<td>'+(c.nip?'<span class="tag">Creado</span>':'<span class="tag gr">Sin crear</span>')+'</td><td>'+esc(c.acceso||"—")+'</td><td style="white-space:nowrap">'+
+       (c.liga?'<button class="btn chico sec" data-cp="'+c.fila+'">Copiar liga</button> <a class="btn chico sec" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent("Hola "+nombrePila(c.nombre)+", esta es tu liga personal de la app de Mill Portones: "+c.liga+"\nLa primera vez crea un NIP de 6 números. Es personal, no la compartas.")+'">WhatsApp</a> ':"")+
+       (c.nip?'<button class="btn chico sec" data-ac="restablecer" data-f="'+c.fila+'">Restablecer NIP</button> ':"")+'<button class="btn chico rojo" data-ac="nuevaLiga" data-f="'+c.fila+'">Nueva liga</button></td></tr>';}).join("")+"</table></div>";
+    Array.prototype.forEach.call($("lLista").querySelectorAll("[data-cp]"),function(b){b.onclick=function(){var c=r.lista.filter(function(x){return x.fila===Number(b.getAttribute("data-cp"));})[0];
+      (navigator.clipboard?navigator.clipboard.writeText(c.liga):Promise.reject()).then(function(){b.textContent="✔ Copiada";}).catch(function(){prompt("Copia la liga:",c.liga);});};});
+    Array.prototype.forEach.call($("lLista").querySelectorAll("[data-ac]"),function(b){b.onclick=function(){var ac=b.getAttribute("data-ac");
+      if(!confirm(ac==="restablecer"?"¿Restablecer su NIP? La próxima vez que abra su liga creará uno nuevo.":"¿Darle una liga nueva? La anterior y su NIP dejan de servir; tendrás que mandarle la nueva."))return;b.disabled=true;
+      api("adminNip",{fila:Number(b.getAttribute("data-f")),accion:ac}).then(function(x){pintarLigas(x,ac==="restablecer"?"✔ NIP restablecido.":"✔ Liga nueva lista. Mándasela a la persona.");}).catch(function(e){b.disabled=false;alert(e.message);});};});};
+  $("lBus").oninput=pinta;pinta();
+  $("lPilG").onclick=function(){var b=this;b.disabled=true;api("adminPiloto",{sucursales:$("lPil").value}).then(function(x){pintarLigas(x,"✔ Guardado.");}).catch(function(e){b.disabled=false;alert(e.message);});};
+}
+
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
 (function(){var q=new URLSearchParams(location.search),h=q.get("h");if(!h||h.indexOf("|")<1)return;var i=h.indexOf("|");S.irHist={puesto:h.slice(0,i),nombre:h.slice(i+1)};
   q.delete("h");var t=q.toString();history.replaceState(null,"",location.pathname+(t?"?"+t:""));})();
