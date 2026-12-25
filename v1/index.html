@@ -216,7 +216,7 @@ function api(fn,args,publica){
    .then(function(r){if(S.offline){S.offline=false;pintarRed();}if(!r.ok){var e=new Error(r.error);throw e;}return r.data;})
    .catch(function(e){
      var m=String(e&&e.message||e);
-     if(m==="SESION"){S.sesion="";guardaLocal("kpiSesion","");entrar();}
+     if(m==="SESION"){if(finDePrueba())return new Promise(function(){});S.sesion="";guardaLocal("kpiSesion","");entrar();}
      if(m==="Failed to fetch"||m.indexOf("NetworkError")!==-1||m==="Load failed"||(e&&e.name==="TypeError"&&/fetch|network/i.test(m))){var x=new Error("No hay conexión. Revisa tu internet e inténtalo de nuevo.");x.red=true;throw x;}
      throw new Error(m);});
 }
@@ -358,7 +358,7 @@ function entrar(){
     var m=e.message;
     if(rapido&&e.red){S.offline=true;pintarRed();setTimeout(mandarCola,1500);return;}
     if(e.red&&S.sesion){var c=leeJSON("kpiD_"+S.codigo);if(c&&c.nombre){S.D=c;S.anio=c.anio;S.offline=true;armarApp();setTimeout(mandarCola,1500);return;}}
-    if(m==="CODIGO_INVALIDO"){guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Tu liga ya no es válida. Entra con tu correo y contraseña.");}
+    if(m==="CODIGO_INVALIDO"){if(finDePrueba())return;guardaLocal("kpiCodigo","");S.codigo="";return pantallaAcceso("Tu liga ya no es válida. Entra con tu correo y contraseña.");}
     if(m==="PENDIENTE")return pantallaAcceso("Tu registro está en revisión. Cuando RH lo apruebe te llegará un correo.");
     if(m==="INACTIVO"){guardaLocal("kpiCodigo","");guardaLocal("kpiSesion","");S.codigo="";return pantallaAcceso("Tu acceso está desactivado. Habla con RH.");}
     if(m==="SESION")return;
@@ -2448,9 +2448,18 @@ function pintarBandaPrueba(){var p=S.D&&S.D.prueba,b=$("bandaPrueba");if(!p){if(
   if(!b){b=document.createElement("div");b.id="bandaPrueba";b.style.cssText="background:#F4C04A;color:#0B3D1C;padding:8px 12px;font-size:13px;font-weight:600;text-align:center;position:sticky;top:0;z-index:50";document.body.insertBefore(b,document.body.firstChild);}
   b.innerHTML="Modo de prueba: estás viendo la app como «"+esc(p.rol)+"»"+(p.sucursal?" de "+esc(p.sucursal):"")+". Lo que guardes se marca como PRUEBA."+'<button class="btn chico" id="prVolver" style="margin-left:8px">Volver a mi usuario</button>';
   $("prVolver").onclick=salirDePrueba;}
+function esCodigoPrueba(c){return /^fffe/i.test(String(c||""));}
+function finDePrueba(){var guardado=leeLocal("kpiCodigo")||"";
+  if(guardado&&guardado!==S.codigo&&!esCodigoPrueba(guardado)){location.href=location.pathname;return true;}
+  if(!esCodigoPrueba(S.codigo))return false;
+  var v=leeJSON("kpiPruebaVuelta");if(!v||!v.codigo)return false;
+  guardaLocal("kpiAvisoVuelta","1");salirDePrueba();return true;}
+function avisoDeVuelta(){if(leeLocal("kpiAvisoVuelta")!=="1")return;guardaLocal("kpiAvisoVuelta","");
+  var d=document.createElement("div");d.id="avisoVuelta";d.className="aviso verde";d.style.cssText="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:60;max-width:92%";
+  d.textContent="La sesión de prueba terminó. Regresaste a tu usuario.";document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},7000);}
 function salirDePrueba(){var v=leeJSON("kpiPruebaVuelta");try{borrarCaches();}catch(e){}try{localStorage.removeItem("kpiPruebaVuelta");}catch(e){}
   guardaLocal("kpiCodigo",v&&v.codigo||"");guardaLocal("kpiSesion",v&&v.sesion||"");location.href=location.pathname;}
-var _ddePr=despuesDeEntrar;despuesDeEntrar=function(){_ddePr();pintarBandaPrueba();};
+var _ddePr=despuesDeEntrar;despuesDeEntrar=function(){_ddePr();pintarBandaPrueba();avisoDeVuelta();};
 if(typeof pantallaPrivacidad==="function"){var _ppPr=pantallaPrivacidad;pantallaPrivacidad=function(){var r=_ppPr.apply(this,arguments);pintarBandaPrueba();return r;};}
 function pendientesAlEntrar(){
   var d=S.D;if(!d||$("app").style.display==="none")return;
