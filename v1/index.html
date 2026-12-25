@@ -14,7 +14,7 @@ body{font-family:Montserrat,Arial,sans-serif;margin:0;background:#F3F6F3;color:#
 .marca .der{margin-left:auto;display:flex;gap:8px;align-items:center}
 .marca select{background:#0B3D1C;color:#F4C04A;border:1px solid #2A6E4F;border-radius:6px;font:700 12px Montserrat;padding:4px}
 .salir{background:transparent;border:1px solid #2A6E4F;color:#bcd6c3;border-radius:6px;font:600 11px Montserrat;padding:5px 8px;cursor:pointer}
-.quien{font-size:13px;color:#E3F3E5;margin:6px 0 8px}
+.quien{font-size:13px;color:#E3F3E5;margin:6px 0 8px}.quien .rolTag{display:inline-block;font-size:11px;font-weight:700;color:#0B3D1C;background:#F4C04A;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:1px}.quien .pto{display:block;font-size:12px;opacity:.85;margin-top:2px}
 .tabs{display:flex;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1 0 auto;border:0;padding:11px 12px;font:600 13.5px Montserrat,Arial,sans-serif;background:transparent;color:#bcd6c3;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -385,7 +385,7 @@ document.addEventListener("pointerdown",function(e){if($("app")&&$("app").contai
 document.addEventListener("keydown",function(){S.interactuo=true;},true);
 function armarApp(){
   var d=S.D;$("acceso").style.display="none";$("app").style.display="";
-  $("quien").textContent=d.nombre+" · "+d.tipo;$("ver").textContent=d.version||"";
+  $("quien").innerHTML=d.rol?esc(d.nombre)+'<span class="rolTag">'+esc(d.rol)+"</span>"+(d.puestoReal?'<span class="pto">'+esc(d.puestoReal)+"</span>":""):esc(d.nombre+" · "+d.tipo);$("ver").textContent=d.miMill?String(d.miMill).replace(/^Mi Mill v/,"Versión "):(d.version||"");
   $("anio").innerHTML=(d.anios||[]).map(function(a){return'<option'+(a===d.anio?" selected":"")+">"+a+"</option>";}).join("");
   $("anio").style.display=(d.anios||[]).length>1?"":"none";
   $("anio").onchange=function(){S.anio=Number(this.value);entrar();};
@@ -1746,7 +1746,7 @@ function pintarInicio(nota){
   var h=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
    '<div class="card"><div class="cuerpo perfilIni"><div class="fotoCaja">'+avatar(f.mini,76,iniciales(d.nombre))+
      '<label class="fotoMas" title="Cambiar mi foto">+<input type="file" accept="image/*" id="fotoIn" style="display:none"></label></div>'+
-   '<div><div class="hola">Hola, '+esc(primer)+'</div><div class="mini">'+esc(r.yo?[r.yo.puesto,r.yo.sucursal].filter(Boolean).join(" · "):d.tipo)+"</div>"+
+   '<div><div class="hola">Hola, '+esc(primer)+'</div><div class="mini">'+esc(r.yo?[r.yo.puesto,r.yo.sucursal].filter(Boolean).join(" · "):(d.puestoReal||d.rol||d.tipo))+"</div>"+
    (f.estado==="Por revisar"?'<div class="mini" style="margin-top:4px">Tu foto nueva está en revisión con RH.</div>':
     f.estado==="Rechazada"?'<div class="mini rojo" style="margin-top:4px">RH no aprobó tu foto: '+esc(f.motivo)+". Puedes subir otra.</div>":
     f.estado==="Sin foto"?'<div class="mini" style="margin-top:4px"><label for="fotoIn" style="text-decoration:underline;cursor:pointer">Agrega tu foto de perfil</label></div>':"")+
