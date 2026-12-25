@@ -399,7 +399,7 @@ function armarApp(){
   $("vista").className="wrap"+(["montos","admin","graficas","equipo","validar","mihist"].indexOf(S.tab)!==-1||(S.tab==="calificar"&&vistaCal()==="tabla")?" ancho":"");
   pintarAvisos();pintarRed();
   if(!S.tab){$("vista").innerHTML='<div class="vacio">Tu usuario todavía no tiene pantallas. Habla con RH.</div>';return;}
-  ({inicio:vInicio,lomio:vLoMio,calificar:vCalificar,equipo:vEquipo,ver:vVer,validar:vValidar,graficas:vGraf,montos:vMontos,descuentos:vDescuentos,comprobantes:vComprobantes,mihist:vMiHist,admin:vAdmin})[S.tab]();
+  ({inicio:vInicio,lomio:vLoMio,solicitudes:vSolicitudes,buzon:vBuzon,calificar:vCalificar,equipo:vEquipo,ver:vVer,validar:vValidar,graficas:vGraf,montos:vMontos,descuentos:vDescuentos,comprobantes:vComprobantes,mihist:vMiHist,admin:vAdmin})[S.tab]();
   aplicarLetra();
 }
 
@@ -1247,7 +1247,7 @@ function cuantosEnCola(){var n=0;leeCola().forEach(function(x){n+=x.personas.len
 function dos(n){return("0"+n).slice(-2);}
 function fechaCorta(t){var d=new Date(t);return dos(d.getDate())+"/"+dos(d.getMonth()+1)+" a las "+dos(d.getHours())+":"+dos(d.getMinutes());}
 function hoyISO(){var d=new Date();return d.getFullYear()+"-"+dos(d.getMonth()+1)+"-"+dos(d.getDate());}
-function borrarCaches(){try{var pre=["kpiVac_"+S.codigo,"kpiLoMio_"+S.codigo,"kpiIni_"+S.codigo,"kpiFotosEq_"+S.codigo,"kpiD_"+S.codigo,"kpiSem_"+S.codigo+"_","kpiPre_"+S.codigo];
+function borrarCaches(){try{var pre=["kpiSol_"+S.codigo,"kpiRec_"+S.codigo,"kpiCap_"+S.codigo,"kpiCons_"+S.codigo,"kpiVac_"+S.codigo,"kpiLoMio_"+S.codigo,"kpiIni_"+S.codigo,"kpiFotosEq_"+S.codigo,"kpiD_"+S.codigo,"kpiSem_"+S.codigo+"_","kpiPre_"+S.codigo];
   for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&pre.some(function(p){return k.indexOf(p)===0;}))localStorage.removeItem(k);}}catch(e){}}
 
 // ---------- Después de entrar: avisos, pendientes sin señal, recorrido, liga al historial ----------
@@ -1584,7 +1584,7 @@ function aSalud(){var l=$("av");l.innerHTML='<div class="cargando">Revisando el 
 
 // ---------- Recorrido guiado (10) ----------
 var TOUR_TXT={
- lomio:"Tus datos (puesto, sucursal, ingreso), cómo vas este mes, tus comprobantes y tus vacaciones y permisos. Si algo está mal, avísale a RH desde aquí.",
+ lomio:"Tus datos (puesto, sucursal, ingreso y contrato), cómo vas este mes, tus comprobantes, tus vacaciones y permisos y tus cartas. Si algo está mal, avísale a RH desde aquí.",
  inicio:"Avisos de la empresa y tu foto de perfil. Si un aviso pide <b>Enterado</b>, tócalo para que RH sepa que ya lo leíste.",
  calificar:"Aquí calificas cada semana de 0 a 1 (1 = cumplió). Usa <b>Todo en 1</b> y cambia solo a quien no cumplió; al final toca <b>Guardar semana</b>. Si quieres, adjunta una foto (no es obligatoria). Si se va la señal, lo calificado se queda en el celular y se manda solo cuando regrese.",
  equipo:function(d){return d.permisos.admin?"Cómo va cada equipo: cumplimiento, quién bajó y en qué KPI. Toca un nombre para ver su historial del año.":"Cómo va tu equipo: quién bajó y en qué KPI, y a quién se le vence pronto el contrato. Toca un nombre para ver su historial del año.";},
@@ -1759,9 +1759,10 @@ function elegirFoto(file){
 // ---------- Administrar › Mi Mill ----------
 function aMiMill(){
   var l=$("av");S.mmSub=S.mmSub||"avisos";
-  l.innerHTML='<div class="sub" id="mmsub">'+[["avisos","Avisos"],["fotos","Fotos por revisar"],["ligas","Ligas y NIP"]].concat(S.D.permisos.loMio!==undefined?[["privacidad","Aviso de privacidad"],["datos","Datos por corregir"]]:[]).concat(S.D.permisos.vacaciones?[["vacaciones","Vacaciones"]]:[]).concat(S.D.permisos.calendario?[["calendario","Calendario"],["accesos","Manuales y ligas"]]:[]).map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="mmv"><div class="cargando">Cargando…</div></div>';
+  l.innerHTML='<div class="sub" id="mmsub">'+[["avisos","Avisos"],["fotos","Fotos por revisar"],["ligas","Ligas y NIP"]].concat(S.D.permisos.loMio!==undefined?[["privacidad","Aviso de privacidad"],["datos","Datos por corregir"]]:[]).concat(S.D.permisos.vacaciones?[["vacaciones","Vacaciones"]]:[]).concat(S.D.permisos.constancias?[["constancias","Constancias"]]:[]).concat(S.D.permisos.calendario?[["calendario","Calendario"],["accesos","Manuales y ligas"]]:[]).map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+"</button>";}).join("")+'</div><div id="mmv"><div class="cargando">Cargando…</div></div>';
   Array.prototype.forEach.call($("mmsub").children,function(b){b.onclick=function(){S.mmSub=b.getAttribute("data-m");aMiMill();};});
   var fallo=function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";};
+  if(S.mmSub==="constancias")return api("adminConstancias",{}).then(function(r){pintarConsAdm(r);}).catch(fallo);
   if(S.mmSub==="vacaciones")return api("adminVacaciones",{}).then(function(r){pintarVacAdm(r);}).catch(fallo);
   if(S.mmSub==="calendario")return cargarCalAdm(new Date().getFullYear());
   if(S.mmSub==="accesos")return api("adminAccesos",{}).then(function(r){pintarAccAdm(r);}).catch(fallo);
@@ -1802,7 +1803,7 @@ function formAviso(a){
    '<div><label class="l">Sucursales</label><input type="text" id="aS" value="'+esc(a.sucursales)+'" placeholder="Vacío = todas" list="aSl"><datalist id="aSl">'+(r.sucursales||[]).map(function(s){return'<option value="'+esc(s)+'">';}).join("")+"</datalist></div></div>"+
    '<p class="mini">Varias sucursales: sepáralas con coma (por ejemplo: Cedros, Pomas).</p>'+
    '<div class="fila2"><div><label class="l">Se ve desde</label><input type="date" id="aD" value="'+esc(a.desde)+'"></div><div><label class="l">Se quita el</label><input type="date" id="aH" value="'+esc(a.hasta)+'"></div></div>'+
-   '<label class="chk"><input type="checkbox" id="aF"'+(a.fijado?" checked":"")+'> Fijar arriba</label><label class="chk"><input type="checkbox" id="aE"'+(a.enterado?" checked":"")+'> Pedir «Enterado» (ves quién ya lo leyó)</label>'+
+   '<label class="chk"><input type="checkbox" id="aF"'+(a.fijado?" checked":"")+'> Fijar arriba</label><label class="chk"><input type="checkbox" id="aE"'+(a.enterado?" checked":"")+'> Importante: sale al abrir la app hasta que den «Enterado» (ves quién ya lo leyó)</label><label class="chk"><input type="checkbox" id="aCo"> Mandarlo también por correo (solo a correos personales)</label>'+
    '<button class="btn full" id="aG">'+(n?"Publicar":"Guardar cambios")+'</button><div id="aM"></div></div>');
   var pintaImg=function(){$("aImg").innerHTML=img?'<img src="'+img+'" style="max-width:100%;max-height:160px;border-radius:8px;display:block;margin:4px 0"><a class="mini rojo" id="aQ" style="cursor:pointer;text-decoration:underline">Quitar</a>':
     (a.imagen&&!quitar?'<span class="mini">Tiene imagen.</span> <a class="mini rojo" id="aQ" style="cursor:pointer;text-decoration:underline">Quitar</a> · ':"")+
@@ -1812,7 +1813,7 @@ function formAviso(a){
   pintaImg();
   $("aG").onclick=function(){var b=this;b.disabled=true;msg($("aM"),"Guardando…");
     api("adminGuardarAviso",{id:a.id||"",titulo:$("aT").value,texto:$("aX").value,para:$("aP").value,sucursales:$("aS").value,desde:$("aD").value,hasta:$("aH").value,
-      fijado:$("aF").checked,enterado:$("aE").checked,imagen:img||"",conservarImagen:!img&&!!a.imagen&&!quitar})
+      fijado:$("aF").checked,enterado:$("aE").checked,porCorreo:$("aE").checked&&$("aCo").checked,imagen:img||"",conservarImagen:!img&&!!a.imagen&&!quitar})
     .then(function(x){cerrarModal();S.mm=x;pintarAvisosAdm(n?"✔ Aviso publicado.":"✔ Cambios guardados.");}).catch(function(e){b.disabled=false;msg($("aM"),e.message,"err");});};
 }
 function pintarFotosRev(nota){
@@ -1896,7 +1897,7 @@ function pintarLoMio(nota){
    '<div class="card"><div class="cuerpo perfilIni">'+avatar(f.mini,76,iniciales(p.nombre))+'<div style="flex:1">'+
    '<div class="hola" style="font-size:16px">'+esc(p.nombre)+'</div><div class="mini">'+esc([p.puesto,p.sucursal].filter(Boolean).join(" · "))+"</div>"+
    (p.ingreso?'<div class="mini">Ingresaste el '+esc(p.ingreso)+(p.antiguedad?" · "+esc(p.antiguedad):"")+"</div>":"")+
-   (p.evaluador?'<div class="mini">Te califica: '+esc(p.evaluador)+"</div>":"")+"</div></div>"+
+   (p.evaluador?'<div class="mini">Te califica: '+esc(p.evaluador)+"</div>":"")+(d.permisos.constancias?'<div class="mini" id="lmCtr"></div>':"")+"</div></div>"+
    (p.encontrado?"":'<div class="cuerpo" style="padding-top:0"><div class="aviso">Todavía no encontramos todos tus datos en la lista de personal. Si algo falta o está mal, avísale a RH aquí abajo.</div></div>')+
    "</div>";
   if(r.kpis){var a=r.kpis.actual,b=r.kpis.anterior;
@@ -1911,6 +1912,7 @@ function pintarLoMio(nota){
     (r.privacidad.aceptado?"Aceptaste la versión "+esc(String(r.privacidad.version))+" el "+esc(r.privacidad.aceptado)+".":"Versión "+esc(String(r.privacidad.version))+".")+
     '</p><button class="btn chico sec" id="lmPriv">Leerlo</button></div></div>';
   if(d.permisos.vacaciones)h+='<div id="lmVac"></div>';
+  if(d.permisos.constancias)h+='<div id="lmCons"></div>';
   h+='<div class="card"><h3>¿Algo está mal?</h3><div class="cuerpo"><p class="mini">Estos datos los lleva RH y desde aquí no se cambian. Si algo está mal, avísale a RH y lo revisa.</p>'+
    '<label class="l">¿Qué dato?</label><select id="lmDato"><option value="">Elige…</option>'+(r.opciones||[]).map(function(o){return"<option>"+esc(o)+"</option>";}).join("")+"</select>"+
    '<label class="l">¿Qué está mal o cuál es el dato correcto?</label><textarea id="lmTxt" class="ver" rows="3" maxlength="300"></textarea>'+
@@ -1928,6 +1930,7 @@ function pintarLoMio(nota){
     api("reportarDato",{dato:dt,texto:tx}).then(function(x){S.mio.datos=x.datos;guardaJSON("kpiLoMio_"+S.codigo,{t:Date.now(),r:S.mio});pintarLoMio("✔ Listo. RH revisará tu aviso.");})
     .catch(function(e){b.disabled=false;msg($("lmMsg"),esc(e.message),"err");});};
   if(d.permisos.vacaciones)cargarMisVac();
+  if(d.permisos.constancias)cargarMisCons();
 }
 
 // ---------- Administrar › Mi Mill › Aviso de privacidad ----------
@@ -2135,12 +2138,427 @@ function pintarVacAdm(r,nota){
     api("adminResponderVacaciones",{fila:Number(b.getAttribute("data-vr")),aprobar:false,nota:m}).then(function(x){pintarVacAdm(x,"Solicitud rechazada.");}).catch(function(e){b.disabled=false;alert(e.message);});};});
 }
 
+// =====================================================================
+//  MI MILL v1.12 (24 dic 2026): estatus del contrato en el perfil de «Lo mío»
+//  y carta de antigüedad para FONACOT. Se enciende con permisos.constancias.
+// =====================================================================
+function cargarMisCons(){var c=leeJSON("kpiCons_"+S.codigo);if(c&&c.r){S.cons=c.r;pintarMisCons();}
+  api("misConstancias",{}).then(function(r){S.cons=r;guardaJSON("kpiCons_"+S.codigo,{t:Date.now(),r:r});pintarMisCons();})
+  .catch(function(e){if($("lmCons")&&!S.cons)$("lmCons").innerHTML='<div class="card"><h3>Cartas y constancias</h3><div class="cuerpo"><div class="aviso rojo">'+esc(e.message)+"</div></div></div>";});}
+function tagCons(e){return'<span class="tag'+(e==="Pendiente"?" am":e==="Rechazada"||e==="Cancelada"?" gr":"")+'">'+esc(e==="Lista"?"Lista para recoger":e)+"</span>";}
+function pintarMisCons(nota){
+  var r=S.cons;if(!r)return;
+  if($("lmCtr"))$("lmCtr").innerHTML=r.contrato?"Contrato: <b>"+esc(r.contrato.texto)+"</b>":"";
+  var el=$("lmCons");if(!el)return;
+  el.innerHTML='<div class="card"><h3>Cartas y constancias</h3><div class="cuerpo">'+(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   (r.puedePedir?'<p class="mini">Si FONACOT te pide una carta de antigüedad, pídela aquí. RH la prepara, la firma y te avisa aquí mismo cuando esté lista para recoger.</p>'+
+     (r.abierta?'<p class="mini">Ya tienes una carta pedida. En cuanto RH responda la verás abajo.</p>':'<button class="btn" id="cPedir">Pedir carta para FONACOT</button>'):
+    r.contrato&&r.contrato.tramite?'<p class="mini">Por ahora tu sucursal no puede pedir cartas desde aquí. RH te avisará cuando ya se pueda.</p>':
+    '<p class="mini">Por ahora no se pueden pedir cartas desde aquí. Si necesitas una, avísale a RH.</p>')+
+   (r.solicitudes.length?'<h4 class="secIni" style="font-size:14px">Mis solicitudes</h4>'+r.solicitudes.map(function(o){
+     return'<div class="mini" style="padding:7px 0;border-bottom:1px solid #eef2ef">'+tagCons(o.estado)+" <b>"+esc(o.tipo)+"</b>"+(o.para?" · "+esc(o.para):"")+
+      "<br>Pedida el "+esc(o.solicitada)+(o.respuesta&&o.estado!=="Pendiente"?" · respuesta el "+esc(o.respuesta):"")+
+      (o.estado==="Lista"?'<br><span style="color:#0B3D1C">Ya está firmada. Pásala a recoger con RH.</span>':"")+
+      (o.nota?'<br><span style="color:#0B3D1C">RH: '+esc(o.nota)+"</span>":"")+
+      (o.estado==="Pendiente"?' <a href="#" data-cc="'+esc(o.id)+'" style="color:#9b2c2c">Cancelar</a>':"")+"</div>";}).join(""):"")+"</div></div>";
+  if($("cPedir"))$("cPedir").onclick=formConstancia;
+  Array.prototype.forEach.call(el.querySelectorAll("[data-cc]"),function(a){a.onclick=function(e){e.preventDefault();if(!confirm("¿Cancelar esta solicitud?"))return;
+    api("cancelarConstancia",{id:a.getAttribute("data-cc")}).then(function(x){S.cons=x;guardaJSON("kpiCons_"+S.codigo,{t:Date.now(),r:x});pintarMisCons("Solicitud cancelada.");}).catch(function(er){alert(er.message);});};});
+}
+function formConstancia(){
+  modal('<h3>Pedir carta para FONACOT<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+   '<p class="mini">La carta dice desde cuándo trabajas aquí, tu número de Seguridad Social y el registro patronal de la empresa. No lleva tu sueldo.</p>'+
+   '<label class="l">¿Algo que RH deba saber? (opcional)</label><input type="text" id="cPara" maxlength="120" placeholder="Ej.: la necesito para el viernes">'+
+   '<button class="btn full" id="cG">Pedir carta</button><div id="cMsg"></div></div>');
+  $("cG").onclick=function(){var b=this;b.disabled=true;msg($("cMsg"),"Mandando…");
+    api("pedirConstancia",{para:$("cPara").value}).then(function(x){cerrarModal();S.cons=x;guardaJSON("kpiCons_"+S.codigo,{t:Date.now(),r:x});pintarMisCons("✔ Listo. RH preparará tu carta y te avisará aquí.");})
+    .catch(function(e){b.disabled=false;msg($("cMsg"),esc(e.message),"err");});};
+}
+
+// ---------- Administrar › Mi Mill › Constancias ----------
+function pintarConsAdm(r,nota){
+  var l=$("mmv");if(!l)return;
+  var card=function(o){return'<div class="card"><div class="cuerpo"><b>'+esc(o.nombre)+'</b> <span class="mini">'+esc([o.sucursal,o.etapa].filter(Boolean).join(" · "))+"</span><br>"+
+    esc(o.tipo)+(o.para?'<div class="mini">Nota: '+esc(o.para)+"</div>":"")+'<div class="mini">Pedida el '+esc(o.solicitada)+"</div>"+
+    '<label class="chk" style="border:0;padding:4px 0"><input type="checkbox" data-re="'+esc(o.id)+'"> Es reingreso (agrega «a partir de su fecha de reingreso»)</label>'+
+    '<div style="margin-top:6px"><button class="btn chico" data-ca="'+esc(o.id)+'">Aprobar y armar la carta</button> <button class="btn chico rojo" data-cr="'+esc(o.id)+'">Rechazar</button></div></div></div>';};
+  var c=r.carta;
+  l.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   (c?'<div class="aviso'+(c.falta&&c.falta.length?"":" verde")+'">Carta de '+esc(c.nombre)+' lista. <a href="'+esc(ligaSegura(c.url))+'" target="_blank" rel="noopener">Abrirla para revisar e imprimir</a>'+
+     (c.falta&&c.falta.length?"<br>⚠ Le falta: "+esc(c.falta.join(", "))+". Complétalo en el documento antes de imprimir.":"")+(c.logo?"":"<br>No se pudo copiar el logo; revisa el documento.")+"</div>":"")+
+   '<p class="mini">Al aprobar, la carta se arma sola con los datos del Control de Contratos y la firmas tú: <b>'+esc(r.firma.nombre)+"</b>, "+esc(r.firma.puesto)+". Queda en Drive, carpeta Portal Mill › Constancias. La persona ve en su app que ya está lista para recoger.</p>"+
+   '<h4 class="secIni">Pendientes ('+r.pendientes.length+")</h4>"+(r.pendientes.length?r.pendientes.map(card).join(""):'<div class="vacio">No hay cartas pendientes.</div>')+
+   (r.respondidas.length?'<details style="margin-top:10px"><summary>Respondidas recientemente</summary><div class="mini">'+r.respondidas.map(function(o){
+     return tagCons(o.estado)+" "+esc(o.nombre)+(o.resp?" · "+esc(o.resp):"")+(o.respuesta?" · "+esc(o.respuesta):"")+(o.nota?" · "+esc(o.nota):"")+
+      (o.doc?' · <a href="'+esc(ligaSegura(o.doc))+'" target="_blank" rel="noopener">Carta</a>':"");}).join("<br>")+"</div></details>":"");
+  Array.prototype.forEach.call(l.querySelectorAll("[data-ca]"),function(b){b.onclick=function(){var id=b.getAttribute("data-ca"),re=l.querySelector('[data-re="'+id+'"]');
+    if(!confirm("¿Aprobar y armar la carta? Saldrá firmada a tu nombre."))return;b.disabled=true;b.textContent="Armando la carta…";
+    api("adminResponderConstancia",{id:id,aprobar:true,reingreso:!!(re&&re.checked)}).then(function(x){pintarConsAdm(x);}).catch(function(e){b.disabled=false;b.textContent="Aprobar y armar la carta";alert(e.message);});};});
+  Array.prototype.forEach.call(l.querySelectorAll("[data-cr]"),function(b){b.onclick=function(){var m=prompt("¿Por qué se rechaza? (la persona lo verá)","");if(m===null)return;b.disabled=true;
+    api("adminResponderConstancia",{id:b.getAttribute("data-cr"),aprobar:false,nota:m}).then(function(x){pintarConsAdm(x,"Solicitud rechazada.");}).catch(function(e){b.disabled=false;alert(e.message);});};});
+}
+
+// =====================================================================
+//  MI MILL v2.0 (25 dic 2026): portal unificado
+//  Colaborador: Inicio · Mi perfil · Solicitudes · Buzón. RH: Bandeja · Comunicación · Personas · Buzón.
+// =====================================================================
+TABS=[
+ {id:"inicio",t:"Inicio",si:function(p){return!!p.inicio;}},
+ {id:"lomio",t:"Mi perfil",si:function(p){return!!p.loMio;}},
+ {id:"solicitudes",t:"Solicitudes",si:function(p){return!!p.solicitudes;}},
+ {id:"calificar",t:"Calificar",si:function(p){return p.calificar;}},
+ {id:"equipo",t:function(d){return d.permisos.admin?"Equipos":"Mi equipo";},si:function(p){return p.equipo;}},
+ {id:"ver",t:"Ver calificaciones",si:function(p,d){return d.tipo!=="Contabilidad"&&d.tipo!=="Colaborador";}},
+ {id:"validar",t:"Validar mes",si:function(p,d){return d.tipo==="Evaluador";}},
+ {id:"graficas",t:"Gráficas",si:function(p,d){return d.tipo!=="Colaborador"&&d.tipo!=="Contabilidad";}},
+ {id:"montos",t:"Montos",si:function(p){return p.montos;}},
+ {id:"descuentos",t:"Descuentos",si:function(p){return p.descuentos;}},
+ {id:"comprobantes",t:"Mis comprobantes",si:function(p){return!!p.portal;}},
+ {id:"mihist",t:"Mi historial",si:function(p,d){return!!p.portal&&!!d.yo;}},
+ {id:"buzon",t:"Buzón",si:function(p){return!!p.buzon;}},
+ {id:"admin",t:"Administrar",si:function(p){return p.admin;}}
+];
+TOUR_TXT.lomio="Tus datos, tu contrato, cómo vas este mes, tus recibos de nómina, tus capacitaciones y tu aviso de privacidad.";
+TOUR_TXT.solicitudes="Aquí pides vacaciones, permisos, la carta para FONACOT o que RH corrija un dato. Todo queda en una sola lista y ves cuando RH responde.";
+TOUR_TXT.buzon="Buzón anónimo: quejas, sugerencias o felicitaciones. No se guarda tu nombre ni la hora.";
+TOUR_TXT.admin="Bandeja (todo lo que espera respuesta), Comunicación (avisos, calendario, manuales), Personas (fotos, ligas, números, recibos, capacitaciones, bajas) y lo demás del sistema.";
+function fechaHoy(){var h=new Date();return h.getFullYear()+"-"+("0"+(h.getMonth()+1)).slice(-2)+"-"+("0"+h.getDate()).slice(-2);}
+function bajarArchivo(fn,args,b){if(b)b.disabled=true;api(fn,args).then(function(x){if(b)b.disabled=false;descargar({datos:x.datos,archivo:x.nombre},x.tipo);})
+  .catch(function(e){if(b)b.disabled=false;alert(e.message);});}
+function tagSol(e){return'<span class="tag'+(e==="Pendiente"?" am":e==="Rechazada"||e==="Cancelada"?" gr":"")+'">'+esc(e)+"</span>";}
+
+// ---------- Mi perfil ----------
+function pintarLoMio(nota){
+  var v=$("vista"),r=S.mio,d=S.D;if(S.tab!=="lomio"||!r)return;
+  var p=r.perfil,f=r.foto||{},tabs=TABS.filter(function(t){return t.si(d.permisos,d);}).map(function(t){return t.id;});
+  var h=(nota?'<div class="aviso verde">'+nota+"</div>":"")+
+   '<div class="card"><div class="cuerpo perfilIni">'+avatar(f.mini,76,iniciales(p.nombre))+'<div style="flex:1">'+
+   '<div class="hola" style="font-size:16px">'+esc(p.nombre)+'</div><div class="mini">'+esc([p.puesto,p.sucursal].filter(Boolean).join(" · "))+"</div>"+
+   (p.ingreso?'<div class="mini">Ingresaste el '+esc(p.ingreso)+(p.antiguedad?" · "+esc(p.antiguedad):"")+"</div>":"")+
+   (p.evaluador?'<div class="mini">Te califica: '+esc(p.evaluador)+"</div>":"")+'<div class="mini" id="lmCtr"></div><div class="mini" id="lmNum"></div><div class="mini" id="lmCor"></div></div></div>'+
+   (p.encontrado?"":'<div class="cuerpo" style="padding-top:0"><div class="aviso">Todavía no encontramos todos tus datos en la lista de personal. Si algo falta o está mal, avísale a RH desde Solicitudes.</div></div>')+
+   "</div>";
+  if(r.kpis){var a=r.kpis.actual,b=r.kpis.anterior;
+    h+='<div class="card"><h3>Mi mes</h3><div class="cuerpo">'+
+     (a?'<p><b>'+esc(a.mes)+":</b> "+pctTxt(a.pct)+" · "+a.semanas+" de 4 semanas calificadas</p>":"")+
+     (b?'<p class="mini">'+esc(b.mes)+": "+pctTxt(b.pct)+"</p>":"")+
+     (tabs.indexOf("mihist")!==-1?'<button class="btn chico sec" id="lmHist">Ver mi historial</button>':"")+"</div></div>";}
+  if(r.comprobantes&&r.comprobantes.total){var cp=r.comprobantes;
+    h+='<div class="card"><h3>Mis comprobantes del bono</h3><div class="cuerpo"><p>'+(cp.porFirmar?"Tienes <b>"+cp.porFirmar+"</b> comprobante(s) por firmar.":"✔ Todos tus comprobantes están firmados.")+"</p>"+
+     (tabs.indexOf("comprobantes")!==-1?'<button class="btn chico sec" id="lmComp">Ver mis comprobantes</button>':"")+"</div></div>";}
+  if(d.permisos.recibos)h+='<div id="lmRec"></div>';
+  if(d.permisos.capacitaciones)h+='<div id="lmCap"></div>';
+  if(r.privacidad)h+='<div class="card"><h3>Aviso de privacidad</h3><div class="cuerpo"><p class="mini">'+
+    (r.privacidad.aceptado?"Aceptaste la versión "+esc(String(r.privacidad.version))+" el "+esc(r.privacidad.aceptado)+".":"Versión "+esc(String(r.privacidad.version))+".")+
+    '</p><button class="btn chico sec" id="lmPriv">Leerlo</button></div></div>';
+  if(d.permisos.solicitudes)h+='<div class="card"><h3>¿Algo está mal?</h3><div class="cuerpo"><p class="mini">Estos datos los lleva RH y desde aquí no se cambian. Si algo está mal, pide que lo corrijan.</p>'+
+    '<button class="btn chico sec" id="lmMal">Pedir que corrijan un dato</button></div></div>';
+  v.innerHTML=h;
+  if($("lmHist"))$("lmHist").onclick=function(){irTab("mihist");};
+  if($("lmComp"))$("lmComp").onclick=function(){irTab("comprobantes");};
+  if($("lmPriv"))$("lmPriv").onclick=verPrivacidad;
+  if($("lmMal"))$("lmMal").onclick=function(){S.solTipo="Corregir un dato";irTab("solicitudes");};
+  if(d.permisos.solicitudes)cargarSol(true);
+  if(d.permisos.recibos)cargarRecibos();
+  if(d.permisos.capacitaciones)cargarCaps();
+  if(d.conNip)api("miCorreo",{}).then(function(x){if(!$("lmCor"))return;$("lmCor").innerHTML=(x&&x.estado==="Confirmado"?"Correo personal: <b>"+esc(x.correo)+"</b> · ":"Sin correo personal · ")+
+    '<a href="#" id="lmCorC">'+(x&&x.estado==="Confirmado"?"cambiar":"agregar")+"</a>";$("lmCorC").onclick=function(e){e.preventDefault();pedirCorreoPersonal(false);};}).catch(function(){});
+  if(d.conNip)api("miNumero",{}).then(function(x){if($("lmNum"))$("lmNum").innerHTML=x?"Número de empleado: <b>"+esc(x.numero)+"</b>"+(x.estado==="Por revisar"?' <span class="tag am">RH lo está revisando</span>':""):"";}).catch(function(){});
+}
+function cargarRecibos(){var c=leeJSON("kpiRec_"+S.codigo);if(c&&c.r)pintarRecibos(c.r);
+  api("misRecibos",{}).then(function(r){guardaJSON("kpiRec_"+S.codigo,{t:Date.now(),r:r});pintarRecibos(r);}).catch(function(){});}
+function pintarRecibos(r){var el=$("lmRec");if(!el)return;var l=r.recibos||[];
+  el.innerHTML='<div class="card"><h3>Mis recibos de nómina</h3><div class="cuerpo">'+(l.length?l.slice(0,S.recTodos?60:6).map(function(o){
+    return'<div class="mini" style="padding:7px 0;border-bottom:1px solid #eef2ef;display:flex;align-items:center;gap:8px"><div style="flex:1"><b>Pago del '+esc(o.pago)+"</b><br>"+esc(o.periodo)+"</div>"+
+     (o.pdf?'<button class="btn chico" data-rp="'+esc(o.uuid)+'">PDF</button>':"")+(o.xml?'<button class="btn chico sec" data-rx="'+esc(o.uuid)+'">XML</button>':"")+"</div>";}).join("")+
+    (l.length>6&&!S.recTodos?'<a href="#" id="recMas">Ver todos ('+l.length+")</a>":""):'<p class="mini">Aquí van a aparecer tus recibos de nómina cuando RH los suba.</p>')+"</div></div>";
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rp]"),function(b){b.onclick=function(){bajarArchivo("reciboArchivo",{uuid:b.getAttribute("data-rp"),tipo:"pdf"},b);};});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rx]"),function(b){b.onclick=function(){bajarArchivo("reciboArchivo",{uuid:b.getAttribute("data-rx"),tipo:"xml"},b);};});
+  if($("recMas"))$("recMas").onclick=function(e){e.preventDefault();S.recTodos=true;pintarRecibos(r);};}
+function cargarCaps(){var c=leeJSON("kpiCap_"+S.codigo);if(c&&c.r)pintarCaps(c.r);
+  api("misCapacitaciones",{}).then(function(r){guardaJSON("kpiCap_"+S.codigo,{t:Date.now(),r:r});pintarCaps(r);}).catch(function(){});}
+function pintarCaps(r){var el=$("lmCap");if(!el)return;var l=r.capacitaciones||[];
+  el.innerHTML='<div class="card"><h3>Mis capacitaciones</h3><div class="cuerpo">'+(l.length?l.map(function(o){
+    return'<div class="mini" style="padding:7px 0;border-bottom:1px solid #eef2ef;display:flex;align-items:center;gap:8px"><div style="flex:1"><b>'+esc(o.curso)+"</b><br>"+esc(o.fecha)+
+     (o.impartio?" · "+esc(o.impartio):"")+(o.horas!==""&&o.horas!=null?" · "+esc(String(o.horas))+" h":"")+"</div>"+
+     (o.dc3?'<button class="btn chico sec" data-dc="'+esc(o.id)+'">Constancia DC-3</button>':"")+"</div>";}).join(""):'<p class="mini">Aquí verás las capacitaciones que tomes y tus constancias DC-3.</p>')+"</div></div>";
+  Array.prototype.forEach.call(el.querySelectorAll("[data-dc]"),function(b){b.onclick=function(){bajarArchivo("dc3Archivo",{id:b.getAttribute("data-dc")},b);};});}
+
+// ---------- Solicitudes ----------
+function cargarSol(soloContrato){var c=leeJSON("kpiSol_"+S.codigo);if(c&&c.r){S.sol=c.r;if(!soloContrato)pintarSol();else pintarCtr();}
+  else if(!soloContrato)$("vista").innerHTML='<div class="cargando">Cargando…</div>';
+  api("misSolicitudes",{}).then(function(r){S.sol=r;guardaJSON("kpiSol_"+S.codigo,{t:Date.now(),r:r});if(!soloContrato)pintarSol();else pintarCtr();})
+  .catch(function(e){if(!soloContrato&&!S.sol)$("vista").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";});}
+function pintarCtr(){if($("lmCtr")&&S.sol)$("lmCtr").innerHTML=S.sol.contrato?"Contrato: <b>"+esc(S.sol.contrato.texto)+"</b>":"";}
+function vSolicitudes(){cargarSol(false);}
+function pintarSol(nota){
+  var r=S.sol;if(S.tab!=="solicitudes"||!r)return;var s=r.saldo;
+  var h=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<div class="card"><div class="cuerpo">'+
+   (s?'<p>Te quedan <b>'+esc(String(s.saldo))+"</b> días de vacaciones"+(s.vence?", puedes tomarlos hasta el "+esc(s.vence):"")+".</p>"+(s.proxAniv?'<p class="mini">En tu aniversario ('+esc(s.proxAniv)+") te tocarán "+esc(String(s.diasProx))+" días.</p>":""):
+     r.enListaVacaciones?'<p class="mini">Tu saldo de vacaciones lo está confirmando RH.</p>':"")+
+   (r.contrato?'<p class="mini">Contrato: <b>'+esc(r.contrato.texto)+"</b></p>":"")+
+   '<button class="btn full" id="solNueva">+ Nueva solicitud</button>'+
+   (r.cartaAbierta?'<p class="mini">Ya tienes una carta para FONACOT pedida. Cuando RH responda la verás aquí.</p>':"")+
+   (r.cartaTramite?'<p class="mini">Por ahora tu sucursal no puede pedir la carta para FONACOT. RH te avisará cuando ya se pueda.</p>':"")+
+   (r.avisos||[]).map(function(a){return'<div class="aviso">'+esc(a)+"</div>";}).join("")+"</div></div>";
+  h+='<div class="card"><h3>Mis solicitudes</h3><div class="cuerpo">'+(r.solicitudes.length?r.solicitudes.map(function(o){
+    return'<div class="mini" style="padding:8px 0;border-bottom:1px solid #eef2ef">'+tagSol(o.estado)+" <b>"+esc(o.tipo)+"</b>"+(o.detalle?" · "+esc(o.detalle):"")+
+     (o.dias!==""&&o.dias!=null&&o.origen==="vac"?" · "+esc(String(o.dias))+" día(s) hábil(es)":"")+
+     "<br>Pedida el "+esc(o.solicitada)+(o.respuesta&&o.estado!=="Pendiente"?" · respuesta el "+esc(o.respuesta):"")+
+     (o.lista?'<br><b style="color:#0B3D1C">Tu carta está lista. Pasa a recogerla con RH.</b>':"")+
+     (o.nota?'<br><span style="color:#0B3D1C">RH: '+esc(o.nota)+"</span>":"")+
+     (o.cancelable?' <a href="#" data-sc="'+esc(o.clave)+'" style="color:#9b2c2c">Cancelar</a>':"")+"</div>";}).join(""):'<p class="mini">Todavía no tienes solicitudes.</p>')+"</div></div>";
+  $("vista").innerHTML=h;
+  $("solNueva").onclick=function(){formSolicitud(S.solTipo);};
+  Array.prototype.forEach.call($("vista").querySelectorAll("[data-sc]"),function(a){a.onclick=function(e){e.preventDefault();if(!confirm("¿Cancelar esta solicitud?"))return;
+    var o=r.solicitudes.filter(function(z){return z.clave===a.getAttribute("data-sc");})[0];
+    api("cancelarSolicitud",{origen:o.origen,fila:o.fila,id:o.id}).then(function(x){S.sol=x;guardaJSON("kpiSol_"+S.codigo,{t:Date.now(),r:x});pintarSol("Solicitud cancelada.");}).catch(function(er){alert(er.message);});};});
+  if(S.solTipo){var t=S.solTipo;S.solTipo=null;formSolicitud(t);}
+}
+function formSolicitud(tipo){
+  var r=S.sol,hoy=fechaHoy();
+  var nombreTipo=function(t){return t==="Carta de antigüedad para FONACOT"?"Carta para FONACOT":t;};
+  modal('<h3>Nueva solicitud<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small></h3><div class="cuerpo">'+
+   '<label class="l">¿Qué necesitas?</label><select id="sT">'+r.tipos.map(function(x){return"<option value=\""+esc(x)+"\""+(x===tipo?" selected":"")+">"+esc(nombreTipo(x))+"</option>";}).join("")+"</select>"+
+   '<div id="sVac"><div class="fila2"><div><label class="l">Desde</label><input type="date" id="sD" min="'+hoy+'"></div><div><label class="l">Hasta</label><input type="date" id="sH" min="'+hoy+'"></div></div>'+
+     '<label class="l">Motivo <span class="mini" id="sMo"></span></label><input type="text" id="sM" maxlength="300">'+
+     '<label class="l">¿Quién te cubre? (opcional)</label><input type="text" id="sC" maxlength="120">'+
+     '<p class="mini">RH revisa que no se cruce con tu equipo y te responde aquí mismo. Para vacaciones, pídelas con al menos un mes de anticipación.</p></div>'+
+   '<div id="sCar"><label class="l">¿Para qué la necesitas? (opcional)</label><input type="text" id="sP" maxlength="120" placeholder="Ej. crédito FONACOT">'+
+     '<p class="mini">RH la prepara y la firma. Te avisa aquí cuando esté lista para recoger.</p></div>'+
+   '<div id="sDat"><label class="l">¿Qué dato?</label><select id="sDa"><option value="">Elige…</option>'+(r.opcionesDato||[]).map(function(o){return"<option>"+esc(o)+"</option>";}).join("")+"</select>"+
+     '<label class="l">¿Qué está mal o cuál es el dato correcto?</label><textarea id="sTx" class="ver" rows="3" maxlength="300"></textarea></div>'+
+   '<button class="btn full" id="sG">Mandar solicitud</button><div id="sMsg"></div></div>');
+  var ver=function(){var t=$("sT").value,vac=t==="Vacaciones"||t.indexOf("Permiso")===0;
+    $("sVac").style.display=vac?"":"none";$("sCar").style.display=t.indexOf("Carta")===0?"":"none";$("sDat").style.display=t==="Corregir un dato"?"":"none";
+    $("sMo").textContent=t==="Vacaciones"?"(opcional)":"(obligatorio)";};
+  $("sT").onchange=ver;ver();
+  $("sD").onchange=function(){if(!$("sH").value||$("sH").value<this.value)$("sH").value=this.value;};
+  $("sG").onclick=function(){var b=this,t=$("sT").value,x={tipo:t};
+    if(t==="Vacaciones"||t.indexOf("Permiso")===0){if(!$("sD").value||!$("sH").value)return msg($("sMsg"),"Elige las fechas.","err");x.desde=$("sD").value;x.hasta=$("sH").value;x.motivo=$("sM").value;x.cubre=$("sC").value;}
+    else if(t==="Corregir un dato"){if(!$("sDa").value)return msg($("sMsg"),"Elige qué dato está mal.","err");x.dato=$("sDa").value;x.texto=$("sTx").value.trim();}
+    else x.para=$("sP").value;
+    b.disabled=true;msg($("sMsg"),"Mandando…");
+    api("nuevaSolicitud",x).then(function(y){cerrarModal();S.sol=y;guardaJSON("kpiSol_"+S.codigo,{t:Date.now(),r:y});pintarSol("✔ Listo. RH ya tiene tu solicitud y te responde aquí.");})
+    .catch(function(e){b.disabled=false;msg($("sMsg"),esc(e.message),"err");});};
+}
+
+// ---------- Buzón anónimo ----------
+function vBuzon(){
+  var d=S.D;
+  $("vista").innerHTML='<div class="card"><h3>Buzón anónimo</h3><div class="cuerpo">'+
+   '<div class="aviso verde">Es anónimo: no se guarda tu nombre, tu usuario ni la hora, solo el día. <b>No escribas nombres</b> de personas; describe la situación.</div>'+
+   '<label class="l">¿Qué quieres mandar?</label><select id="bT"><option>Queja</option><option>Sugerencia</option><option>Felicitación</option></select>'+
+   '<label class="l">¿Qué pasó?</label><textarea id="bQ" class="ver" rows="4" maxlength="2000" placeholder="Cuenta con detalle qué pasó o qué propones, para que RH lo pueda atender."></textarea>'+
+   '<label class="l">¿Cuándo?</label><input type="text" id="bC" maxlength="120" placeholder="Ej. el lunes en la mañana, desde hace un mes">'+
+   '<label class="l">¿Dónde? (opcional)</label><input type="text" id="bD" maxlength="120" placeholder="Ej. bodega, mostrador, en ruta">'+
+   '<label class="l">¿Qué te gustaría que pasara? (opcional)</label><textarea id="bS" class="ver" rows="2" maxlength="1000"></textarea>'+
+   '<button class="btn full" id="bG">Mandar al buzón</button><div id="bMsg"></div>'+
+   (d.permisos.buzonAdmin?'<p class="mini" style="margin-top:10px"><a href="#" id="bAdm">Ver los mensajes del buzón</a> (solo RH)</p>':"")+"</div></div>";
+  $("bG").onclick=function(){var b=this,q=$("bQ").value.trim();if(q.length<10)return msg($("bMsg"),"Cuenta un poco más en «¿Qué pasó?».","err");
+    if(!$("bC").value.trim())return msg($("bMsg"),"Escribe cuándo pasó (aunque sea aproximado).","err");
+    b.disabled=true;msg($("bMsg"),"Mandando…");
+    api("enviarBuzon",{tipo:$("bT").value,que:q,cuando:$("bC").value,donde:$("bD").value,deseo:$("bS").value}).then(function(){
+      $("bQ").value="";$("bC").value="";$("bD").value="";$("bS").value="";b.disabled=false;msg($("bMsg"),"✔ Gracias. Tu mensaje llegó al buzón de RH sin tu nombre.");})
+    .catch(function(e){b.disabled=false;msg($("bMsg"),esc(e.message),"err");});};
+  if($("bAdm"))$("bAdm").onclick=function(e){e.preventDefault();S.aSub="mimill";S.mmGrupo="buzon";S.mmSub="buzon";irTab("admin");};
+}
+
+// ---------- Mi equipo: ausencias aprobadas ----------
+var _vEquipoV2=vEquipo;
+vEquipo=function(){_vEquipoV2();var d=S.D;if(!d.permisos.ausenciasEquipo||!$("eres"))return;
+  var c=document.createElement("div");c.id="eAus";$("eres").parentNode.insertBefore(c,$("eres"));
+  api("ausenciasEquipo",{}).then(function(r){var el=$("eAus");if(!el||!r.tieneGente)return;var l=r.ausencias||[];
+    el.innerHTML='<div class="card"><h3>Vacaciones y permisos aprobados de tu gente</h3><div class="cuerpo">'+(l.length?l.map(function(o){
+      return'<div class="mini" style="padding:6px 0;border-bottom:1px solid #eef2ef">'+(o.hoy?'<span class="tag am">Hoy</span> ':"")+"<b>"+esc(o.nombre)+"</b> · "+esc(o.tipo)+" · "+esc(o.desde)+(o.hasta!==o.desde?" al "+esc(o.hasta):"")+"</div>";}).join(""):
+      '<p class="mini">Nadie de tu equipo tiene vacaciones o permisos aprobados en los próximos 3 meses.</p>')+"</div></div>";}).catch(function(){});};
+
+// ---------- Al entrar: avisos importantes y número de empleado ----------
+var _ddeV2=despuesDeEntrar;
+despuesDeEntrar=function(){_ddeV2();setTimeout(pendientesAlEntrar,500);};
+function pendientesAlEntrar(){
+  var d=S.D;if(!d||$("app").style.display==="none")return;
+  var ob=(d.avisosObligatorios||[]).filter(function(a){return!(S.vistos||{})[a.id];});
+  if(ob.length)return avisoObligatorio(ob[0]);
+  if(d.pedirNumero&&!S.numPedido)return pedirNumeroEmpleado();
+  if(d.pedirCorreo&&!S.corPedido)return pedirCorreoPersonal(true);
+}
+var NOTA_CORREO="Es importante que pongas tu correo personal para recibir la documentación que solicites: tu carta para FONACOT, tus recibos, tus constancias y los avisos de RH.";
+function pedirCorreoPersonal(obligatorio){
+  modal('<h3>Tu correo personal'+(obligatorio?"":'<small><a style="color:#F4C04A;cursor:pointer" onclick="cerrarModal()">Cerrar</a></small>')+'</h3><div class="cuerpo">'+
+   '<div class="aviso">'+NOTA_CORREO+"</div>"+
+   '<div id="cpPaso1"><label class="l">Correo personal (no el de tu sucursal)</label><input type="email" id="cpE" autocomplete="email" placeholder="nombre@gmail.com">'+
+   '<button class="btn full" id="cpM">Mandarme el código</button></div>'+
+   '<div id="cpPaso2" style="display:none"><p class="mini" id="cpA"></p><label class="l">Código de 6 números</label><input type="text" inputmode="numeric" id="cpK" maxlength="6" autocomplete="one-time-code">'+
+   '<button class="btn full" id="cpOk">Confirmar</button><p class="mini"><a href="#" id="cpOtro">No me llegó, mandar otro</a> · <a href="#" id="cpCam">Cambiar el correo</a></p></div>'+
+   (obligatorio?'<p class="mini" style="margin-top:8px"><a href="#" id="cpNo">No tengo correo personal</a></p>':"")+'<div id="cpMsg"></div></div>');
+  var mandar=function(b){var e=$("cpE").value.trim();if(!e)return msg($("cpMsg"),"Escribe tu correo.","err");if(b)b.disabled=true;msg($("cpMsg"),"Mandando…");
+    api("mandarCodigoCorreo",{correo:e}).then(function(x){if(b)b.disabled=false;$("cpPaso1").style.display="none";$("cpPaso2").style.display="";
+      $("cpA").innerHTML="Te mandamos un código a <b>"+esc(x.correo)+"</b>. Si no lo ves, revisa también en spam o promociones.";msg($("cpMsg"),"");})
+    .catch(function(er){if(b)b.disabled=false;msg($("cpMsg"),esc(er.message),"err");});};
+  $("cpM").onclick=function(){mandar(this);};
+  $("cpOtro").onclick=function(e){e.preventDefault();mandar(null);};
+  $("cpCam").onclick=function(e){e.preventDefault();$("cpPaso1").style.display="";$("cpPaso2").style.display="none";msg($("cpMsg"),"");};
+  $("cpOk").onclick=function(){var b=this,k=$("cpK").value.replace(/\D/g,"");if(k.length!==6)return msg($("cpMsg"),"El código son 6 números.","err");b.disabled=true;
+    api("confirmarCorreo",{codigo:k}).then(function(){S.corPedido=true;S.D.pedirCorreo=false;guardaJSON("kpiD_"+S.codigo,S.D);
+      $("cpPaso2").style.display="none";if($("cpNo"))$("cpNo").style.display="none";
+      $("cpMsg").innerHTML='<div class="ok">✔ Listo, tu correo quedó confirmado.</div><button class="btn full sec" onclick="cerrarModal();if(S.tab===\'lomio\')vLoMio();">Seguir</button>';})
+    .catch(function(er){b.disabled=false;msg($("cpMsg"),esc(er.message),"err");});};
+  if($("cpNo"))$("cpNo").onclick=function(e){e.preventDefault();if(!confirm("¿Seguro que no tienes un correo personal? RH te puede ayudar a crear uno."))return;
+    api("sinCorreoPersonal",{}).then(function(){S.corPedido=true;S.D.pedirCorreo=false;guardaJSON("kpiD_"+S.codigo,S.D);cerrarModal();}).catch(function(er){msg($("cpMsg"),esc(er.message),"err");});};
+}
+function avisoObligatorio(a){
+  modal('<h3>Aviso importante</h3><div class="cuerpo"><p><b>'+esc(a.titulo)+'</b></p><p style="white-space:pre-wrap">'+esc(a.texto)+"</p>"+
+   (a.imagen?'<div id="obImg"><div class="cargando">Cargando imagen…</div></div>':"")+
+   '<p class="mini">Léelo y toca «Enterado» para seguir. RH ve quién ya lo leyó.</p><button class="btn full" id="obOk">Enterado</button><div id="obMsg"></div></div>');
+  if(a.imagen)api("avisoImagen",{id:a.id}).then(function(x){if($("obImg"))$("obImg").innerHTML='<img style="max-width:100%;border-radius:8px" src="data:'+x.tipo+";base64,"+x.datos+'">';}).catch(function(){if($("obImg"))$("obImg").innerHTML="";});
+  $("obOk").onclick=function(){var b=this;b.disabled=true;
+    api("avisoEnterado",{id:a.id}).then(function(){S.vistos=S.vistos||{};S.vistos[a.id]=1;S.D.avisosObligatorios=(S.D.avisosObligatorios||[]).filter(function(z){return z.id!==a.id;});
+      guardaJSON("kpiD_"+S.codigo,S.D);cerrarModal();pendientesAlEntrar();})
+    .catch(function(e){b.disabled=false;msg($("obMsg"),esc(e.message),"err");});};
+}
+function pedirNumeroEmpleado(){
+  modal('<h3>Tu número de empleado</h3><div class="cuerpo"><p>Para ligar tu cuenta con tus recibos de nómina, escribe tu <b>número de empleado</b>. Viene en tu recibo de nómina.</p>'+
+   '<label class="l">Número de empleado</label><input type="text" inputmode="numeric" id="neN" maxlength="6" autocomplete="off">'+
+   '<button class="btn full" id="neG">Guardar</button><div id="neMsg"></div></div>');
+  $("neG").onclick=function(){var b=this,n=$("neN").value.replace(/\D/g,"");if(!n)return msg($("neMsg"),"Escribe tu número (solo números).","err");
+    b.disabled=true;msg($("neMsg"),"Guardando…");
+    api("guardarNumero",{numero:n}).then(function(x){S.numPedido=true;S.D.pedirNumero=false;guardaJSON("kpiD_"+S.codigo,S.D);
+      $("neMsg").innerHTML='<div class="'+(x.estado==="Validado"?"ok":"aviso")+'">'+esc(x.mensaje)+'</div><button class="btn full sec" onclick="cerrarModal();pendientesAlEntrar()">Seguir</button>';b.style.display="none";})
+    .catch(function(e){b.disabled=false;msg($("neMsg"),esc(e.message),"err");});};
+}
+
+// ---------- Encuesta de salida (liga del correo, sin entrar) ----------
+function pantallaEncuesta(token){
+  mostrarAcceso(cabezaAcceso("ENCUESTA")+'<div class="wrap"><div class="cargando">Cargando…</div></div>');
+  api("encuestaSalida",{token:token},true).then(function(r){
+    var q=function(p){if(p.tipo==="opcion")return'<label class="l">'+esc(p.texto)+'</label><select id="es_'+p.id+'"><option value="">Elige…</option>'+p.opciones.map(function(o){return"<option>"+esc(o)+"</option>";}).join("")+"</select>";
+      if(p.tipo==="escala")return'<label class="l">'+esc(p.texto)+'</label><div class="fila2" id="es_'+p.id+'">'+[1,2,3,4,5].map(function(n){return'<label class="chk"><input type="radio" name="es_'+p.id+'" value="'+n+'"> '+n+"</label>";}).join("")+"</div>";
+      return'<label class="l">'+esc(p.texto)+'</label><textarea id="es_'+p.id+'" class="ver" rows="3" maxlength="1000"></textarea>';};
+    $("acceso").innerHTML=cabezaAcceso("ENCUESTA")+'<div class="wrap"><div class="card"><h3>Gracias, '+esc(r.nombre)+'</h3><div class="cuerpo">'+
+     '<p class="mini">Gracias por el tiempo que trabajaste con nosotros. Tu opinión nos ayuda a mejorar. Tus respuestas solo las lee Recursos Humanos.</p>'+
+     r.preguntas.map(q).join("")+'<button class="btn full" id="esG">Mandar respuestas</button><div id="esMsg"></div></div></div></div>';
+    $("esG").onclick=function(){var b=this,x={};r.preguntas.forEach(function(p){if(p.tipo==="escala"){var s=document.querySelector('input[name="es_'+p.id+'"]:checked');x[p.id]=s?Number(s.value):"";}else x[p.id]=$("es_"+p.id).value;});
+      b.disabled=true;msg($("esMsg"),"Mandando…");
+      api("responderEncuestaSalida",{token:token,respuestas:x},true).then(function(){$("acceso").innerHTML=cabezaAcceso("ENCUESTA")+'<div class="wrap"><div class="card"><div class="cuerpo"><p><b>¡Gracias por tus respuestas!</b></p><p class="mini">Te deseamos mucho éxito. Recursos Humanos · Mill Portones</p></div></div></div>';})
+      .catch(function(e){b.disabled=false;msg($("esMsg"),esc(e.message),"err");});};
+  }).catch(function(e){$("acceso").innerHTML=cabezaAcceso("ENCUESTA")+'<div class="wrap"><div class="aviso">'+esc(e.message)+"</div></div>";});
+}
+
+// ---------- Administrar › Mi Mill: Bandeja · Comunicación · Personas · Buzón ----------
+var MM_GRUPOS=[["bandeja","Bandeja",[["vacaciones","Vacaciones y permisos"],["constancias","Cartas FONACOT"],["datos","Datos por corregir"]]],
+ ["comunicacion","Comunicación",[["avisos","Avisos"],["calendario","Calendario"],["accesos","Manuales y ligas"],["privacidad","Aviso de privacidad"]]],
+ ["personas","Personas",[["fotos","Fotos"],["ligas","Ligas y NIP"],["numeros","Números y correos"],["recibos","Recibos de nómina"],["capacitaciones","Capacitaciones"],["bajas","Bajas y encuesta"]]]];
+function aMiMill(){
+  var l=$("av"),d=S.D,grupos=MM_GRUPOS.concat(d.permisos.buzonAdmin?[["buzon","Buzón anónimo",[["buzon","Mensajes"]]]]:[]);
+  var g=grupos.filter(function(x){return x[0]===S.mmGrupo;})[0]||grupos[0];S.mmGrupo=g[0];
+  if(!g[2].some(function(x){return x[0]===S.mmSub;}))S.mmSub=g[2][0][0];
+  l.innerHTML='<div class="sub" id="mmsub">'+grupos.map(function(x){return'<button data-g="'+x[0]+'"'+(x[0]===S.mmGrupo?' class="on"':"")+">"+x[1]+(x[0]==="bandeja"?' <span id="mmBand"></span>':"")+"</button>";}).join("")+"</div>"+
+   (g[2].length>1?'<div class="sub" id="mmsub2" style="margin-top:-4px">'+g[2].map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+'<span data-n="'+x[0]+'"></span></button>';}).join("")+"</div>":"")+
+   '<div id="mmv"><div class="cargando">Cargando…</div></div>';
+  Array.prototype.forEach.call($("mmsub").children,function(b){b.onclick=function(){S.mmGrupo=b.getAttribute("data-g");S.mmSub="";aMiMill();};});
+  if($("mmsub2"))Array.prototype.forEach.call($("mmsub2").children,function(b){b.onclick=function(){S.mmSub=b.getAttribute("data-m");aMiMill();};});
+  var fallo=function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";};
+  api("adminBandeja",{}).then(function(r){S.band=r;if($("mmBand"))$("mmBand").innerHTML=r.pendientes?'<span class="tag am">'+r.pendientes+"</span>":"";
+    var n={vacaciones:r.vacaciones.pendientes.length,constancias:r.constancias.pendientes.length,datos:r.datos.pendientes||0,numeros:r.numerosPorRevisar||0};
+    Object.keys(n).forEach(function(k){var e=document.querySelector('[data-n="'+k+'"]');if(e&&n[k])e.innerHTML=' <span class="tag am">'+n[k]+"</span>";});}).catch(function(){});
+  var m=S.mmSub;
+  if(m==="constancias")return api("adminConstancias",{}).then(function(r){pintarConsAdm(r);}).catch(fallo);
+  if(m==="vacaciones")return api("adminVacaciones",{}).then(function(r){pintarVacAdm(r);}).catch(fallo);
+  if(m==="datos")return api("adminDatosCorregir",{}).then(function(r){pintarDatosAdm(r);}).catch(fallo);
+  if(m==="calendario")return cargarCalAdm(new Date().getFullYear());
+  if(m==="accesos")return api("adminAccesos",{}).then(function(r){pintarAccAdm(r);}).catch(fallo);
+  if(m==="privacidad")return api("adminPrivacidad",{}).then(function(r){pintarPrivAdm(r);}).catch(fallo);
+  if(m==="ligas")return api("adminLigasPortal",{}).then(pintarLigas).catch(fallo);
+  if(m==="numeros")return api("adminNumeros",{}).then(function(r){pintarNumAdm(r);}).catch(fallo);
+  if(m==="recibos")return api("adminRecibos",{}).then(function(r){pintarRecAdm(r);}).catch(fallo);
+  if(m==="capacitaciones")return api("adminCapacitaciones",{}).then(function(r){pintarCapAdm(r);}).catch(fallo);
+  if(m==="bajas")return api("adminEncuestas",{}).then(function(r){pintarBajasAdm(r);}).catch(fallo);
+  if(m==="buzon")return api("adminBuzon",{}).then(function(r){pintarBuzonAdm(r);}).catch(fallo);
+  api("adminMiMill",{}).then(function(r){S.mm=r;m==="fotos"?pintarFotosRev():pintarAvisosAdm();}).catch(fallo);
+}
+function cuentaLista(o){return Object.keys(o||{}).sort(function(a,b){return o[b]-o[a];}).map(function(k){return esc(k)+": <b>"+o[k]+"</b>";}).join(" · ");}
+function pintarNumAdm(r,nota){var el=$("mmv");
+  el.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<div class="card"><h3>Números de empleado y correos</h3><div class="cuerpo">'+
+   '<p class="mini">Correos personales confirmados: <b>'+(r.correosConfirmados||0)+"</b> de "+r.total+".</p>"+
+   ((r.sinCorreoPersonal||[]).length?'<div class="aviso"><b>Dijeron que no tienen correo personal ('+r.sinCorreoPersonal.length+'):</b> '+r.sinCorreoPersonal.map(function(c){return esc(c.nombre)+(c.sucursal?" ("+esc(c.sucursal)+")":"");}).join(", ")+". Ayúdales a crear uno y pídeles que lo agreguen en Mi perfil.</div>":"")+
+   '<h4 class="secIni" style="font-size:14px">Números por revisar</h4>'+
+   '<p class="mini">Cada colaborador escribe su número una vez. Si coincide con el de CONTPAQi en «Correos de colaboradores» queda validado solo; si no, aparece aquí. '+(r.total-r.sinRegistrar)+" de "+r.total+" ya lo registraron.</p>"+
+   (r.porRevisar.length?r.porRevisar.map(function(o){return'<div class="mini" style="padding:8px 0;border-bottom:1px solid #eef2ef"><b>'+esc(o.nombre)+"</b> escribió <b>"+esc(o.numero)+"</b>"+
+     (o.cpq?" · en CONTPAQi tiene <b>"+esc(o.cpq)+"</b>":" · sin número en CONTPAQi")+" · "+esc(o.fecha)+
+     '<br><button class="btn chico" data-nv="'+o.fila+'">Es correcto</button> <button class="btn chico sec" data-nr="'+o.fila+'">Pedírselo otra vez</button></div>';}).join(""):'<p class="mini">✔ Nada por revisar.</p>')+
+   (r.sinContpaq.length?'<h4 class="secIni" style="font-size:14px">Sin número de CONTPAQi en «Correos de colaboradores» ('+r.sinContpaq.length+')</h4><p class="mini">'+r.sinContpaq.map(function(c){return esc(c.nombre)+(c.sucursal?" ("+esc(c.sucursal)+")":"");}).join(", ")+"</p>":"")+"</div></div>";
+  Array.prototype.forEach.call(el.querySelectorAll("[data-nv],[data-nr]"),function(b){b.onclick=function(){var v=b.hasAttribute("data-nv");b.disabled=true;
+    api("adminNumeroEstado",{fila:Number(b.getAttribute(v?"data-nv":"data-nr")),accion:v?"validar":"rechazar"}).then(function(x){pintarNumAdm(x,v?"✔ Validado.":"Se le volverá a pedir al entrar.");}).catch(function(e){b.disabled=false;alert(e.message);});};});}
+function pintarRecAdm(r,nota){var el=$("mmv"),u=r.ultima,a=r.ahora||(u&&u.r);
+  el.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<div class="card"><h3>Recibos de nómina</h3><div class="cuerpo">'+
+   '<p class="mini">Sube los PDF y XML de CONTPAQi (con el mismo nombre) a la carpeta <b>Portal Mill › Recibos · por acomodar</b> del Drive de Talento Humano. La app lee el número de empleado del XML y los pasa a la carpeta de cada persona. Cada quien ve los suyos en Mi perfil.</p>'+
+   "<p>Recibos acomodados: <b>"+r.total+"</b>"+(u?'<br><span class="mini">Última vez: '+esc(u.fecha)+"</span>":"")+"</p>"+
+   (a?"<p class=\"mini\">"+a.acomodados+" acomodado(s), "+a.repetidos+" repetido(s) (a «Recibos · repetidos»)"+(a.sinAcomodar.length?", "+a.sinAcomodar.length+" sin acomodar":"")+".</p>"+
+     (a.sinAcomodar.length?'<div class="aviso"><b>Se quedaron en la carpeta de entrada:</b><br>'+a.sinAcomodar.map(function(x){return esc(x.archivo)+": "+esc(x.motivo);}).join("<br>")+"</div>":""):"")+
+   '<button class="btn" id="recAc">Acomodar ahora</button> '+
+   (r.diario===true?'<span class="mini">✔ Se acomodan solos cada mañana a las 7.</span>':'<button class="btn sec" id="recDi">Acomodar solos cada mañana</button>')+"</div></div>";
+  $("recAc").onclick=function(){var b=this;b.disabled=true;b.textContent="Acomodando…";api("adminAcomodarRecibos",{}).then(function(x){pintarRecAdm(x,"✔ Listo.");}).catch(function(e){b.disabled=false;b.textContent="Acomodar ahora";alert(e.message);});};
+  if($("recDi"))$("recDi").onclick=function(){var b=this;b.disabled=true;api("adminDisparadorDiario",{}).then(function(x){pintarRecAdm(x,"✔ Cada mañana a las 7 se acomodan los recibos y sale el correo del buzón.");}).catch(function(e){b.disabled=false;alert(e.message);});};}
+function pintarCapAdm(r,nota){var el=$("mmv");
+  el.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<div class="card"><h3>Capturar capacitación</h3><div class="cuerpo">'+
+   '<label class="l">Capacitación</label><input type="text" id="cpC" list="cpL" maxlength="150"><datalist id="cpL">'+r.cursos.map(function(c){return'<option value="'+esc(c)+'">';}).join("")+"</datalist>"+
+   '<div class="fila2"><div><label class="l">Fecha</label><input type="date" id="cpF"></div><div><label class="l">Horas (opcional)</label><input type="number" id="cpH" min="1" max="200"></div></div>'+
+   '<label class="l">¿Quién la dio? (opcional)</label><input type="text" id="cpI" maxlength="120">'+
+   '<label class="l">Personas</label><input type="text" id="cpB" placeholder="Buscar"><div id="cpP" style="max-height:220px;overflow:auto;border:1px solid #e3e8e4;border-radius:8px;padding:6px">'+
+     r.personas.map(function(n){return'<label class="chk" style="display:block"><input type="checkbox" value="'+esc(n)+'"> '+esc(n)+"</label>";}).join("")+"</div>"+
+   '<label class="l">Constancia DC-3 en PDF (opcional, solo si eliges a una persona)</label><input type="file" id="cpD" accept="application/pdf">'+
+   '<button class="btn full" id="cpG">Guardar</button><div id="cpMsg"></div></div></div>'+
+   '<div class="card"><h3>Historial ('+r.total+')</h3><div class="cuerpo">'+(r.capacitaciones.length?r.capacitaciones.map(function(o){
+     return'<div class="mini" style="padding:6px 0;border-bottom:1px solid #eef2ef"><b>'+esc(o.nombre)+"</b> · "+esc(o.curso)+" · "+esc(o.fecha)+(o.impartio?" · "+esc(o.impartio):"")+
+      (o.dc3?' · <a href="#" data-cv="'+esc(o.id)+'">DC-3</a>':' · <label style="text-decoration:underline;cursor:pointer">subir DC-3<input type="file" accept="application/pdf" data-cu="'+esc(o.id)+'" style="display:none"></label>')+
+      ' · <a href="#" data-cb="'+esc(o.id)+'" style="color:#9b2c2c">Quitar</a></div>';}).join(""):'<p class="mini">Todavía no hay capacitaciones capturadas.</p>')+"</div></div>";
+  $("cpB").oninput=function(){var q=this.value.toLowerCase();Array.prototype.forEach.call($("cpP").children,function(l){l.style.display=l.textContent.toLowerCase().indexOf(q)!==-1?"block":"none";});};
+  var leerPdf=function(f,cb){if(!f)return cb("");if(f.size>3000000)return alert("El PDF es muy grande (máximo 3 MB).");var fr=new FileReader();fr.onload=function(){cb(String(fr.result).split(",")[1]);};fr.readAsDataURL(f);};
+  $("cpG").onclick=function(){var b=this,ns=Array.prototype.filter.call($("cpP").querySelectorAll("input:checked"),function(){return true;}).map(function(i){return i.value;});
+    leerPdf($("cpD").files[0],function(pdf){b.disabled=true;msg($("cpMsg"),"Guardando…");
+      api("adminGuardarCapacitacion",{curso:$("cpC").value,fecha:$("cpF").value,horas:$("cpH").value,impartio:$("cpI").value,nombres:ns,dc3:pdf}).then(function(x){pintarCapAdm(x,"✔ Capturada para "+ns.length+" persona(s).");})
+      .catch(function(e){b.disabled=false;msg($("cpMsg"),esc(e.message),"err");});});};
+  Array.prototype.forEach.call(el.querySelectorAll("[data-cv]"),function(a){a.onclick=function(e){e.preventDefault();bajarArchivo("dc3Archivo",{id:a.getAttribute("data-cv")});};});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-cu]"),function(i){i.onchange=function(){leerPdf(i.files[0],function(pdf){api("adminCapacitacionDc3",{id:i.getAttribute("data-cu"),dc3:pdf}).then(function(x){pintarCapAdm(x,"✔ Constancia subida.");}).catch(function(e){alert(e.message);});});};});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-cb]"),function(a){a.onclick=function(e){e.preventDefault();if(!confirm("¿Quitar esta capacitación del historial?"))return;
+    api("adminBorrarCapacitacion",{id:a.getAttribute("data-cb")}).then(function(x){pintarCapAdm(x,"Se quitó del historial.");}).catch(function(er){alert(er.message);});};});}
+function pintarBajasAdm(r,nota){var el=$("mmv");
+  el.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<div class="card"><h3>Dar de baja en el portal</h3><div class="cuerpo">'+
+   '<p class="mini">Al dar de baja, su liga deja de servir.'+(r.envioActivo?" Si tiene correo propio, le llega el agradecimiento con la encuesta de salida.":" El correo con la encuesta está <b>apagado</b>.")+"</p>"+
+   '<label class="l">Persona</label><select id="bjP"><option value="">Elige…</option>'+r.personas.filter(function(p){return p.activo;}).map(function(p){return'<option value="'+p.fila+'">'+esc(p.nombre)+(p.sucursal?" · "+esc(p.sucursal):"")+(p.correoPropio?"":" (sin correo propio)")+"</option>";}).join("")+"</select>"+
+   '<button class="btn" id="bjG">Dar de baja</button><div id="bjMsg"></div>'+
+   (r.personas.some(function(p){return!p.activo;})?'<h4 class="secIni" style="font-size:14px">Dadas de baja</h4><p class="mini">'+r.personas.filter(function(p){return!p.activo;}).map(function(p){return esc(p.nombre)+' <a href="#" data-re="'+p.fila+'">reactivar</a>';}).join(" · ")+"</p>":"")+"</div></div>"+
+   '<div class="card"><h3>Encuesta de salida por correo</h3><div class="cuerpo"><label class="chk"><input type="checkbox" id="bjOn"'+(r.envioActivo?" checked":"")+"> Mandar el agradecimiento con la encuesta al dar de baja</label>"+
+   '<details><summary class="mini">Ver el correo y las preguntas</summary><p class="mini"><b>Asunto:</b> '+esc(r.correo.asunto)+"</p>"+r.correo.lineas.map(function(x){return'<p class="mini">'+esc(x)+"</p>";}).join("")+
+   '<p class="mini">[Botón «Contestar la encuesta»]</p><ol class="mini">'+r.preguntas.map(function(p){return"<li>"+esc(p.texto)+(p.opciones?" ("+esc(p.opciones.join(", "))+")":p.tipo==="escala"?" (1 a 5)":"")+"</li>";}).join("")+"</ol></details></div></div>"+
+   '<div class="card"><h3>Respuestas ('+r.respuestas.length+')</h3><div class="cuerpo">'+(r.respuestas.length?'<p class="mini">Por motivo: '+cuentaLista(r.porMotivo)+"<br>Por sucursal: "+cuentaLista(r.porSucursal)+"</p>"+
+     r.respuestas.map(function(o){return'<div class="mini" style="padding:7px 0;border-bottom:1px solid #eef2ef"><b>'+esc(o.nombre)+"</b> · "+esc(o.sucursal)+" · "+esc(o.fecha)+"<br>Motivo: <b>"+esc(o.motivo)+"</b> · Experiencia "+esc(String(o.exp))+"/5 · Jefe "+esc(String(o.jefe))+"/5 · ¿Recomendaría? "+esc(o.recom)+
+       (o.gusto?"<br>Le gustó: "+esc(o.gusto):"")+(o.cambio?"<br>Cambiaría: "+esc(o.cambio):"")+"</div>";}).join(""):'<p class="mini">Todavía no hay respuestas.</p>')+
+   (r.bajas.length?'<h4 class="secIni" style="font-size:14px">Bajas recientes</h4>'+r.bajas.map(function(b){return'<div class="mini">'+esc(b.fecha)+" · <b>"+esc(b.nombre)+"</b> · "+esc(b.correo)+"</div>";}).join(""):"")+"</div></div>";
+  $("bjG").onclick=function(){var b=this,f=$("bjP").value;if(!f)return msg($("bjMsg"),"Elige a la persona.","err");
+    if(!confirm("¿Dar de baja a "+$("bjP").selectedOptions[0].textContent+" en el portal? Su liga dejará de servir."))return;b.disabled=true;
+    api("adminDarBaja",{fila:Number(f)}).then(function(x){pintarBajasAdm(x,"✔ Dada de baja. Correo: "+esc(x.envio)+".");}).catch(function(e){b.disabled=false;msg($("bjMsg"),esc(e.message),"err");});};
+  $("bjOn").onchange=function(){var on=this.checked;if(on&&!confirm("¿Encender el correo con la encuesta de salida? Se mandará a cada persona que des de baja y tenga correo propio."))return(this.checked=false);
+    api("adminEnvioEncuesta",{activo:on}).then(function(x){pintarBajasAdm(x,on?"✔ Correo de la encuesta encendido.":"Correo de la encuesta apagado.");}).catch(function(e){alert(e.message);});};
+  Array.prototype.forEach.call(el.querySelectorAll("[data-re]"),function(a){a.onclick=function(e){e.preventDefault();api("adminReactivar",{fila:Number(a.getAttribute("data-re"))}).then(function(x){pintarBajasAdm(x,"✔ Reactivada.");}).catch(function(er){alert(er.message);});};});}
+function pintarBuzonAdm(r,nota){var el=$("mmv");
+  el.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<div class="card"><h3>Buzón anónimo</h3><div class="cuerpo">'+
+   '<p class="mini">Solo lo ven las personas de «Portal: quién ve el buzón». No trae nombre ni hora; las sucursales con pocas personas salen como «Sucursal con pocas personas». Cada mañana llega un correo con lo nuevo.'+(r.liga?' <a href="'+esc(r.liga)+'" target="_blank" rel="noopener">Abrir la hoja</a>':"")+"</p>"+
+   (r.mensajes.length?'<p class="mini">Nuevos: <b>'+r.nuevos+"</b><br>Por tipo: "+cuentaLista(r.porTipo)+"<br>Por sucursal: "+cuentaLista(r.porSucursal)+"</p>":'<p class="mini">Todavía no hay mensajes.</p>')+"</div></div>"+
+   r.mensajes.map(function(o){return'<div class="card"><div class="cuerpo"><p class="mini">'+tagSol(o.estado==="Nuevo"?"Pendiente":o.estado)+" <b>"+esc(o.tipo)+"</b> · "+esc(o.dia)+" · "+esc(o.sucursal)+"</p>"+
+     "<p><b>¿Qué pasó?</b> "+esc(o.que)+'</p><p class="mini"><b>¿Cuándo?</b> '+esc(o.cuando)+(o.donde?" · <b>¿Dónde?</b> "+esc(o.donde):"")+"</p>"+(o.deseo?'<p class="mini"><b>Le gustaría:</b> '+esc(o.deseo)+"</p>":"")+
+     '<div class="fila2"><div><select data-be="'+o.fila+'">'+r.estados.map(function(s){return"<option"+(s===o.estado?" selected":"")+">"+s+"</option>";}).join("")+'</select></div><div><input type="text" data-bn="'+o.fila+'" value="'+esc(o.nota)+'" placeholder="Nota de RH (opcional)" maxlength="500"></div><div style="flex:0"><button class="btn chico" data-bg="'+o.fila+'">Guardar</button></div></div></div></div>';}).join("");
+  Array.prototype.forEach.call(el.querySelectorAll("[data-bg]"),function(b){b.onclick=function(){var f=b.getAttribute("data-bg");b.disabled=true;
+    api("adminBuzonEstado",{fila:Number(f),estado:el.querySelector('[data-be="'+f+'"]').value,nota:el.querySelector('[data-bn="'+f+'"]').value}).then(function(x){pintarBuzonAdm(x,"✔ Guardado.");}).catch(function(e){b.disabled=false;alert(e.message);});};});}
+
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
 (function(){var q=new URLSearchParams(location.search),h=q.get("h");if(!h||h.indexOf("|")<1)return;var i=h.indexOf("|");S.irHist={puesto:h.slice(0,i),nombre:h.slice(i+1)};
   q.delete("h");var t=q.toString();history.replaceState(null,"",location.pathname+(t?"?"+t:""));})();
 S.codigo=leerCodigo();S.sesion=leeLocal("kpiSesion");
-var RECIBI=new URLSearchParams(location.search).get("recibi");
-if(RECIBI)pantallaRecibi(RECIBI);
+var RECIBI=new URLSearchParams(location.search).get("recibi"),ENCUESTA=new URLSearchParams(location.search).get("encuesta");
+if(ENCUESTA)pantallaEncuesta(ENCUESTA);
+else if(RECIBI)pantallaRecibi(RECIBI);
 else if(API.indexOf("PEGAR_AQUI")===0){document.body.innerHTML='<div class="wrap"><div class="aviso rojo">Falta poner la liga del script en la página.</div></div>';}
 else entrar();
 </script></body></html>
