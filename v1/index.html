@@ -2288,6 +2288,7 @@ function pintarLoMio(nota){
   if(r.comprobantes&&r.comprobantes.total){var cp=r.comprobantes;
     h+='<div class="card"><h3>Mis comprobantes del bono</h3><div class="cuerpo"><p>'+(cp.porFirmar?"Tienes <b>"+cp.porFirmar+"</b> comprobante(s) por firmar.":"✔ Todos tus comprobantes están firmados.")+"</p>"+
      (tabs.indexOf("comprobantes")!==-1?'<button class="btn chico sec" id="lmComp">Ver mis comprobantes</button>':"")+"</div></div>";}
+  h+='<div id="lmDonde"></div>';
   if(d.permisos.recibos)h+='<div id="lmRec"></div>';
   if(d.permisos.capacitaciones)h+='<div id="lmCap"></div>';
   if(r.privacidad)h+='<div class="card"><h3>Aviso de privacidad</h3><div class="cuerpo"><p class="mini">'+
@@ -2303,10 +2304,22 @@ function pintarLoMio(nota){
   if(d.permisos.solicitudes)cargarSol(true);
   if(d.permisos.recibos)cargarRecibos();
   if(d.permisos.capacitaciones)cargarCaps();
-  if(d.conNip)api("miCorreo",{}).then(function(x){if(!$("lmCor"))return;$("lmCor").innerHTML=(x&&x.estado==="Confirmado"?"Correo personal: <b>"+esc(x.correo)+"</b> · ":"Sin correo personal · ")+
-    '<a href="#" id="lmCorC">'+(x&&x.estado==="Confirmado"?"cambiar":"agregar")+"</a>";$("lmCorC").onclick=function(e){e.preventDefault();pedirCorreoPersonal(false);};}).catch(function(){});
-  if(d.conNip)api("miNumero",{}).then(function(x){if($("lmNum"))$("lmNum").innerHTML=x?"Número de empleado: <b>"+esc(x.numero)+"</b>"+(x.estado==="Por revisar"?' <span class="tag am">RH lo está revisando</span>':""):"";}).catch(function(){});
+  api("misCorreos",{}).then(pintarMisCorreos).catch(function(){});
+  api("miNumero",{}).then(function(x){if($("lmNum"))$("lmNum").innerHTML=x?"Número de empleado: <b>"+esc(x.numero)+"</b>"+(x.estado==="Por revisar"?' <span class="tag am">RH lo está revisando</span>':""):"";}).catch(function(){});
 }
+function pintarMisCorreos(x,nota){if(!x||!x.pedirle||!$("lmCor"))return;
+  $("lmCor").innerHTML=(x.estado==="Confirmado"?"Correo personal: <b>"+esc(x.personal)+"</b> · ":"Sin correo personal · ")+
+    '<a href="#" id="lmCorC">'+(x.estado==="Confirmado"?"cambiar":"agregar")+"</a>"+(x.empresa?'<br>Correo de trabajo: <b>'+esc(x.empresa)+"</b>":"");
+  $("lmCorC").onclick=function(e){e.preventDefault();pedirCorreoPersonal(false);};
+  var el=$("lmDonde");if(!el)return;if(!x.puedeElegir){el.innerHTML="";return;}
+  var et={Personal:"En mi correo personal",Empresa:"En mi correo de trabajo","Los dos":"En los dos"};
+  el.innerHTML='<div class="card"><h3>¿Dónde quieres recibir tus correos?</h3><div class="cuerpo">'+(nota?'<div class="ok">'+nota+"</div>":"")+
+    '<p class="mini">Aquí te llegan los avisos de RH y la documentación que pidas. Si tu correo de trabajo lo comparten otras personas, mejor elige el personal.</p>'+
+    x.opciones.map(function(o){return'<label class="chk"><input type="radio" name="lmRcb" value="'+esc(o)+'"'+(x.recibir===o?" checked":"")+"> "+et[o]+
+      (o==="Personal"?' <span class="mini">('+esc(x.personal)+")</span>":o==="Empresa"?' <span class="mini">('+esc(x.empresa)+")</span>":"")+"</label>";}).join("")+
+    '<button class="btn chico" id="lmRcbG">Guardar</button><div id="lmRcbM"></div></div></div>';
+  $("lmRcbG").onclick=function(){var b=this,s=document.querySelector('input[name="lmRcb"]:checked');if(!s)return;b.disabled=true;
+    api("guardarRecibir",{recibir:s.value}).then(function(y){pintarMisCorreos(y,"✔ Guardado.");}).catch(function(e){b.disabled=false;msg($("lmRcbM"),esc(e.message),"err");});};}
 function cargarRecibos(){var c=leeJSON("kpiRec_"+S.codigo);if(c&&c.r)pintarRecibos(c.r);
   api("misRecibos",{}).then(function(r){guardaJSON("kpiRec_"+S.codigo,{t:Date.now(),r:r});pintarRecibos(r);}).catch(function(){});}
 function pintarRecibos(r){var el=$("lmRec");if(!el)return;var l=r.recibos||[];
@@ -2418,6 +2431,27 @@ vEquipo=function(){_vEquipoV2();var d=S.D;if(!d.permisos.ausenciasEquipo||!$("er
 // ---------- Al entrar: avisos importantes y número de empleado ----------
 var _ddeV2=despuesDeEntrar;
 despuesDeEntrar=function(){_ddeV2();setTimeout(pendientesAlEntrar,500);};
+// ---------- Modo de prueba («ver como») ----------
+function pintarPrueba(nota){var el=$("mmv"),sucs=(S.D&&S.D.sucursales)||[];
+  el.innerHTML=(nota?'<div class="aviso verde">'+nota+"</div>":"")+'<div class="card"><h3>Ver la app como otra persona</h3><div class="cuerpo">'+
+   '<p class="mini">Entras como una persona de prueba. Lo que guardes lleva el nombre «PRUEBA · …» y los avisos a RH te llegan solo a ti. No se califica, no se piden vacaciones ni cartas y no se suben fotos. La sesión de prueba dura 2 horas.</p>'+
+   '<label class="l">Sucursal (para colaborador y jefe de equipo)</label>'+(sucs.length?'<select id="prS"><option value="">Sin sucursal</option>'+sucs.map(function(x){return"<option>"+esc(x)+"</option>";}).join("")+"</select>":'<input type="text" id="prS" placeholder="Por ejemplo, Pomas GDL">')+
+   '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn chico" data-pr="colaborador">Como colaborador</button><button class="btn chico" data-pr="jefe">Como jefe de equipo</button><button class="btn chico" data-pr="evaluador">Como evaluador</button></div><div id="prMsg"></div></div></div>'+
+   '<div class="card"><h3>Borrar datos de prueba</h3><div class="cuerpo"><p class="mini">Quita lo que guardaron las personas de prueba (solicitudes, números, correos, avisos leídos y mensajes del buzón marcados [PRUEBA]) y cierra sus sesiones. No toca nada real.</p><button class="btn chico sec" id="prB">Borrar datos de prueba</button><div id="prBM"></div></div></div>';
+  Array.prototype.forEach.call(el.querySelectorAll("[data-pr]"),function(b){b.onclick=function(){b.disabled=true;msg($("prMsg"),"Entrando…");
+    api("adminModoPrueba",{tipo:b.getAttribute("data-pr"),sucursal:$("prS").value}).then(function(r){
+      guardaJSON("kpiPruebaVuelta",{codigo:S.codigo,sesion:S.sesion});guardaLocal("kpiCodigo",r.codigo);guardaLocal("kpiSesion",r.sesion);location.href=location.pathname;})
+    .catch(function(e){b.disabled=false;msg($("prMsg"),esc(e.message),"err");});};});
+  $("prB").onclick=function(){if(!confirm("¿Borrar todo lo de prueba?"))return;var b=this;b.disabled=true;
+    api("adminBorrarPrueba",{}).then(function(r){pintarPrueba("✔ Listo, se borraron "+r.borrados+" renglón(es) de prueba.");}).catch(function(e){b.disabled=false;msg($("prBM"),esc(e.message),"err");});};}
+function pintarBandaPrueba(){var p=S.D&&S.D.prueba,b=$("bandaPrueba");if(!p){if(b)b.parentNode.removeChild(b);return;}
+  if(!b){b=document.createElement("div");b.id="bandaPrueba";b.style.cssText="background:#F4C04A;color:#0B3D1C;padding:8px 12px;font-size:13px;font-weight:600;text-align:center;position:sticky;top:0;z-index:50";document.body.insertBefore(b,document.body.firstChild);}
+  b.innerHTML="Modo de prueba: estás viendo la app como «"+esc(p.rol)+"»"+(p.sucursal?" de "+esc(p.sucursal):"")+". Lo que guardes se marca como PRUEBA."+'<button class="btn chico" id="prVolver" style="margin-left:8px">Volver a mi usuario</button>';
+  $("prVolver").onclick=salirDePrueba;}
+function salirDePrueba(){var v=leeJSON("kpiPruebaVuelta");try{borrarCaches();}catch(e){}try{localStorage.removeItem("kpiPruebaVuelta");}catch(e){}
+  guardaLocal("kpiCodigo",v&&v.codigo||"");guardaLocal("kpiSesion",v&&v.sesion||"");location.href=location.pathname;}
+var _ddePr=despuesDeEntrar;despuesDeEntrar=function(){_ddePr();pintarBandaPrueba();};
+if(typeof pantallaPrivacidad==="function"){var _ppPr=pantallaPrivacidad;pantallaPrivacidad=function(){var r=_ppPr.apply(this,arguments);pintarBandaPrueba();return r;};}
 function pendientesAlEntrar(){
   var d=S.D;if(!d||$("app").style.display==="none")return;
   var ob=(d.avisosObligatorios||[]).filter(function(a){return!(S.vistos||{})[a.id];});
@@ -2442,12 +2476,12 @@ function pedirCorreoPersonal(obligatorio){
   $("cpOtro").onclick=function(e){e.preventDefault();mandar(null);};
   $("cpCam").onclick=function(e){e.preventDefault();$("cpPaso1").style.display="";$("cpPaso2").style.display="none";msg($("cpMsg"),"");};
   $("cpOk").onclick=function(){var b=this,k=$("cpK").value.replace(/\D/g,"");if(k.length!==6)return msg($("cpMsg"),"El código son 6 números.","err");b.disabled=true;
-    api("confirmarCorreo",{codigo:k}).then(function(){S.corPedido=true;S.D.pedirCorreo=false;guardaJSON("kpiD_"+S.codigo,S.D);
+    api("confirmarCorreo",{codigo:k}).then(function(){S.corPedido=true;S.D.pedirCorreo=false;if(S.codigo)guardaJSON("kpiD_"+S.codigo,S.D);
       $("cpPaso2").style.display="none";if($("cpNo"))$("cpNo").style.display="none";
       $("cpMsg").innerHTML='<div class="ok">✔ Listo, tu correo quedó confirmado.</div><button class="btn full sec" onclick="cerrarModal();if(S.tab===\'lomio\')vLoMio();">Seguir</button>';})
     .catch(function(er){b.disabled=false;msg($("cpMsg"),esc(er.message),"err");});};
   if($("cpNo"))$("cpNo").onclick=function(e){e.preventDefault();if(!confirm("¿Seguro que no tienes un correo personal? RH te puede ayudar a crear uno."))return;
-    api("sinCorreoPersonal",{}).then(function(){S.corPedido=true;S.D.pedirCorreo=false;guardaJSON("kpiD_"+S.codigo,S.D);cerrarModal();}).catch(function(er){msg($("cpMsg"),esc(er.message),"err");});};
+    api("sinCorreoPersonal",{}).then(function(){S.corPedido=true;S.D.pedirCorreo=false;if(S.codigo)guardaJSON("kpiD_"+S.codigo,S.D);cerrarModal();}).catch(function(er){msg($("cpMsg"),esc(er.message),"err");});};
 }
 function avisoObligatorio(a){
   modal('<h3>Aviso importante</h3><div class="cuerpo"><p><b>'+esc(a.titulo)+'</b></p><p style="white-space:pre-wrap">'+esc(a.texto)+"</p>"+
@@ -2456,7 +2490,7 @@ function avisoObligatorio(a){
   if(a.imagen)api("avisoImagen",{id:a.id}).then(function(x){if($("obImg"))$("obImg").innerHTML='<img style="max-width:100%;border-radius:8px" src="data:'+x.tipo+";base64,"+x.datos+'">';}).catch(function(){if($("obImg"))$("obImg").innerHTML="";});
   $("obOk").onclick=function(){var b=this;b.disabled=true;
     api("avisoEnterado",{id:a.id}).then(function(){S.vistos=S.vistos||{};S.vistos[a.id]=1;S.D.avisosObligatorios=(S.D.avisosObligatorios||[]).filter(function(z){return z.id!==a.id;});
-      guardaJSON("kpiD_"+S.codigo,S.D);cerrarModal();pendientesAlEntrar();})
+      if(S.codigo)guardaJSON("kpiD_"+S.codigo,S.D);cerrarModal();pendientesAlEntrar();})
     .catch(function(e){b.disabled=false;msg($("obMsg"),esc(e.message),"err");});};
 }
 function pedirNumeroEmpleado(){
@@ -2465,7 +2499,7 @@ function pedirNumeroEmpleado(){
    '<button class="btn full" id="neG">Guardar</button><div id="neMsg"></div></div>');
   $("neG").onclick=function(){var b=this,n=$("neN").value.replace(/\D/g,"");if(!n)return msg($("neMsg"),"Escribe tu número (solo números).","err");
     b.disabled=true;msg($("neMsg"),"Guardando…");
-    api("guardarNumero",{numero:n}).then(function(x){S.numPedido=true;S.D.pedirNumero=false;guardaJSON("kpiD_"+S.codigo,S.D);
+    api("guardarNumero",{numero:n}).then(function(x){S.numPedido=true;S.D.pedirNumero=false;if(S.codigo)guardaJSON("kpiD_"+S.codigo,S.D);
       $("neMsg").innerHTML='<div class="'+(x.estado==="Validado"?"ok":"aviso")+'">'+esc(x.mensaje)+'</div><button class="btn full sec" onclick="cerrarModal();pendientesAlEntrar()">Seguir</button>';b.style.display="none";})
     .catch(function(e){b.disabled=false;msg($("neMsg"),esc(e.message),"err");});};
 }
@@ -2492,7 +2526,7 @@ var MM_GRUPOS=[["bandeja","Bandeja",[["vacaciones","Vacaciones y permisos"],["co
  ["comunicacion","Comunicación",[["avisos","Avisos"],["calendario","Calendario"],["accesos","Manuales y ligas"],["privacidad","Aviso de privacidad"]]],
  ["personas","Personas",[["fotos","Fotos"],["ligas","Ligas y NIP"],["numeros","Números y correos"],["recibos","Recibos de nómina"],["capacitaciones","Capacitaciones"],["bajas","Bajas y encuesta"]]]];
 function aMiMill(){
-  var l=$("av"),d=S.D,grupos=MM_GRUPOS.concat(d.permisos.buzonAdmin?[["buzon","Buzón anónimo",[["buzon","Mensajes"]]]]:[]);
+  var l=$("av"),d=S.D,grupos=MM_GRUPOS.concat(d.permisos.buzonAdmin?[["buzon","Buzón anónimo",[["buzon","Mensajes"]]]]:[]).concat(d.permisos.modoPrueba?[["prueba","Modo de prueba",[["prueba","Ver como"]]]]:[]);
   var g=grupos.filter(function(x){return x[0]===S.mmGrupo;})[0]||grupos[0];S.mmGrupo=g[0];
   if(!g[2].some(function(x){return x[0]===S.mmSub;}))S.mmSub=g[2][0][0];
   l.innerHTML='<div class="sub" id="mmsub">'+grupos.map(function(x){return'<button data-g="'+x[0]+'"'+(x[0]===S.mmGrupo?' class="on"':"")+">"+x[1]+(x[0]==="bandeja"?' <span id="mmBand"></span>':"")+"</button>";}).join("")+"</div>"+
@@ -2505,6 +2539,7 @@ function aMiMill(){
     var n={vacaciones:r.vacaciones.pendientes.length,constancias:r.constancias.pendientes.length,datos:r.datos.pendientes||0,numeros:r.numerosPorRevisar||0};
     Object.keys(n).forEach(function(k){var e=document.querySelector('[data-n="'+k+'"]');if(e&&n[k])e.innerHTML=' <span class="tag am">'+n[k]+"</span>";});}).catch(function(){});
   var m=S.mmSub;
+  if(m==="prueba")return pintarPrueba();
   if(m==="constancias")return api("adminConstancias",{}).then(function(r){pintarConsAdm(r);}).catch(fallo);
   if(m==="vacaciones")return api("adminVacaciones",{}).then(function(r){pintarVacAdm(r);}).catch(fallo);
   if(m==="datos")return api("adminDatosCorregir",{}).then(function(r){pintarDatosAdm(r);}).catch(fallo);
