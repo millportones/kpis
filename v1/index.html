@@ -2531,8 +2531,11 @@ function aMiMill(){
   if(!g[2].some(function(x){return x[0]===S.mmSub;}))S.mmSub=g[2][0][0];
   l.innerHTML='<div class="sub" id="mmsub">'+grupos.map(function(x){return'<button data-g="'+x[0]+'"'+(x[0]===S.mmGrupo?' class="on"':"")+">"+x[1]+(x[0]==="bandeja"?' <span id="mmBand"></span>':"")+"</button>";}).join("")+"</div>"+
    (g[2].length>1?'<div class="sub" id="mmsub2" style="margin-top:-4px">'+g[2].map(function(x){return'<button data-m="'+x[0]+'"'+(x[0]===S.mmSub?' class="on"':"")+">"+x[1]+'<span data-n="'+x[0]+'"></span></button>';}).join("")+"</div>":"")+
+   '<div style="text-align:right;margin:2px 0 8px"><span class="mini" style="margin-right:6px">¿Editaste una hoja a mano?</span><button class="btn chico sec" id="mmAct">Actualizar datos</button></div>'+
    '<div id="mmv"><div class="cargando">Cargando…</div></div>';
   Array.prototype.forEach.call($("mmsub").children,function(b){b.onclick=function(){S.mmGrupo=b.getAttribute("data-g");S.mmSub="";aMiMill();};});
+  $("mmAct").onclick=function(){var b=this;b.disabled=true;b.textContent="Actualizando…";
+    api("adminActualizarDatos",{}).then(function(){try{borrarCaches();}catch(e){}b.textContent="✔ Datos al día";setTimeout(aMiMill,900);}).catch(function(e){b.disabled=false;b.textContent="Actualizar datos";alert(e.message);});};
   if($("mmsub2"))Array.prototype.forEach.call($("mmsub2").children,function(b){b.onclick=function(){S.mmSub=b.getAttribute("data-m");aMiMill();};});
   var fallo=function(e){$("mmv").innerHTML='<div class="aviso rojo">'+esc(e.message)+"</div>";};
   api("adminBandeja",{}).then(function(r){S.band=r;if($("mmBand"))$("mmBand").innerHTML=r.pendientes?'<span class="tag am">'+r.pendientes+"</span>":"";
