@@ -488,7 +488,7 @@ function tablaSemana(ps){
         else h+='<td><div class="celda"><input class="tc '+clase(v)+(v===0&&!n.trim()?" falta":"")+'" data-j="'+j+'" data-r="'+r+'" inputmode="decimal" autocomplete="off" value="'+(v===""?"":v)+'"'+(gris?" disabled":"")+'><button class="nb'+(conNota(p,j)?" con":"")+'" data-nj="'+j+'" title="'+(n?esc(n):"Agregar nota o foto")+(fotoDe(S.cal.key,p,j)?" · 📎 con foto":"")+'"'+(gris?" disabled":"")+">✎</button></div>"+puntitos(k,w)+"</td>";
       });
       var q=cuenta(p);
-      h+='<td class="num mto">'+money(q.monto)+'</td><td>'+(p.kpis.some(function(k){return!k.fijo;})&&!gris?'<button class="btn chico sec t1" title="Todo en 1">1</button>':"")+"</td></tr>";
+      h+='<td class="num mto">'+money(q.monto)+'</td><td>'+(p.kpis.some(function(k){return!k.fijo;})&&!gris?'<button class="btn chico sec t1" title="Todo en 1">1</button>':"")+(puedeQuitar(p)?' <button class="btn chico sec qCal" title="Quitar calificación (queda pendiente)">↺</button>':"")+"</td></tr>";
     });
     t.innerHTML=h+"</table>";caja.appendChild(t);
     gente.forEach(function(p,r){
@@ -510,6 +510,7 @@ function tablaSemana(ps){
       Array.prototype.forEach.call(tr.querySelectorAll("[data-nj]"),function(b){var j=Number(b.getAttribute("data-nj"));b.onclick=function(){notaCelda(p,j,function(){b.classList.toggle("con",conNota(p,j));b.title=(notaDe(p,j)||"Agregar nota o foto")+(fotoDe(S.cal.key,p,j)?" · 📎 con foto":"");var i=tr.querySelector('input[data-j="'+j+'"]');i.classList.toggle("falta",valorDe(p,j)===0&&!notaDe(p,j).trim());fila();});};});
       Array.prototype.forEach.call(tr.querySelectorAll("[data-cor]"),function(a){a.onclick=function(){pedirCorreccion(p,p.kpis[Number(a.getAttribute("data-cor"))],s);};});
       var t1=tr.querySelector(".t1");if(t1)t1.onclick=function(){todoEn1(p);guardaBorr();pintarSemana();};
+      var qc=tr.querySelector(".qCal");if(qc)qc.onclick=function(){quitarCal(p,s);};
     });
   });
   return caja;
@@ -549,7 +550,7 @@ function guardarSemana(personas,m){
   if(!a.envio.length)return msg(m,"No hay nada nuevo que guardar.","err");
   var faltan=visibles().filter(function(p){return cuenta2(p)&&cuenta(p).hechos<p.kpis.length;}).length,fotos=0;
   a.envio.forEach(function(e){e.kpis.forEach(function(k){if(k.foto)fotos++;});});
-  if(!esRH&&!confirm("Vas a guardar "+a.n+" calificaciones de "+a.envio.length+(a.envio.length===1?" persona":" personas")+(fotos?" (con "+fotos+(fotos===1?" foto)":" fotos)"):"")+".\nYa guardadas no se pueden cambiar (solo con «Pedir corrección»)."+(faltan?"\n\nOjo: "+faltan+(faltan===1?" persona sigue incompleta":" personas siguen incompletas")+"; las puedes completar y guardar después.":"")+"\n\n¿Guardar?"))return;
+  if(!esRH&&!confirm("Vas a guardar "+a.n+" calificaciones de "+a.envio.length+(a.envio.length===1?" persona":" personas")+(fotos?" (con "+fotos+(fotos===1?" foto)":" fotos)"):"")+".\nYa guardadas no se cambian aquí: hasta el día "+(S.D.diaLimite||5)+" del mes siguiente puedes quitarlas con «Quitar calificación» y calificar otra vez; después, con «Pedir corrección»."+(faltan?"\n\nOjo: "+faltan+(faltan===1?" persona sigue incompleta":" personas siguen incompletas")+"; las puedes completar y guardar después.":"")+"\n\n¿Guardar?"))return;
   if(navigator.onLine===false)return encolar(c,a.envio,m);
   var botones=function(on){Array.prototype.forEach.call(document.querySelectorAll("#gSem,.gSolo"),function(b){b.disabled=!on;});};
   botones(false);msg(m,fotos?"Guardando… (con fotos tarda un poco más)":"Guardando…");
@@ -567,7 +568,7 @@ function tarjetaPersona(p){
   if(todoFijo&&!p._err)c.classList.add("cerrada");
   var h='<h3 class="cab'+(p.validado||!p.aplica?" gris":"")+'">'+avatarMini(p.nombre)+'<span>'+esc(p.nombre)+'<br><span style="font-weight:500;font-size:12px;color:#E3F3E5">'+esc(p.puesto)+" · "+esc(p.sucursal)+(todoFijo?" · ✔ guardado":"")+'</span></span><small class="cnt">'+q.hechos+"/"+q.total+" · "+money(q.monto)+"</small></h3><div class='cuerpo'>";
   if(p._err)h+='<div class="aviso rojo">'+esc(p._err)+"</div>";
-  if(p.validado)h+='<div class="aviso">Este mes ya está validado. '+(esRH?"Como RH puedes cambiarlo (con motivo).":"Si algo está mal, usa «Pedir corrección».")+"</div>";
+  if(p.validado)h+='<div class="aviso">Este mes ya está validado. '+(esRH?"Como RH puedes cambiarlo o quitarlo (con motivo).":"Si algo está mal, usa «Pedir corrección».")+"</div>";
   if(!p.aplica)h+='<div class="aviso">Esta semana no le toca (entró después o ya había salido). Déjala vacía.</div>';
   if(p.sinBono)h+='<div class="aviso">'+esc(p.sinBono)+' Califícalo igual: cuenta para su historial.</div>';
   if((S.cal.borr[idP(p)]||{}).q)h+='<div class="aviso">⏳ Guardado en este aparato: se manda solo cuando regrese la señal.</div>';
@@ -585,6 +586,7 @@ function tarjetaPersona(p){
     if(esRH&&p.kpis.some(function(k){return k.valor!=="";}))h+='<input type="text" class="motivo" placeholder="Motivo del cambio (obligatorio si cambias algo ya guardado)" style="margin-top:10px" value="'+esc((S.cal.borr[idP(p)]||{}).m||"")+'">';
     h+='<button class="btn sec gSolo" style="margin-top:10px"'+(pendientesDe(p)?"":" disabled")+'>Guardar solo a '+esc(p.nombre.split(" ")[0]||"")+"</button>";
   }
+  if(puedeQuitar(p))h+='<button class="btn chico sec qCal" style="margin-top:10px">↺ Quitar calificación</button>';
   h+='<div class="msg"></div></div>';c.innerHTML=h;
   c.querySelector(".cab").onclick=function(){if(todoFijo)c.classList.toggle("cerrada");};
   function refrescar(){var q=cuenta(p);c.querySelector(".cnt").textContent=q.hechos+"/"+q.total+" · "+money(q.monto);var g=c.querySelector(".gSolo");if(g)g.disabled=!pendientesDe(p);guardaBorr();pintarBarra();}
@@ -604,8 +606,48 @@ function tarjetaPersona(p){
   var mo=c.querySelector(".motivo");if(mo)mo.oninput=function(){borrDe(p).m=mo.value;guardaBorr();};
   var g=c.querySelector(".gSolo");if(g)g.onclick=function(){guardarSemana([p],c.querySelector(".msg"));};
   var t1=c.querySelector(".t1");if(t1)t1.onclick=function(){todoEn1(p);guardaBorr();var n=tarjetaPersona(p);c.parentNode.replaceChild(n,c);pintarBarra();};
+  var qc=c.querySelector(".qCal");if(qc)qc.onclick=function(){quitarCal(p,s);};
   return c;
 }
+// ---------- Quitar calificación (25 dic 2026) ----------
+// Evaluador: su gente, mientras la semana siga abierta y el mes sin validar. RH: cualquiera, con motivo.
+function puedeQuitar(p){var c=S.cal;if(!c||!c.r||!p.kpis.some(function(k){return k.valor!=="";}))return false;
+  return c.r.esRH||!p.validado;}
+function quitarCal(p,s){
+  var c=S.cal,esRH=c.r.esRH,anio=s.anio||S.anio,dl=S.D.diaLimite||5,ks=[];
+  p.kpis.forEach(function(k,j){if(k.valor!=="")ks.push(j);});
+  if(!ks.length)return;
+  var lim=new Date(anio,s.mes+1,dl,23,59,59),cerro=Date.now()>lim.getTime();
+  modal('<h3>Quitar calificación</h3><div class="cuerpo"><p><b>'+esc(p.nombre)+"</b> · "+esc(p.puesto)+"<br>"+MESES[s.mes]+", semana "+s.semana+"</p>"+
+   '<p class="mini">Lo que marques se borra (calificación y nota de esta semana) y queda <b>pendiente</b>, para que lo califiques otra vez.</p>'+
+   ks.map(function(j){var k=p.kpis[j];return'<label class="chk"><input type="checkbox" data-q="'+j+'" checked> '+esc(k.kpi)+' · <b>'+k.valor+"</b>"+(k.nota?' <span class="mini">('+esc(k.nota)+")</span>":"")+"</label>";}).join("")+
+   '<label class="l">'+(esRH?"Motivo (obligatorio)":"Motivo (opcional)")+'</label><textarea id="qMot" rows="2" placeholder="Ej. era de prueba, me equivoqué de persona"></textarea>'+
+   (p.validado?'<div class="aviso">Este mes ya está validado: al quitarla se recalcula su monto.</div>':"")+
+   (esRH&&cerro&&!p.validado?'<div class="aviso">Esta semana ya cerró (día '+dl+'). Si se queda en blanco, mañana el sistema le pone 0 automático; califícala hoy.</div>':"")+
+   (!esRH?'<p class="mini">Puedes quitarla hasta el día '+dl+" del mes siguiente. Después, usa «Pedir corrección».</p>":"")+
+   '<button class="btn full rojo" id="qOk">Quitar y dejar pendiente</button><button class="btn full sec" onclick="cerrarModal()">Cancelar</button><div id="qMsg"></div></div>');
+  $("qOk").onclick=function(){
+    var b=this,sel=Array.prototype.filter.call(document.querySelectorAll("#modal [data-q]"),function(x){return x.checked;}).map(function(x){return Number(x.getAttribute("data-q"));});
+    var mot=$("qMot").value.trim();
+    if(!sel.length)return msg($("qMsg"),"Marca al menos un KPI.","err");
+    if(esRH&&!mot)return msg($("qMsg"),"Escribe el motivo.","err");
+    if(navigator.onLine===false||S.offline)return msg($("qMsg"),"Necesitas señal para quitar una calificación.","err");
+    if(!confirm("¿Quitar "+sel.length+(sel.length===1?" calificación":" calificaciones")+" de "+p.nombre+"?\nQuedan pendientes para calificar otra vez."))return;
+    b.disabled=true;msg($("qMsg"),"Quitando…");
+    api("quitarCalificacion",{anio:anio,mes:s.mes,semana:s.semana,puesto:p.puesto,nombre:p.nombre,motivo:mot,
+      kpis:sel.map(function(j){return{fila:p.kpis[j].fila,kpi:p.kpis[j].kpi};})}).then(function(r){
+      var limpia=function(per){if(!per)return;sel.forEach(function(j){var k=per.kpis[j];if(!k)return;k.valor="";if(k.sem)k.sem[s.semana-1]="";k.nota="";k.fijo=!esRH&&!!per.validado;});};
+      limpia(p);
+      [c,S.cal].forEach(function(cc){if(!cc||!cc.r||cc.key!==c.key)return;
+        cc.r.personas.forEach(function(x){if(x!==p&&idP(x)===idP(p))limpia(x);});
+        var bb=cc.borr&&cc.borr[idP(p)];if(bb)sel.forEach(function(j){delete bb.v[j];delete bb.n[j];});
+        guardaBorrDe(cc);guardaJSON(semK(cc.key),{t:Date.now(),r:cc.r});});
+      msg($("qMsg"),"✔ Listo: "+(r&&r.quitados!==undefined?r.quitados:sel.length)+((r&&r.quitados)===1?" calificación quedó":" calificaciones quedaron")+" pendientes."+(r&&r.recalculado?" Se recalculó su monto.":"")+(r&&r.aviso?"<br>"+esc(r.aviso):""));
+      setTimeout(function(){cerrarModal();if(S.cal&&S.cal.key===c.key&&S.tab==="calificar")pintarSemana();},r&&r.aviso?3500:1300);
+    }).catch(function(e){b.disabled=false;msg($("qMsg"),esc(e.message),"err");});
+  };
+}
+
 function pedirCorreccion(p,k,s){
   modal('<h3>Pedir corrección</h3><div class="cuerpo"><p><b>'+esc(p.nombre)+"</b> · "+esc(k.kpi)+"<br>"+MESES[s.mes]+", semana "+s.semana+" · Valor guardado: <b>"+(k.valor===""?"—":k.valor)+"</b></p>"+
    '<label class="l">Valor correcto (0 a 1)</label><input type="number" id="cProp" min="0" max="1" step="0.1">'+
